@@ -1,0 +1,175 @@
+{
+  // Items with effects after use. Fields and kinds of effects: docs/items.md. Saving the file works at once, without a restart.
+  // Original items of Gothic are in gothic-items.json (/items map). An entry here replaces that one as a whole.
+
+  // How an item is used: animations from HumanS.mds and time in ms. "loop" is the activity, and the "seconds" of an item can change its time.
+  "animations": {
+    // Work at places from life.json.
+    "ANI_SAW_WOOD": {"hand":"Right","start":[{"ani":"T_BAUMSAEGE_STAND_2_S0","ms":400},{"ani":"T_BAUMSAEGE_S0_2_S1","ms":600}],"loop":{"ani":"S_BAUMSAEGE_S1","ms":20000},"end":[{"ani":"T_BAUMSAEGE_S1_2_S0","ms":600},{"ani":"T_BAUMSAEGE_S0_2_STAND","ms":400}]},
+    "ANI_PICK_ROCK": {"hand":"Right","start":[{"ani":"T_ORE_STAND_2_S0","ms":200},{"ani":"T_ORE_S0_2_S1","ms":400}],"loop":{"ani":"S_ORE_S1","ms":20000},"end":[{"ani":"T_ORE_S1_2_S0","ms":400},{"ani":"T_ORE_S0_2_STAND","ms":200}]},
+    "ANI_REPAIR": {"hand":"Right","start":[{"ani":"T_REPAIR_STAND_2_S0","ms":400},{"ani":"T_REPAIR_S0_2_S1","ms":400}],"loop":{"ani":"S_REPAIR_S1","ms":20000},"end":[{"ani":"T_REPAIR_S1_2_S0","ms":400},{"ani":"T_REPAIR_S0_2_STAND","ms":400}]},
+    "ANI_FOOD": {
+      "hand": "Left",
+      "start": [{ "ani": "T_FOOD_STAND_2_S0", "ms": 360 }],
+      "loop": { "ani": "T_FOOD_RANDOM_1", "ms": 760 },
+      "end": [{ "ani": "T_FOOD_S0_2_STAND", "ms": 760 }]
+    },
+    "ANI_FOODHUGE": {
+      "hand": "Left",
+      "start": [{ "ani": "T_FOODHUGE_STAND_2_S0", "ms": 360 }],
+      "loop": { "ms": 200 },
+      "end": [{ "ani": "T_FOODHUGE_S0_2_STAND", "ms": 1200 }]
+    },
+    "ANI_MEAT": {
+      "hand": "Right",
+      "start": [{ "ani": "T_MEAT_STAND_2_S0", "ms": 360 }],
+      "loop": { "ani": "T_MEAT_RANDOM_1", "ms": 2360 },
+      "end": [{ "ani": "T_MEAT_S0_2_STAND", "ms": 1160 }]
+    },
+    "ANI_RICE": {
+      "hand": "Left",
+      "start": [{ "ani": "T_RICE_STAND_2_S0", "ms": 360 }],
+      "loop": { "ani": "T_RICE_RANDOM_1", "ms": 1960 },
+      "end": [{ "ani": "T_RICE_S0_2_STAND", "ms": 1960 }]
+    },
+    "ANI_POTIONFAST": {
+      "hand": "Left",
+      "start": [{ "ani": "T_POTIONFAST_STAND_2_S0", "ms": 200 }],
+      "loop": { "ms": 0 },
+      "end": [{ "ani": "T_POTIONFAST_S0_2_STAND", "ms": 1320 }]
+    },
+    // A bottle: drinking in the game takes 17 seconds, so this is a quick version.
+    "ANI_POTION": {
+      "hand": "Left",
+      "start": [{ "ani": "T_POTIONFAST_STAND_2_S0", "ms": 200 }],
+      "loop": { "ms": 0 },
+      "end": [{ "ani": "T_POTIONFAST_S0_2_STAND", "ms": 1320 }]
+    },
+    "ANI_JOINT": {
+      "hand": "Left",
+      "start": [{ "ani": "T_JOINT_STAND_2_S0", "ms": 1560 }],
+      "loop": { "ani": "T_JOINT_RANDOM_1", "ms": 9800 },
+      "end": [{ "ani": "T_JOINT_S0_2_STAND", "ms": 5000 }]
+    },
+    "ANI_MAPSEALED": {
+      "hand": "Left",
+      "start": [{ "ani": "T_MAPSEALED_STAND_2_S0", "ms": 960 }],
+      "loop": { "ms": 0 },
+      "end": [{ "ani": "T_MAPSEALED_S0_2_STAND", "ms": 960 }]
+    },
+    "ANI_LUTE": {
+      "hand": "Left",
+      "start": [{ "ani": "T_LUTE_STAND_2_S0", "ms": 440 }, { "ani": "T_LUTE_S0_2_S1", "ms": 1080 }],
+      "loop": { "ani": "S_LUTE_S1", "ms": 20000 },
+      "end": [{ "ani": "T_LUTE_S1_2_S0", "ms": 1080 }, { "ani": "T_LUTE_S0_2_STAND", "ms": 440 }]
+    },
+    "ANI_BROOM": {
+      "hand": "Right",
+      "start": [{ "ani": "T_BROOM_STAND_2_S0", "ms": 240 }, { "ani": "T_BROOM_S0_2_S1", "ms": 1160 }],
+      "loop": { "ani": "S_BROOM_S1", "ms": 20000 },
+      "end": [{ "ani": "T_BROOM_S1_2_S0", "ms": 1240 }, { "ani": "T_BROOM_S0_2_STAND", "ms": 240 }]
+    },
+    "ANI_RAKE": {
+      "hand": "Right",
+      "start": [{ "ani": "T_RAKE_STAND_2_S0", "ms": 240 }, { "ani": "T_RAKE_S0_2_S1", "ms": 560 }],
+      "loop": { "ani": "S_RAKE_S1", "ms": 20000 },
+      "end": [{ "ani": "T_RAKE_S1_2_S0", "ms": 640 }, { "ani": "T_RAKE_S0_2_STAND", "ms": 240 }]
+    },
+    "ANI_BRUSH": {
+      "hand": "Right",
+      "start": [{ "ani": "T_BRUSH_STAND_2_S0", "ms": 120 }, { "ani": "T_BRUSH_S0_2_S1", "ms": 1440 }],
+      "loop": { "ani": "S_BRUSH_S1", "ms": 20000 },
+      "end": [{ "ani": "T_BRUSH_S1_2_S0", "ms": 1440 }, { "ani": "T_BRUSH_S0_2_STAND", "ms": 120 }]
+    },
+    "ANI_DRUM": {
+      "hand": "Right",
+      "start": [{ "ani": "T_PAUKE_STAND_2_S0", "ms": 1640 }, { "ani": "T_PAUKE_S0_2_S1", "ms": 40 }],
+      "loop": { "ani": "S_PAUKE_S1", "ms": 20000 },
+      "end": [{ "ani": "T_PAUKE_S1_2_S0", "ms": 40 }, { "ani": "T_PAUKE_S0_2_STAND", "ms": 1640 }]
+    }
+  },
+
+  // Temporary bonuses. "stacking": Refresh (the time starts anew), Extend (the time adds up), Stack (the strength grows up to "maxStacks").
+  "bonuses": {
+    "BONUS_SPRINT": { "name": "Przyspieszenie", "icon": "Speed", "seconds": 300, "overlay": "HUMANS_SPRINT.MDS" },
+    "BONUS_FULL": { "name": "Sytość", "icon": "Food", "seconds": 60, "healthPerSecond": 2, "stacking": "Extend" },
+    "BONUS_DRUNK": {
+      "name": "Upojenie", "icon": "Drink", "seconds": 120, "harmful": true, "stacking": "Stack", "maxStacks": 3,
+      "attributes": { "Strength": 3, "Dexterity": -5 }, "damageTaken": -5
+    },
+    "BONUS_STONED": {
+      "name": "Bagienny spokój", "icon": "Herb", "seconds": 180, "harmful": true,
+      "attributes": { "Dexterity": -10 }, "healthPerSecond": 1, "manaPerSecond": 1, "damageTaken": -10
+    },
+    "BONUS_POISON": { "name": "Zatrucie", "icon": "Poison", "seconds": 30, "harmful": true, "healthPerSecond": -3 },
+    "BONUS_INSPIRED": { "name": "Natchnienie", "icon": "Music", "seconds": 300, "attributes": { "Dexterity": 5 }, "manaPerSecond": 0.5 },
+    // Given by a bed (settings.json, "bed").
+    "BONUS_RESTED": { "name": "Wypoczynek", "seconds": 600, "staminaPerSecond": 0.5 },
+    // After a prayer at a shrine (life.json, "gods").
+    "BONUS_BLESSING_INNOS": { "name": "Błogosławieństwo Innosa", "icon": "Health", "seconds": 900, "healthPerSecond": 0.5, "damageTaken": -5 },
+    "BONUS_BLESSING_ADANOS": { "name": "Błogosławieństwo Adanosa", "icon": "Herb", "seconds": 900, "healthPerSecond": 0.2, "manaPerSecond": 0.2, "staminaPerSecond": 0.2 },
+    "BONUS_BLESSING_BELIAR": { "name": "Szept Beliara", "icon": "Magic", "seconds": 900, "manaPerSecond": 0.4, "damageDealt": 5 },
+    // Gifts for strong faith. They work without an end, so "seconds" does not count here.
+    "BONUS_INNOS_LIGHT": { "name": "Światło Innosa", "seconds": 86400, "attributes": { "MaxHealth": 20 } },
+    "BONUS_INNOS_WRATH": { "name": "Święty gniew", "seconds": 86400, "damageDealt": 5 },
+    "BONUS_INNOS_SHIELD": { "name": "Tarcza wiary", "seconds": 86400, "damageTaken": -8 },
+    "BONUS_INNOS_CHOSEN": { "name": "Wybraniec Innosa", "seconds": 86400, "attributes": { "Strength": 5 }, "healthPerSecond": 0.3 },
+    "BONUS_ADANOS_CALM": { "name": "Spokój wód", "seconds": 86400, "staminaPerSecond": 0.1 },
+    "BONUS_ADANOS_BALANCE": { "name": "Równowaga", "seconds": 86400, "attributes": { "MaxHealth": 10, "MaxMana": 10 } },
+    "BONUS_ADANOS_SPRING": { "name": "Uzdrawiające źródło", "seconds": 86400, "healthPerSecond": 0.2, "manaPerSecond": 0.2 },
+    "BONUS_ADANOS_CHOSEN": { "name": "Strażnik równowagi", "seconds": 86400, "attributes": { "Dexterity": 5 }, "damageTaken": -5, "staminaPerSecond": 0.1 },
+    "BONUS_BELIAR_WHISPER": { "name": "Szept ciemności", "seconds": 86400, "attributes": { "MaxMana": 20 } },
+    "BONUS_BELIAR_BLOOD": { "name": "Moc za krew", "seconds": 86400, "attributes": { "Strength": 5 } },
+    "BONUS_BELIAR_HARVEST": { "name": "Żniwo dusz", "seconds": 86400, "damageDealt": 8 },
+    "BONUS_BELIAR_CHOSEN": { "name": "Wybraniec Beliara", "seconds": 86400, "damageDealt": 5, "manaPerSecond": 0.4 }
+  },
+
+  "items": {
+    // Tools for work around farms (life.json) are not as dear as weapons.
+    "ITMW_2H_AXE_L_01": { "value": 80 },
+    "ITMW_1H_MACE_L_04": { "value": 60 },
+    // Food and drink. "stamina" gives back what gathering and work used up.
+    "ITFO_APPLE": { "animation": "ANI_FOOD", "effects": [{ "type": "health", "amount": 3 }, { "type": "stamina", "amount": 5 }] },
+    "ITFO_BREAD": { "animation": "ANI_FOODHUGE", "effects": [{ "type": "health", "amount": 10 }, { "type": "stamina", "amount": 15 }] },
+    "ITFO_CHEESE": { "animation": "ANI_FOODHUGE", "effects": [{ "type": "health", "amount": 15 }, { "type": "stamina", "amount": 15 }] },
+    "ITFO_SAUSAGE": { "animation": "ANI_FOODHUGE", "effects": [{ "type": "health", "amount": 12 }, { "type": "stamina", "amount": 15 }] },
+    "ITFO_BACON": { "animation": "ANI_FOODHUGE", "effects": [{ "type": "health", "amount": 20 }, { "type": "stamina", "amount": 20 }] },
+    "ITFO_FISH": { "animation": "ANI_FOODHUGE", "effects": [{ "type": "health", "amount": 5 }, { "type": "stamina", "amount": 10 }] },
+    "ITFO_HONEY": { "animation": "ANI_FOODHUGE", "effects": [{ "type": "health", "amount": 12 }, { "type": "stamina", "amount": 10 }] },
+    "ITFOMUTTON": { "animation": "ANI_MEAT", "effects": [{ "type": "health", "amount": 12 }, { "type": "stamina", "amount": 20 }] },
+    "ITFO_STEW": { "animation": "ANI_RICE", "effects": [{ "type": "health", "amount": 20 }, { "type": "stamina", "amount": 40 }, { "type": "bonus", "bonus": "BONUS_FULL" }] },
+    "ITFO_FISHSOUP": { "animation": "ANI_RICE", "effects": [{ "type": "health", "amount": 10 }, { "type": "stamina", "amount": 30 }, { "type": "bonus", "bonus": "BONUS_FULL" }] },
+    "ITFO_BEER": { "animation": "ANI_POTION", "effects": [{ "type": "health", "amount": 3 }, { "type": "stamina", "amount": 5 }, { "type": "mana", "amount": 1 }, { "type": "bonus", "bonus": "BONUS_DRUNK" }] },
+    "ITFO_WINE": { "animation": "ANI_POTION", "effects": [{ "type": "health", "amount": 2 }, { "type": "stamina", "amount": 5 }, { "type": "mana", "amount": 1 }, { "type": "bonus", "bonus": "BONUS_DRUNK" }] },
+    "ITFO_BOOZE": { "animation": "ANI_POTION", "effects": [{ "type": "health", "amount": 4 }, { "type": "mana", "amount": 1 }, { "type": "bonus", "bonus": "BONUS_DRUNK", "seconds": 180 }] },
+    "ITFO_WATER": { "animation": "ANI_POTION", "effects": [{ "type": "health", "amount": 8 }, { "type": "stamina", "amount": 5 }, { "type": "cure", "bonus": "BONUS_DRUNK" }] },
+    "ITFO_MILK": { "animation": "ANI_POTION", "effects": [{ "type": "health", "amount": 5 }, { "type": "stamina", "amount": 10 }, { "type": "mana", "amount": 1 }, { "type": "cure" }] },
+    "ITFOMUTTONRAW": {
+      "animation": "ANI_MEAT",
+      "effects": [{ "type": "health", "amount": 6 }, { "type": "bonus", "bonus": "BONUS_POISON", "chance": 0.25 }]
+    },
+
+    // Potions that count a percent of the maximum in the game
+    "ITPO_HEALTH_ADDON_04": { "animation": "ANI_POTIONFAST", "effects": [{ "type": "health", "percent": 100 }] },
+    "ITPO_MANA_ADDON_04": { "animation": "ANI_POTIONFAST", "effects": [{ "type": "mana", "percent": 100 }] },
+
+    // Items whose script depends on a condition, so it could not be read
+    "ITFO_ADDON_SCHNELLERHERING": { "animation": "ANI_POTIONFAST", "effects": [{ "type": "bonus", "bonus": "BONUS_SPRINT", "seconds": 120 }, { "type": "bonus", "bonus": "BONUS_DRUNK" }] },
+    "ITFO_ADDON_LOUSHAMMER": { "animation": "ANI_POTIONFAST", "effects": [{ "type": "raise", "attribute": "MaxMana", "amount": 1 }, { "type": "bonus", "bonus": "BONUS_DRUNK" }] },
+    "ITFO_ADDON_SCHLAFHAMMER": { "animation": "ANI_POTIONFAST", "effects": [{ "type": "health", "percent": -50 }, { "type": "bonus", "bonus": "BONUS_DRUNK" }] },
+    "ITPO_MEGADRINK": { "animation": "ANI_POTIONFAST", "effects": [{ "type": "raise", "attribute": "Strength", "amount": 15 }, { "type": "mana", "percent": -100 }] },
+    "ITPL_WEED": { "animation": "ANI_FOOD", "effects": [{ "type": "bonus", "bonus": "BONUS_POISON", "seconds": 10, "chance": 0.5 }] },
+
+    // Swampweed
+    "ITPL_SWAMPHERB": { "animation": "ANI_FOOD", "effects": [{ "type": "bonus", "bonus": "BONUS_STONED", "seconds": 60 }] },
+    "ITMI_JOINT": { "animation": "ANI_JOINT", "cooldown": 30, "effects": [{ "type": "bonus", "bonus": "BONUS_STONED" }] },
+    "ITMI_ADDON_JOINT_01": { "animation": "ANI_JOINT", "cooldown": 30, "effects": [{ "type": "bonus", "bonus": "BONUS_STONED", "seconds": 300 }] },
+
+    // Tools: they do not disappear; the second use or walking away ends the activity
+    "ITMI_LUTE": { "animation": "ANI_LUTE", "seconds": 30, "reusable": true, "effects": [{ "type": "bonus", "bonus": "BONUS_INSPIRED" }] },
+    "ITMI_IEDRUM": { "animation": "ANI_DRUM", "seconds": 30, "reusable": true, "effects": [{ "type": "bonus", "bonus": "BONUS_INSPIRED" }] },
+    "ITMI_BROOM": { "animation": "ANI_BROOM", "reusable": true },
+    "ITMI_RAKE": { "animation": "ANI_RAKE", "reusable": true },
+    "ITMI_BRUSH": { "animation": "ANI_BRUSH", "reusable": true }
+  }
+}

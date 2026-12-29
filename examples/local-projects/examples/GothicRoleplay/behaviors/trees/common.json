@@ -1,0 +1,106 @@
+{
+  // Shared subtrees: fight and survival.
+  // Inserted by the node { "type": "Use", "tree": "name", "with": { "parameter": value } } or as a block in blocks.json.
+  // "$name" = a parameter (from "with", or: $name, $label, $faction, $reach).
+  "trees": {
+
+    // ---------- fight ----------
+
+    "TREE_COMBAT_MELEE": {
+      // $target: the blackboard key of a character (enemy, attacker, prey).
+      // Whoever cannot get there faces the target and tries again: nobody returns to work in the middle of a fight.
+      // Strikes once or twice, then circles and keeps its guard. In a group at most "attackersAtOnce" strike at once, the rest wait.
+      "type": "Sequence", "abort": "Self",
+      "children": [
+        { "type": "Compare", "key": "$target", "op": "exists" },
+        { "type": "DrawWeapon" },
+        {
+          "type": "Selector",
+          "children": [
+            {
+              "type": "Sequence", "name": "czeka na swoją kolej",
+              "children": [
+                { "type": "Inverter", "child": { "type": "StrikeTurn", "target": "$target" } },
+                { "type": "Selector", "children": [
+                  { "type": "Sequence", "name": "krąży", "children": [
+                    { "type": "InRange", "target": "$target", "distance": 400 },
+                    { "type": "HoldGuard", "target": "$target", "distance": 450, "seconds": [0.8, 1.6] }
+                  ] },
+                  { "type": "Chase", "target": "$target", "distance": 300 }
+                ] }
+              ]
+            },
+            {
+              "type": "Sequence", "name": "cios",
+              "children": [
+                { "type": "InRange", "target": "$target" },
+                { "type": "Face", "target": "$target" },
+                { "type": "Attack", "target": "$target" },
+                { "type": "Succeeder", "child": { "type": "Chance", "p": 0.4,
+                  "child": { "type": "Sequence", "name": "poprawia", "children": [
+                    { "type": "InRange", "target": "$target" },
+                    { "type": "Face", "target": "$target" },
+                    { "type": "Attack", "target": "$target" }
+                  ] } } },
+                { "type": "StrikeTurn", "target": "$target", "end": true },
+                { "type": "HoldGuard", "target": "$target", "seconds": [0.5, 1.3] }
+              ]
+            },
+            { "type": "Chase", "target": "$target", "distance": 120 },
+            { "type": "Sequence", "name": "nie może dojść", "children": [
+              { "type": "Face", "target": "$target" },
+              { "type": "Wait", "seconds": [0.4, 0.8] }
+            ] }
+          ]
+        }
+      ]
+    },
+
+    // ---------- survival ----------
+
+    "TREE_SURVIVE_WOUNDED": {
+      // Badly wounded: flees from the threat, crying for mercy.
+      "type": "Sequence", "abort": "Self",
+      "children": [
+        { "type": "Compare", "key": "health", "op": "<", "value": 0.3 },
+        { "type": "Compare", "key": "threat", "op": "exists" },
+        { "type": "Succeeder", "child": { "type": "Cooldown", "seconds": 10, "child": { "type": "Say", "lines": ["Litości!", "Zostaw mnie!", "Ratunku!", "Już mam dość!"], "seconds": 3 } } },
+        { "type": "Flee", "from": "threat", "distance": 3000, "timeout": 12 }
+      ]
+    },
+
+    "TREE_SURVIVE_DEFEND": {
+      // Brave: strikes back at whoever hit it (until badly wounded).
+      "type": "Sequence", "abort": "Self",
+      "children": [
+        { "type": "Compare", "key": "attacker", "op": "exists" },
+        { "type": "Compare", "key": "health", "op": ">=", "value": 0.3 },
+        { "type": "Succeeder", "child": { "type": "Cooldown", "seconds": 20, "child": { "type": "Say", "lines": ["Zaraz pożałujesz!", "Na Innosa, dostaniesz!", "Ty draniu!"], "about": "attacker", "seconds": 3 } } },
+        { "type": "Use", "tree": "TREE_COMBAT_MELEE", "with": { "target": "attacker" } }
+      ]
+    },
+
+    "TREE_BEAST_WOUNDED": {
+      "type": "Sequence", "abort": "Self",
+      "children": [
+        { "type": "Compare", "key": "health", "op": "<", "value": 0.25 },
+        { "type": "Compare", "key": "threat", "op": "exists" },
+        { "type": "Flee", "from": "threat", "distance": 3000, "timeout": 10 }
+      ]
+    },
+
+    "TREE_CALM_SHEATHE": {
+      // After a fight: sheathes the weapon when nothing threatens any more.
+      "type": "Sequence", "abort": "Self",
+      "children": [
+        { "type": "Compare", "key": "armed", "op": "==", "value": true },
+        { "type": "Compare", "key": "threat", "op": "missing" },
+        { "type": "Compare", "key": "attacker", "op": "missing" },
+        { "type": "Compare", "key": "prey", "op": "missing" },
+        { "type": "Compare", "key": "trains", "op": "==", "value": false },
+        { "type": "Wait", "seconds": [2, 4] },
+        { "type": "Sheathe" }
+      ]
+    }
+  }
+}

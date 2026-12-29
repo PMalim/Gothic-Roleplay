@@ -1,0 +1,30 @@
+{
+  // /spawn horse_white, come near without a weapon, look at the horse and press left Ctrl.
+  "$schema": "../npc.schema.json",
+  "name": "Koń biały",
+  "label": "Koń",
+  "faction": "FAC_LOBART",
+  "beast": "LAB_HORSE_WHITE",
+  "placed": false,
+  "health": 180,
+  "strength": 25,
+  "skill": 0,
+  "fight": "Fists",
+  "attackRange": 210,
+  "behaviors": [
+    {
+      "name": "czeka",
+      "tree": "TREE_HORSE_REST"
+    }
+  ],
+  "day": [
+    {
+      "from": "00:00",
+      "to": "24:00",
+      "x": 14340,
+      "y": 1642,
+      "z": -13430,
+      "angle": 0
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  // Lives in the woods south of the farm (life.json, "packs"). Maleth puts a bounty on it.
+  "$schema": "../npc.schema.json",
+  "name": "Stary wilk",
+  "label": "Wilk",
+  "faction": "FAC_PREDATORS",
+  "beast": "WOLF",
+  "placed": false,
+  "health": 320,
+  "strength": 45,
+  "skill": 0,
+  "fight": "Fists",
+  "attackRange": 170,
+  "sightRadius": 2200,
+  "needs": { "hunger": 0.12, "fatigue": 0.05 },
+  "behaviors": [
+    { "name": "ucieka ranny", "tree": "TREE_BEAST_WOUNDED" },
+    { "name": "fight-back", "tree": "TREE_WOLF_RETALIATE" },
+    { "name": "broni terytorium", "tree": "TREE_WOLF_DEFEND", "with": { "territory": 1200, "leash": 4500 } },
+    { "name": "poluje", "tree": "TREE_WOLF_HUNT" },
+    { "name": "żre", "tree": "TREE_WOLF_FEED" },
+    { "name": "wilcze życie", "tree": "TREE_WOLF_LIFE" }
+  ],
+  "day": [
+    { "from": "08:00", "to": "16:00", "x": 19000, "y": 2883, "z": -22900, "angle": 0, "do": [{ "pose": "S_SLEEP" }] },
+    { "from": "16:00", "to": "08:00", "x": 19000, "y": 2883, "z": -22900, "angle": 0 }
+  ]
+}

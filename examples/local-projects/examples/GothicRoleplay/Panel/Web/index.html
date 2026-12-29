@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gothic Roleplay: panel</title>
+  <link rel="icon" href="/ember.svg">
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/surfaces.css">
+  <link rel="stylesheet" href="/css/layout.css">
+  <link rel="stylesheet" href="/css/map.css">
+  <link rel="stylesheet" href="/css/areas.css">
+  <link rel="stylesheet" href="/css/form.css">
+  <link rel="stylesheet" href="/css/story.css">
+  <link rel="stylesheet" href="/css/player.css">
+  <script src="/trees/TEXTS.JS"></script>
+  <script src="/trees/TRANSLATE.JS"></script>
+  <script type="module" src="/js/main.js"></script>
+</head>
+<body>
+  <form id="login" hidden>
+    <h1>Gothic Roleplay</h1>
+    <label for="password">Panel password</label>
+    <input id="password" type="password" autocomplete="current-password" required>
+    <p class="hint">The password is in the file config/panel.env in the server folder.</p>
+    <button class="primary">Sign in</button>
+    <p id="login-error" class="error" role="alert"></p>
+  </form>
+
+  <div id="app" hidden>
+    <header id="top">
+      <button id="fold" class="quiet icon-only" aria-label="Fold or unfold the menu"></button>
+      <span class="brand">Gothic Roleplay</span>
+      <div id="status" aria-live="off"></div>
+      <button id="restart" class="quiet" hidden>Restart the server</button>
+      <button id="logout" class="quiet">Sign out</button>
+    </header>
+    <nav id="nav" aria-label="Views"></nav>
+    <main id="view"></main>
+  </div>
+
+  <div id="toasts" role="status"></div>
+</body>
+</html>

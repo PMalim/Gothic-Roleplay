@@ -1,0 +1,2857 @@
+{
+  // All dialogues of the world, each on its own. The panel is the easiest way to change them, on the tab "Dialogues". Description: docs/dialogi-i-npc.md.
+  // "player": the player says, "text": the character answers, "when": requirements before, "do": actions after, "once": only once.
+  // "who": a character or a group (missing: everybody). "after": an answer right after another dialogue instead of on the main list.
+  "dialogues": {
+    // Life on Lobart's farm: pay, fines, lessons, rooms and new missions (docs/zycie.md).
+    // Fines are paid only to the leader of the place (settings.json, communities, "leader"). The others send the player there.
+    "DIA_LEADER_FINE": {
+      "order": 5,
+      "player": "Zapłacę grzywnę.",
+      "text": "Niech będzie. Ale oczy mamy teraz szeroko otwarte.",
+      "when": {"fine": {"min": 1}, "leader": true},
+      "do": {"payFine": true}
+    },
+    // The same words without enough gold.
+    "DIA_LEADER_FINE_POOR": {
+      "order": 6,
+      "player": "Zapłacę grzywnę.",
+      "text": "Czym? Masz za mało złota. Wróć, jak uzbierasz całość.",
+      "when": {"fine": {"min": 1}, "leader": true}
+    },
+    "DIA_LEADER_FINE_ELSEWHERE": {
+      "order": 5,
+      "player": "Komu mam zapłacić grzywnę?",
+      "text": "Nie mnie. Takie sprawy załatwia {leader}.",
+      "when": {"fine": {"min": 1}, "leader": false}
+    },
+    "DIA_FARM_FINE_MISSING": {
+      "who": ["FAC_LOBART"],
+      "order": 6,
+      "player": "Jak mogę odpracować grzywnę?",
+      "text": "Grabie w ręce i na pole. Albo piła, albo kilof. Każda zapłata idzie najpierw na dług.",
+      "when": {"fine": {"min": 1}}
+    },
+    "DIA_FARM_HELLO_FINE": {
+      "who": ["FAC_LOBART"],
+      "kind": "Greeting",
+      "order": 1,
+      "text": ["Pilnuję cię. Dług wobec farmy sam się nie spłaci.", "Masz czelność tu przychodzić? Najpierw zapłać za to, co się stało."],
+      "when": {"fine": {"min": 1}, "attitude": ["friend", "neutral", "cold"]}
+    },
+    "DIA_LOBART_WAGE": {
+      "who": ["bau_950_lobart"],
+      "order": 7,
+      "player": "Przychodzę po zapłatę za robotę.",
+      "text": "Uczciwa robota, uczciwe złoto. Proszę, policzone.",
+      "when": {"wage": {"min": 1}, "fine": {"max": 0}},
+      "do": {"payWage": true}
+    },
+    // The wolves come from areas.json. Whoever is not welcome gets no pay.
+    "DIA_LOBART_WOLVES": {
+      "who": ["bau_950_lobart"],
+      "order": 8,
+      "player": "Co to za wycie?",
+      "text": "Wilki! Są na polu, zżerają mi robotę i straszą ludzi. Ubij je, a zapłacę od łba.",
+      "when": {"beasts": "VISIT_LOBART_WOLVES", "attitude": ["friend", "neutral"]}
+    },
+    "DIA_LOBART_WOLVES_PAY": {
+      "who": ["bau_950_lobart"],
+      "order": 6,
+      "player": "Ubiłem wilki na twoim polu.",
+      "text": "Słyszałem, jak skomlały. Umowa to umowa, bierz złoto.",
+      "when": {"bounty": "VISIT_LOBART_WOLVES", "attitude": ["friend", "neutral"]},
+      "do": {"payBounty": "VISIT_LOBART_WOLVES"}
+    },
+    "DIA_LOBART_WOLVES_NOTHING": {
+      "who": ["bau_950_lobart"],
+      "order": 6,
+      "player": "Ubiłem wilki na twoim polu.",
+      "text": "I co z tego? Komuś takiemu jak ty nie dam ani grosza.",
+      "when": {"bounty": "VISIT_LOBART_WOLVES", "attitude": ["cold"]}
+    },
+    "DIA_LOBART_SOIL": {
+      "who": ["bau_950_lobart"],
+      "order": 45,
+      "player": "Masz robotę na dłużej?",
+      "text": "Mam. Ziemia jest zmęczona jak my wszyscy. Weź grabie i spulchnij grządki. Płacę od roboty, nie od gadania.",
+      "when": {"missionDone": "MIS_LOBART_TURNIPS", "missionAvailable": "MIS_LOBART_SOIL", "attitude": ["friend", "neutral"]}
+    },
+    "DIA_LOBART_SOIL_OTHER": {
+      "after": ["DIA_LOBART_SOIL"],
+      "order": 10,
+      "player": "A jest coś poza grządkami?",
+      "text": "Pniaki pod lasem czekają na piłę, kamienie na kilof, a zagroda na młotek. Za wszystko płacę tak samo. Narzędzia kupisz u mnie."
+    },
+    "DIA_LOBART_SOIL_YES": {
+      "after": ["DIA_LOBART_SOIL", "DIA_LOBART_SOIL_OTHER"],
+      "order": 20,
+      "player": "Biorę się do roboty.",
+      "text": "I to rozumiem. Masz grabie, jakby co, i nie połam.",
+      "do": {"startMission": "MIS_LOBART_SOIL", "give": "ITMI_RAKE"}
+    },
+    "DIA_LOBART_SOIL_NO": {
+      "after": ["DIA_LOBART_SOIL", "DIA_LOBART_SOIL_OTHER"],
+      "order": 30,
+      "player": "Dziś już się nie schylę.",
+      "text": "To jutro. Ziemia poczeka, ja mniej."
+    },
+    "DIA_LOBART_SOIL_READY": {
+      "who": ["bau_950_lobart"],
+      "once": true,
+      "order": 46,
+      "player": "Grządki spulchnione.",
+      "text": "Widziałem z okna. Aż się Hilda uśmiechnęła, a to się nie zdarza przed obiadem.",
+      "when": {"missionActive": "MIS_LOBART_SOIL", "wage": {"min": 12}}
+    },
+    "DIA_LOBART_SOIL_DELIVER": {
+      "after": ["DIA_LOBART_SOIL_READY"],
+      "order": 10,
+      "player": "To co z moim złotem?",
+      "text": "Dwadzieścia ekstra na zachętę. Resztę wypłacę ci, kiedy zechcesz.",
+      "do": {"finishMission": "MIS_LOBART_SOIL"}
+    },
+    "DIA_LOBART_SOIL_DELIVER_LATER": {
+      "who": ["bau_950_lobart"],
+      "order": 46,
+      "player": "Zostało jeszcze złoto za spulchnione grządki.",
+      "text": "Racja, dwadzieścia na zachętę. Proszę.",
+      "when": {"missionReady": "MIS_LOBART_SOIL"},
+      "do": {"finishMission": "MIS_LOBART_SOIL"}
+    },
+    "DIA_LOBART_TAX": {
+      "who": ["bau_950_lobart"],
+      "order": 55,
+      "player": "Wyglądasz, jakby coś cię gryzło.",
+      "text": "Podatek. Straż była tu dwa razy w miesiącu i dwa razy liczyła to samo. Napisałem do Andre, tylko nie mam kogo posłać.",
+      "when": {"missionDone": "MIS_LOBART_SOIL", "missionAvailable": "MIS_LOBART_TAX", "attitude": ["friend", "neutral"]}
+    },
+    "DIA_LOBART_TAX_YES": {
+      "after": ["DIA_LOBART_TAX"],
+      "order": 10,
+      "player": "Zaniosę pismo.",
+      "text": "Koszary, przy porcie, duże i ponure. Oddaj samemu Andre. I nie czytaj, pisałem w złości.",
+      "do": {"startMission": "MIS_LOBART_TAX", "give": "ITWR_KDWLETTER"}
+    },
+    "DIA_LOBART_TAX_NO": {
+      "after": ["DIA_LOBART_TAX"],
+      "order": 20,
+      "player": "Ze strażą wolę nie zaczynać.",
+      "text": "Ja też nie. Dlatego piszę."
+    },
+    "DIA_ANDRE_TAX": {
+      "who": ["mil_311_andre"],
+      "once": true,
+      "order": 15,
+      "player": "Mam pismo od Lobarta.",
+      "text": "Dawaj. Hm. \"Złodzieje w zbrojach\"? Odważnie. Ale rachunek się zgadza, policzono mu dwa razy. Do zbiorów nikt go nie ruszy.",
+      "when": {"missionActive": "MIS_LOBART_TAX", "item": "ITWR_KDWLETTER"},
+      "do": {"take": "ITWR_KDWLETTER"}
+    },
+    "DIA_LOBART_TAX_DELIVER": {
+      "who": ["bau_950_lobart"],
+      "order": 55,
+      "player": "Andre daje ci spokój do zbiorów.",
+      "text": "Naprawdę? I nie kazał mnie zamknąć za te \"zbroje\"? Masz tu coś za fatygę. Taniej niż podatek.",
+      "when": {"missionReady": "MIS_LOBART_TAX"},
+      "do": {"finishMission": "MIS_LOBART_TAX"}
+    },
+    "DIA_LOBART_THIEVES": {
+      "who": ["bau_950_lobart"],
+      "order": 56,
+      "player": "To bandyci kradną ci owce.",
+      "text": "Ze starej kopalni... Wiedziałem, że te światła to nie duchy. Straż się nie ruszy, a moi ludzie mają widły. Dam sto dwadzieścia sztuk złota, jeśli dwóch z nich przestanie tu chodzić.",
+      "when": {"missionDone": "MIS_MALETH_GATE", "missionAvailable": "MIS_LOBART_THIEVES", "attitude": ["friend", "neutral"]}
+    },
+    "DIA_LOBART_THIEVES_WARNING": {
+      "after": ["DIA_LOBART_THIEVES"],
+      "order": 10,
+      "player": "Co powiedzą na to ich kompani?",
+      "text": "Zapamiętają twarz. Bandyci długo pamiętają swoich. Dlatego nie pytam dwa razy."
+    },
+    "DIA_LOBART_THIEVES_YES": {
+      "after": ["DIA_LOBART_THIEVES", "DIA_LOBART_THIEVES_WARNING"],
+      "order": 20,
+      "player": "Załatwię to.",
+      "text": "Idź za pniakami na wschód, w górę, do jaskini. I wróć. Hilda nie lubi zmywać po stypach.",
+      "do": {"startMission": "MIS_LOBART_THIEVES"}
+    },
+    "DIA_LOBART_THIEVES_NO": {
+      "after": ["DIA_LOBART_THIEVES", "DIA_LOBART_THIEVES_WARNING"],
+      "order": 30,
+      "player": "Nie zabijam za owce.",
+      "text": "Szanuję. Owce by pewnie wolały inaczej."
+    },
+    "DIA_LOBART_THIEVES_DELIVER": {
+      "who": ["bau_950_lobart"],
+      "order": 56,
+      "player": "Bandyci nie wrócą po twoje owce.",
+      "text": "Cicho dziś było pod lasem. Sto dwadzieścia, jak obiecałem. A przy moim stole zawsze jest miejsce.",
+      "when": {"missionReady": "MIS_LOBART_THIEVES"},
+      "do": {"finishMission": "MIS_LOBART_THIEVES"}
+    },
+    "DIA_LOBART_DEFENCE": {
+      "who": ["bau_950_lobart"],
+      "kind": "Greeting",
+      "once": true,
+      "order": 5,
+      "text": "Widziałem, jak stoisz na trakcie, kiedy szli na nas z toporami. Tego się nie zapomina. Hilda! Dolej zupy!",
+      "when": {"fact": "raid:RAID_LOBART_BANDITS", "attitude": ["friend", "neutral"]},
+      "do": {"affinity": 10, "give": {"ITFO_BEER": 2}}
+    },
+    "DIA_LOBART_TEACH_STRENGTH": {
+      "who": ["bau_950_lobart"],
+      "order": 300,
+      "player": "Naucz mnie dźwigać. (5 punktów nauki, 30 sztuk złota)",
+      "text": "Plecy prosto, nogi pracują, gęba milczy. Worek po worku. Czujesz? To dobrze, znaczy, że rośnie.",
+      "when": {"missionDone": "MIS_LOBART_TURNIPS", "attitude": ["friend", "neutral"], "stats": {"Strength": {"max": 60}}},
+      "do": {"points": -5, "gold": -30, "raise": {"Strength": 5}}
+    },
+    "DIA_LOBART_TEACH_STRENGTH_ENOUGH": {
+      "who": ["bau_950_lobart"],
+      "once": true,
+      "order": 301,
+      "player": "Naucz mnie dźwigać.",
+      "text": "Ciebie? Mnie by się przydała nauka u ciebie.",
+      "when": {"missionDone": "MIS_LOBART_TURNIPS", "stats": {"Strength": {"min": 61}}}
+    },
+    "DIA_HILDA_ROOM": {
+      "who": ["bau_951_hilda"],
+      "order": 45,
+      "player": "Znajdzie się u was kąt do spania?",
+      "text": "W stodole jest łóżko i skrzynia z porządnym zamkiem. Pięćdziesiąt sztuk złota za trzy doby. Śniadanie osobno, chrapanie gratis.",
+      "when": {"attitude": ["friend", "neutral"], "missionDone": "MIS_LOBART_TURNIPS", "not": {"rents": "ROOM_LOBART_BARN"}}
+    },
+    "DIA_HILDA_ROOM_YES": {
+      "after": ["DIA_HILDA_ROOM"],
+      "order": 10,
+      "player": "Biorę. Oto złoto.",
+      "text": "Klucz jest jeden, nie zgub. I buty zdejmuj, nawet w stodole.",
+      "do": {"gold": -50, "rent": "ROOM_LOBART_BARN"}
+    },
+    "DIA_HILDA_ROOM_NO": {
+      "after": ["DIA_HILDA_ROOM"],
+      "order": 20,
+      "player": "Wolę gołe niebo.",
+      "text": "Do pierwszego deszczu."
+    },
+    "DIA_HILDA_ROOM_EXTEND": {
+      "who": ["bau_951_hilda"],
+      "order": 45,
+      "player": "Zostanę dłużej. (50 sztuk złota za trzy doby)",
+      "text": "Zostań. Cisza taka z tobą, że aż zapominam, że ktoś tam mieszka.",
+      "when": {"rents": "ROOM_LOBART_BARN"},
+      "do": {"gold": -50, "rent": "ROOM_LOBART_BARN"}
+    },
+    "DIA_HILDA_MEAT": {
+      "who": ["bau_951_hilda"],
+      "order": 55,
+      "player": "Czemu znowu rzepa?",
+      "text": "Bo mięso biega po lesie, a chłopy boją się lasu. Przynieś mi trzy kawałki, to zobaczysz, jak wygląda prawdziwy gulasz.",
+      "when": {"missionDone": "MIS_HILDA_TURNIPS", "missionAvailable": "MIS_HILDA_MEAT", "attitude": ["friend", "neutral"]}
+    },
+    "DIA_HILDA_MEAT_YES": {
+      "after": ["DIA_HILDA_MEAT"],
+      "order": 10,
+      "player": "Będzie mięso.",
+      "text": "Tylko świeże! I nie jedz surowego, bo Mirka będzie miała kolejną gębę do leczenia.",
+      "do": {"startMission": "MIS_HILDA_MEAT"}
+    },
+    "DIA_HILDA_MEAT_NO": {
+      "after": ["DIA_HILDA_MEAT"],
+      "order": 20,
+      "player": "Rzepa mi wystarczy.",
+      "text": "Nikomu nie wystarcza. Ale jak chcesz."
+    },
+    "DIA_HILDA_MEAT_DELIVER": {
+      "who": ["bau_951_hilda"],
+      "order": 55,
+      "player": "Mięso, jak obiecane.",
+      "text": "I to jakie! Podejdź, patrz na ręce: najpierw mięso, potem rzepa, na końcu cierpliwość. Zapamiętaj, przyda się.",
+      "when": {"missionReady": "MIS_HILDA_MEAT"},
+      "do": {"finishMission": "MIS_HILDA_MEAT", "learn": "RECIPE_STEW"}
+    },
+    "DIA_HILDA_TEACH_FRYING": {
+      "who": ["bau_951_hilda"],
+      "order": 300,
+      "player": "Naucz mnie smażyć mięso. (2 punkty nauki)",
+      "text": "Patelnia gorąca, ręka szybka. Jak syczy, to dobrze, jak się dymi, to też dobrze, tylko głodniej.",
+      "when": {"missionDone": "MIS_HILDA_TURNIPS", "attitude": ["friend", "neutral"], "not": {"recipe": "RECIPE_FRIED_MEAT"}},
+      "do": {"points": -2, "learn": "RECIPE_FRIED_MEAT"}
+    },
+    "DIA_VINO_LIGHTS": {
+      "who": ["bau_952_vino"],
+      "once": true,
+      "order": 25,
+      "player": "Widziałeś coś nocą przy zagrodzie?",
+      "text": "Ja? Nocą śpię. No dobrze, nie zawsze. Widziałem światła, wysoko, przy starej kopalni. Duchy górników. Albo ktoś, komu smakuje baranina.",
+      "when": {"missionActive": "MIS_MALETH_GATE"}
+    },
+    "DIA_VINO_MOONSHINE": {
+      "who": ["bau_952_vino"],
+      "order": 40,
+      "player": "Co tak pachnie za stodołą?",
+      "text": "Ciszej! To... lekarstwo. Na smutek. Kociołek mi zgasł i nie mam czym palić. Trzy bryły węgla i będziesz moim bratem.",
+      "when": {"dialogue": "DIA_VINO_BEER", "missionAvailable": "MIS_VINO_MOONSHINE", "attitude": ["friend", "neutral"]}
+    },
+    "DIA_VINO_MOONSHINE_WHERE": {
+      "after": ["DIA_VINO_MOONSHINE"],
+      "order": 10,
+      "player": "Skąd wziąć węgiel?",
+      "text": "W starej kopalni, tej w górze, stoi jeszcze wózek. Z kilofem coś się wydłubie. Uważaj, mieszkają tam nieprzyjemni ludzie."
+    },
+    "DIA_VINO_MOONSHINE_YES": {
+      "after": ["DIA_VINO_MOONSHINE", "DIA_VINO_MOONSHINE_WHERE"],
+      "order": 20,
+      "player": "Lobart się nie dowie. Pomogę.",
+      "text": "Wiedziałem, że masz serce. I nos.",
+      "do": {"startMission": "MIS_VINO_MOONSHINE"}
+    },
+    "DIA_VINO_MOONSHINE_NO": {
+      "after": ["DIA_VINO_MOONSHINE", "DIA_VINO_MOONSHINE_WHERE"],
+      "order": 30,
+      "player": "Nie chcę mieć z tym nic wspólnego.",
+      "text": "To niczego nie wąchałeś. Umowa?"
+    },
+    "DIA_VINO_MOONSHINE_DELIVER": {
+      "who": ["bau_952_vino"],
+      "order": 40,
+      "player": "Trzy bryły węgla, bracie.",
+      "text": "Czarne złoto! Masz, trzy butelki z ostatniej partii. Pij na siedząco.",
+      "when": {"missionReady": "MIS_VINO_MOONSHINE"},
+      "do": {"finishMission": "MIS_VINO_MOONSHINE"}
+    },
+    "DIA_VINO_TEACH_FIGHTING": {
+      "who": ["bau_952_vino"],
+      "order": 300,
+      "player": "Podobno umiesz się bić. Naucz mnie. (5 punktów nauki, 25 sztuk złota)",
+      "text": "W karczmie nauczysz się więcej niż u paladynów. Nisko na nogach, topór blisko i nigdy nie patrz tam, gdzie bijesz.",
+      "when": {"dialogue": "DIA_VINO_BEER", "attitude": ["friend", "neutral"], "stats": {"OneHanded": {"max": 50}}},
+      "do": {"points": -5, "gold": -25, "raise": {"OneHanded": 5}}
+    },
+    "DIA_MALETH_WOLVES": {
+      "who": ["bau_954_maleth"],
+      "order": 30,
+      "player": "Mogę się rozejrzeć za tymi wilkami.",
+      "text": "Naprawdę? Kręcą się na południe stąd, pod lasem. Gdyby ubyło trzech, spałbym jak kamień.",
+      "when": {"dialogue": "DIA_MALETH_WORRY", "missionAvailable": "MIS_MALETH_WOLVES", "attitude": ["friend", "neutral"]}
+    },
+    "DIA_MALETH_WOLVES_YES": {
+      "after": ["DIA_MALETH_WOLVES"],
+      "order": 10,
+      "player": "Trzy wilki. Załatwione.",
+      "text": "Nie podchodź do całego stada naraz. Łuk to dobry przyjaciel pasterza.",
+      "do": {"startMission": "MIS_MALETH_WOLVES"}
+    },
+    "DIA_MALETH_WOLVES_NO": {
+      "after": ["DIA_MALETH_WOLVES"],
+      "order": 20,
+      "player": "Najpierw się przygotuję.",
+      "text": "Rozsądnie. Nierozsądnych zakopuje się za stodołą."
+    },
+    "DIA_MALETH_WOLVES_DELIVER": {
+      "who": ["bau_954_maleth"],
+      "order": 30,
+      "player": "Trzy wilki mniej.",
+      "text": "Dziękuję! Tylko że... dziś rano znowu brakowało jednej owcy. A furtka była zamknięta. Na skobel.",
+      "when": {"missionReady": "MIS_MALETH_WOLVES"},
+      "do": {"finishMission": "MIS_MALETH_WOLVES"}
+    },
+    "DIA_MALETH_GATE": {
+      "who": ["bau_954_maleth"],
+      "order": 31,
+      "player": "Kto zamyka za sobą furtkę po kradzieży owcy?",
+      "text": "Ktoś, kto chce wrócić. Vino włóczy się nocami, a Mirka czyta z ziemi jak z księgi. Zapytasz ich? Mnie zbywają.",
+      "when": {"missionDone": "MIS_MALETH_WOLVES", "missionAvailable": "MIS_MALETH_GATE", "attitude": ["friend", "neutral"]}
+    },
+    "DIA_MALETH_GATE_YES": {
+      "after": ["DIA_MALETH_GATE"],
+      "order": 10,
+      "player": "Zapytam oboje.",
+      "text": "Tylko delikatnie z Vinem. On się boi duchów i Lobarta.",
+      "do": {"startMission": "MIS_MALETH_GATE"}
+    },
+    "DIA_MALETH_GATE_DELIVER": {
+      "who": ["bau_954_maleth"],
+      "order": 31,
+      "player": "Owce kradną bandyci ze starej kopalni.",
+      "text": "Bandyci! A ja mówiłem, że wilki nie otwierają furtki. Powiedz o tym Lobartowi, mnie nie uwierzy.",
+      "when": {"missionReady": "MIS_MALETH_GATE"},
+      "do": {"finishMission": "MIS_MALETH_GATE"}
+    },
+    "DIA_MALETH_OLD_WOLF": {
+      "who": ["bau_954_maleth"],
+      "order": 32,
+      "player": "Jest w tym lesie coś większego niż wilki?",
+      "text": "Jest. Stary, siwy, poluje sam. Mój ojciec stracił przez niego trzy palce. Za jego pazury oddam wszystko, co odłożyłem: sto pięćdziesiąt sztuk złota.",
+      "when": {"missionDone": "MIS_MALETH_WOLVES", "missionAvailable": "MIS_MALETH_OLD_WOLF", "attitude": ["friend", "neutral"]}
+    },
+    "DIA_MALETH_OLD_WOLF_YES": {
+      "after": ["DIA_MALETH_OLD_WOLF"],
+      "order": 10,
+      "player": "Przyniosę ci te pazury.",
+      "text": "Szukaj wysoko, nad starą kopalnią. I nie idź w pojedynkę, jeśli masz z kim.",
+      "do": {"startMission": "MIS_MALETH_OLD_WOLF"}
+    },
+    "DIA_MALETH_OLD_WOLF_NO": {
+      "after": ["DIA_MALETH_OLD_WOLF"],
+      "order": 20,
+      "player": "Lubię swoje palce.",
+      "text": "Ojciec też lubił."
+    },
+    "DIA_MALETH_OLD_WOLF_DELIVER": {
+      "who": ["bau_954_maleth"],
+      "order": 32,
+      "player": "To pazury starego wilka.",
+      "text": "Na Innosa... Powieszę je nad furtką. Niech każdy widzi. Oto złoto, co do sztuki.",
+      "when": {"missionReady": "MIS_MALETH_OLD_WOLF"},
+      "do": {"finishMission": "MIS_MALETH_OLD_WOLF"}
+    },
+    "DIA_MALETH_TEACH_SKINNING": {
+      "who": ["bau_954_maleth"],
+      "order": 300,
+      "player": "Naucz mnie oprawiać zwierzynę. (5 punktów nauki)",
+      "text": "Nóż ostry, ręka lekka. Od brzucha, nigdy od grzbietu. Skóra i kły to też złoto, tylko brudniejsze.",
+      "when": {"attitude": ["friend", "neutral"], "noFact": "SKILL_SKINNING"},
+      "do": {"points": -5, "remember": "SKILL_SKINNING"}
+    },
+    "DIA_MALETH_TEACH_BOW": {
+      "who": ["bau_954_maleth"],
+      "order": 301,
+      "player": "Naucz mnie strzelać z łuku. (5 punktów nauki, 25 sztuk złota)",
+      "text": "Oddychaj. Pasterz nie strzela często, ale strzela raz. Jeszcze raz. No, wilk by się zdziwił.",
+      "when": {"missionDone": "MIS_MALETH_WOLVES", "attitude": ["friend", "neutral"], "stats": {"Bow": {"max": 50}}},
+      "do": {"points": -5, "gold": -25, "raise": {"Bow": 5}}
+    },
+    "DIA_MALETH_HORSE": {
+      "who": ["bau_954_maleth"],
+      "order": 60,
+      "player": "Ten gniady w stajni jest na sprzedaż?",
+      "text": "Dla dobrych ludzi tak. Osiemset sztuk złota. Jada rzepę i jabłka, nie lubi krzyku. Jak go zagłodzisz, to go nie wypuszczę.",
+      "when": {"attitude": "friend", "horse": false}
+    },
+    "DIA_MALETH_HORSE_YES": {
+      "after": ["DIA_MALETH_HORSE"],
+      "order": 10,
+      "player": "Oto osiemset sztuk złota.",
+      "text": "Dbaj o niego. Czeka w stajni za domem, z nikim innym nie pójdzie.",
+      "do": {"gold": -800, "horse": "npc:horse"}
+    },
+    "DIA_MALETH_HORSE_NO": {
+      "after": ["DIA_MALETH_HORSE"],
+      "order": 20,
+      "player": "Muszę jeszcze odłożyć.",
+      "text": "On się nigdzie nie wybiera."
+    },
+    "DIA_MIRKA_TRACKS": {
+      "who": ["npc:bau_5001_mirka"],
+      "once": true,
+      "order": 25,
+      "player": "Widziałaś ślady przy zagrodzie?",
+      "text": "Ciężkie buty, podkute. Dwóch, może trzech. I jedna owca, która wcale nie chciała iść. Prowadzą na wschód, pod górę.",
+      "when": {"missionActive": "MIS_MALETH_GATE"}
+    },
+    "DIA_MIRKA_HEALING": {
+      "who": ["npc:bau_5001_mirka"],
+      "order": 25,
+      "player": "Źle się czuję. (20 sztuk złota)",
+      "text": "Pokaż. No tak. To będzie szczypać, to będzie gorzkie, a to jest za darmo: nie rób tego więcej.",
+      "when": {"ill": true, "not": {"missionDone": "MIS_MIRKA_FEVER"}, "attitude": ["friend", "neutral", "cold"]},
+      "do": {"gold": -20, "cure": true}
+    },
+    "DIA_MIRKA_HEALING_FREE": {
+      "who": ["npc:bau_5001_mirka"],
+      "order": 25,
+      "player": "Znowu mnie coś dopadło.",
+      "text": "Siadaj. Od ciebie złota nie wezmę. Wypij do dna i nie wąchaj.",
+      "when": {"ill": true, "missionDone": "MIS_MIRKA_FEVER", "attitude": ["friend", "neutral"]},
+      "do": {"cure": true}
+    },
+    "DIA_MIRKA_FEVER": {
+      "who": ["npc:bau_5001_mirka"],
+      "order": 35,
+      "player": "Dużo masz ostatnio chorych.",
+      "text": "Gorączka. Pół farmy kaszle. Babka wieszała ludziom na szyi wilcze kły. Potrzebuję trzech. Śmiej się, śmiej, ale jej ludzie dożywali starości.",
+      "when": {"missionDone": "MIS_MIRKA_HERBS", "missionAvailable": "MIS_MIRKA_FEVER", "attitude": ["friend", "neutral"]}
+    },
+    "DIA_MIRKA_FEVER_YES": {
+      "after": ["DIA_MIRKA_FEVER"],
+      "order": 10,
+      "player": "Zdobędę kły.",
+      "text": "Maleth pokaże ci, jak je wyjąć, żeby nie popękały.",
+      "do": {"startMission": "MIS_MIRKA_FEVER"}
+    },
+    "DIA_MIRKA_FEVER_NO": {
+      "after": ["DIA_MIRKA_FEVER"],
+      "order": 20,
+      "player": "To zabobon.",
+      "text": "Gorączka też tak mówi."
+    },
+    "DIA_MIRKA_FEVER_DELIVER": {
+      "who": ["npc:bau_5001_mirka"],
+      "order": 35,
+      "player": "Trzy wilcze kły.",
+      "text": "Całe, ani jednej rysy. Ciebie od dziś leczę za darmo. I nie, nie musisz nosić kła. Chociaż...",
+      "when": {"missionReady": "MIS_MIRKA_FEVER"},
+      "do": {"finishMission": "MIS_MIRKA_FEVER"}
+    },
+    "DIA_FARM_RAID": {
+      "who": ["FAC_LOBART"],
+      "once": true,
+      "order": 410,
+      "player": "Czego się tu najbardziej boicie?",
+      "text": "Bandytów. Schodzą na trakt, biorą, co chcą, i potem przez pół dnia w spichlerzu hula wiatr. Jak kto stanie z nami, tego Lobart nie zapomni.",
+      "when": {"attitude": ["friend", "neutral"]}
+    },
+    "DIA_FARM_PRICES": {
+      "who": ["bau_951_hilda"],
+      "once": true,
+      "order": 60,
+      "player": "Od czego zależą wasze ceny?",
+      "text": "Od ziemi, moje złoto. Zadbane pole, to i rzepa tania. A jak ktoś wykupi pół półki, to reszta drożeje. Nie ja to wymyśliłam.",
+      "when": {"attitude": ["friend", "neutral"]}
+    },
+    "DIA_GUARD_ARREST": {
+      "who": ["FAC_GUARDS"],
+      "order": 6,
+      "player": "Nie mam złota. Odsiedzę swoje.",
+      "text": "Twoja wola. Ręce przed siebie i marsz do celi. Bez sztuczek.",
+      "when": {"fine": {"FAC_KHORINIS": {"min": 1}}},
+      "do": {"jail": true}
+    },
+    // Lobart
+    "DIA_LOBART_HELLO_FIRST": {
+      "who": ["bau_950_lobart"], "kind": "Greeting", "once": true, "order": 10,
+      "text": "Stój no. Nie jesteś stąd. Po rzepę przyszedłeś czy za robotą?",
+      "when": { "missionNew": "MIS_LOBART_TURNIPS", "attitude": ["friend", "neutral"] }
+    },
+    "DIA_LOBART_HELLO_READY": {
+      "who": ["bau_950_lobart"], "kind": "Greeting", "order": 20,
+      "text": "Pełen worek, brudne kolana. Od razu widać, kto pracował.",
+      "when": { "missionReady": "MIS_LOBART_TURNIPS", "attitude": ["friend", "neutral"] }
+    },
+    "DIA_LOBART_HELLO_RUNNING": {
+      "who": ["bau_950_lobart"], "kind": "Greeting", "order": 30,
+      "text": ["Rzepa sama do wozu nie wskoczy.", "Pole czeka, a ty stoisz."],
+      "when": { "missionActive": "MIS_LOBART_TURNIPS", "attitude": ["friend", "neutral"] }
+    },
+    "DIA_LOBART_HELLO_AFTER": {
+      "who": ["bau_950_lobart"], "kind": "Greeting", "order": 40,
+      "text": ["A, {player}. Pole czyste jak stół, dobra robota.", "{player}! Takich ludzi mi tu trzeba. Co jest?"],
+      "when": { "missionDone": "MIS_LOBART_TURNIPS", "attitude": ["friend", "neutral"] }
+    },
+    "DIA_LOBART_HELLO": {
+      "who": ["bau_950_lobart"], "kind": "Greeting", "order": 50,
+      "text": ["Znowu ty. Mów, robota czeka.", "No? Słucham."],
+      "when": { "attitude": ["friend", "neutral"] }
+    },
+    "DIA_LOBART_WHO_ARE_YOU": {
+      "who": ["bau_950_lobart"], "once": true, "order": 10,
+      "player": "Kim jesteś?",
+      "text": "Lobart. Ta farma karmi pół miasta, a drugie pół i tak narzeka."
+    },
+    "DIA_LOBART_PEOPLE": {
+      "who": ["bau_950_lobart"], "once": true, "order": 20,
+      "player": "Kto tu jeszcze pracuje?",
+      "text": "Vino grabi, Maleth zamiata, a moja Hilda rządzi w kuchni i pilnuje mnie. Zielarka Mirka stoi przy trakcie, tuż za polem.",
+      "when": { "dialogue": "DIA_LOBART_WHO_ARE_YOU" }
+    },
+    "DIA_LOBART_CITY": {
+      "who": ["bau_950_lobart"], "once": true, "order": 30,
+      "player": "Jak ci się żyje z miastem?",
+      "text": "Kupcy chcą taniej, straż chce podatek, a ja chcę, żeby jedni i drudzy zostawili mnie w spokoju.",
+      "when": { "dialogue": "DIA_LOBART_WHO_ARE_YOU" }
+    },
+    "DIA_LOBART_WORK": {
+      "who": ["bau_950_lobart"], "order": 40,
+      "player": "Szukam roboty.",
+      "text": "Robota jest, tylko chętnych brak. Rzepa przy stodole zaraz zacznie gnić. Trzeba zebrać dwadzieścia sztuk.",
+      "when": { "missionAvailable": "MIS_LOBART_TURNIPS", "attitude": ["friend", "neutral"] }
+    },
+    "DIA_LOBART_WORK_PAY": {
+      "after": ["DIA_LOBART_WORK"], "order": 10,
+      "player": "Co z tego będę miał?",
+      "text": "Trzydzieści sztuk złota. I powiem ludziom, że można z tobą handlować. To co?"
+    },
+    "DIA_LOBART_WORK_YES": {
+      "after": ["DIA_LOBART_WORK", "DIA_LOBART_WORK_PAY"], "order": 20,
+      "player": "Dobra, zbiorę tę rzepę.",
+      "text": "No to schylaj się, póki jasno. I nie podjadaj, liczę każdą sztukę.",
+      "do": { "startMission": "MIS_LOBART_TURNIPS" }
+    },
+    "DIA_LOBART_WORK_NO": {
+      "after": ["DIA_LOBART_WORK", "DIA_LOBART_WORK_PAY"], "order": 30,
+      "player": "Grzebanie w ziemi to nie dla mnie.",
+      "text": "To nie zawracaj mi głowy. Jak zgłodniejesz, wiesz, gdzie mnie szukać."
+    },
+    "DIA_LOBART_TURNIPS_HOW_MANY": {
+      "who": ["bau_950_lobart"], "order": 40,
+      "player": "Co z tą rzepą?",
+      "text": "Jeszcze nie wszystko. Brakuje: {left:MIS_LOBART_TURNIPS}. Pole jest przy stodole, trudno je przegapić.",
+      "when": { "missionActive": "MIS_LOBART_TURNIPS", "not": { "missionReady": "MIS_LOBART_TURNIPS" } }
+    },
+    "DIA_LOBART_TURNIPS_DELIVER": {
+      "who": ["bau_950_lobart"], "order": 40,
+      "player": "Przyniosłem twoją rzepę.",
+      "text": "Dwadzieścia, zgadza się. Porządna robota, {player}. Masz tu swoje złoto. Od dziś kupisz u nas, co zechcesz.",
+      "when": { "missionReady": "MIS_LOBART_TURNIPS" }, "do": { "finishMission": "MIS_LOBART_TURNIPS" }
+    },
+    "DIA_LOBART_HILDA": {
+      "who": ["bau_950_lobart"], "order": 50,
+      "player": "Masz dla mnie coś jeszcze?",
+      "text": "Jedna sprawa. Hilda czeka w kuchni na rzepę, a ja nie mam kogo posłać. Zaniesiesz jej pięć sztuk?",
+      "when": { "missionDone": "MIS_LOBART_TURNIPS", "missionAvailable": "MIS_HILDA_TURNIPS", "attitude": ["friend", "neutral"] }
+    },
+    "DIA_LOBART_HILDA_YES": {
+      "after": ["DIA_LOBART_HILDA"], "order": 10,
+      "player": "Zaniosę.",
+      "text": "Trzymaj. Tylko nie daj jej czekać, bo wszyscy zostaniemy bez obiadu.",
+      "do": { "startMission": "MIS_HILDA_TURNIPS", "give": { "ITPL_BEET": 5 } }
+    },
+    "DIA_LOBART_HILDA_NO": {
+      "after": ["DIA_LOBART_HILDA"], "order": 20,
+      "player": "Nie jestem chłopcem na posyłki.",
+      "text": "Jak wolisz. Sam jej zaniosę, kiedy skończę."
+    },
+    "DIA_LOBART_HILDA_WHERE": {
+      "who": ["bau_950_lobart"], "order": 50,
+      "player": "Gdzie znajdę Hildę?",
+      "text": "W domu, przy garnkach. Idź za zapachem.",
+      "when": { "missionActive": "MIS_HILDA_TURNIPS" }
+    },
+    "DIA_LOBART_CONSENT": {
+      "who": ["bau_950_lobart"], "order": 60,
+      "player": "Źle zaczęliśmy. Jak mogę to naprawić?",
+      "text": "Dwadzieścia sztuk złota za kłopot i zapominam. Do następnego razu.",
+      "when": { "attitude": "cold" }, "do": { "gold": -20, "affinity": 25 }
+    },
+    "DIA_LOBART_NO_WARES": {
+      "who": ["bau_950_lobart"], "order": 900,
+      "player": "Pokaż mi swoje towary.",
+      "text": "Handluję z tymi, co znają się na robocie. Najpierw popracuj, potem pogadamy o towarze.",
+      "when": { "attitude": ["friend", "neutral"] }
+    },
+
+    // Hilda
+    "DIA_HILDA_HELLO_FIRST": {
+      "who": ["bau_951_hilda"], "kind": "Greeting", "once": true, "order": 10,
+      "text": "Buty! Dopiero co było zamiecione. No już, wejdź, skoro wszedłeś.",
+      "when": { "missionNew": "MIS_HILDA_TURNIPS", "attitude": ["friend", "neutral"] }
+    },
+    "DIA_HILDA_HELLO_TURNIPS": {
+      "who": ["bau_951_hilda"], "kind": "Greeting", "order": 20,
+      "text": "Woda już kipi, a Lobart dalej się guzdrze. Ty od niego?",
+      "when": { "missionActive": "MIS_HILDA_TURNIPS", "attitude": ["friend", "neutral"] }
+    },
+    "DIA_HILDA_HELLO_AFTER": {
+      "who": ["bau_951_hilda"], "kind": "Greeting", "order": 30,
+      "text": ["Wejdź, {player}, ogrzej się. Garnek jeszcze ciepły.", "Mój ulubiony pomocnik! Głodny?"],
+      "when": { "missionDone": "MIS_HILDA_TURNIPS", "attitude": ["friend", "neutral"] }
+    },
+    "DIA_HILDA_HELLO": {
+      "who": ["bau_951_hilda"], "kind": "Greeting", "order": 40,
+      "text": ["Tylko niczego nie dotykaj, gorące.", "Mów, ale ja mieszam dalej."],
+      "when": { "attitude": ["friend", "neutral"] }
+    },
+    "DIA_HILDA_WHO_ARE_YOU": {
+      "who": ["bau_951_hilda"], "once": true, "order": 10,
+      "player": "Kim jesteś?",
+      "text": "Hilda, żona Lobarta. On myśli, że rządzi tą farmą. Nie wyprowadzaj go z błędu."
+    },
+    "DIA_HILDA_KITCHEN": {
+      "who": ["bau_951_hilda"], "once": true, "order": 20,
+      "player": "Co dziś gotujesz?",
+      "text": "To samo co wczoraj, tylko cieplejsze. Rzepa, trochę baraniny i cierpliwość.",
+      "when": { "dialogue": "DIA_HILDA_WHO_ARE_YOU" }
+    },
+    "DIA_HILDA_TURNIPS_DELIVER": {
+      "who": ["bau_951_hilda"], "order": 30,
+      "player": "Lobart przysyła rzepę.",
+      "text": "Nareszcie, woda już kipi. Dobry z ciebie człowiek, {player}. Weź miskę gulaszu, zasłużyłeś.",
+      "when": { "missionReady": "MIS_HILDA_TURNIPS" }, "do": { "finishMission": "MIS_HILDA_TURNIPS" }
+    },
+    "DIA_HILDA_TURNIPS_MISSING": {
+      "who": ["bau_951_hilda"], "order": 30,
+      "player": "Miałem ci przynieść rzepę.",
+      "text": "Miałeś. Do garnka brakuje jeszcze: {left:MIS_HILDA_TURNIPS}. Na polu rośnie nowa.",
+      "when": { "missionActive": "MIS_HILDA_TURNIPS", "not": { "missionReady": "MIS_HILDA_TURNIPS" } }
+    },
+    "DIA_HILDA_POT": {
+      "who": ["bau_951_hilda"], "once": true, "order": 40,
+      "player": "Mirka prosi o swój garnek.",
+      "text": "Garnek? A, ten z uchem! Bierz, i tak tylko zajmuje półkę. Pozdrów ją ode mnie.",
+      "when": { "missionActive": "MIS_MIRKA_HERBS" }
+    },
+    "DIA_HILDA_HUNGRY": {
+      "who": ["bau_951_hilda"], "repeat": { "minutes": 60 }, "order": 50,
+      "player": "Jestem głodny.",
+      "text": "Siadaj i jedz. Tylko nie mów Lobartowi, że dostałeś dokładkę.",
+      "when": { "missionDone": "MIS_HILDA_TURNIPS", "attitude": ["friend", "neutral"] }, "do": { "give": "ITFO_STEW" }
+    },
+
+    // Vino
+    "DIA_VINO_HELLO_FIRST": {
+      "who": ["bau_952_vino"], "kind": "Greeting", "once": true, "order": 10,
+      "text": "Uważaj na grabie. Raz już na nie wszedłem i do dziś widzę na lewe oko trochę krzywo.",
+      "when": { "attitude": ["friend", "neutral"] }
+    },
+    "DIA_VINO_HELLO": {
+      "who": ["bau_952_vino"], "kind": "Greeting", "order": 20,
+      "text": ["Dobrze, że jesteś. Mam wymówkę, żeby odpocząć.", "Szybko, zanim Lobart zobaczy, że stoję."],
+      "when": { "attitude": ["friend", "neutral"] }
+    },
+    "DIA_VINO_WHO_ARE_YOU": {
+      "who": ["bau_952_vino"], "once": true, "order": 10,
+      "player": "Kim jesteś?",
+      "text": "Vino. Grabię od świtu do zmierzchu, a ziemi jakoś nie ubywa."
+    },
+    "DIA_VINO_BEER": {
+      "who": ["bau_952_vino"], "repeat": { "minutes": 60 }, "order": 20,
+      "player": "Napijesz się piwa?",
+      "text": "Czy się napiję! {player}, jesteś najlepszym, co dziś spotkało to pole.",
+      "when": { "dialogue": "DIA_VINO_WHO_ARE_YOU", "attitude": ["friend", "neutral"] }, "do": { "take": "ITFO_BEER", "affinity": 10 }
+    },
+    "DIA_VINO_RUMOUR": {
+      "who": ["bau_952_vino"], "once": true, "order": 30,
+      "player": "Co się mówi na farmie?",
+      "text": "Mirka chodzi zła, bo ktoś nie oddał jej garnka. Kto by to mógł być, Hildo... Tylko nie mów, że wiesz ode mnie.",
+      "when": { "dialogue": "DIA_VINO_BEER" }
+    },
+
+    // Maleth
+    "DIA_MALETH_HELLO_FIRST": {
+      "who": ["bau_954_maleth"], "kind": "Greeting", "once": true, "order": 10,
+      "text": "Stań z boku, bo zamiatam. O, nowa twarz.",
+      "when": { "attitude": ["friend", "neutral"] }
+    },
+    "DIA_MALETH_HELLO": {
+      "who": ["bau_954_maleth"], "kind": "Greeting", "order": 20,
+      "text": ["Znowu naniosłeś błota.", "Miotła poczeka. Słucham."],
+      "when": { "attitude": ["friend", "neutral"] }
+    },
+    "DIA_MALETH_WHO_ARE_YOU": {
+      "who": ["bau_954_maleth"], "once": true, "order": 10,
+      "player": "Kim jesteś?",
+      "text": "Maleth. Zamiatam, pilnuję owiec i martwię się za całą resztę."
+    },
+    "DIA_MALETH_WORRY": {
+      "who": ["bau_954_maleth"], "once": true, "order": 20,
+      "player": "Czym się tak martwisz?",
+      "text": "Nocą coś chodzi wokół zagrody. Vino mówi, że wilki. Ale wilki nie otwierają furtki.",
+      "when": { "dialogue": "DIA_MALETH_WHO_ARE_YOU" }
+    },
+    "DIA_MALETH_GUARD": {
+      "after": ["DIA_MALETH_WORRY"], "order": 10,
+      "player": "Mówiłeś o tym straży?",
+      "text": "Mówiłem. Kazali mi lepiej zamykać furtkę."
+    },
+    "DIA_MALETH_LOOK_AROUND": {
+      "after": ["DIA_MALETH_WORRY"], "order": 20,
+      "player": "Będę miał oczy otwarte.",
+      "text": "Dzięki. Od razu mi trochę lżej.",
+      "do": { "affinity": 5 }
+    },
+
+    // Vino: the wine hidden behind the farm
+    "DIA_VINO_WINE": {
+      "who": ["bau_952_vino"], "order": 35,
+      "player": "Wyglądasz, jakby ktoś umarł.",
+      "text": "Gorzej. Schowałem przed Lobartem butelkę wina, w krzaku za farmą. Poszedłem po nią wczoraj, a tam siedzi coś, co ma za dużo nóg. Przyniesiesz mi ją?",
+      "when": { "dialogue": "DIA_VINO_WHO_ARE_YOU", "missionAvailable": "MIS_VINO_WINE", "attitude": ["friend", "neutral"] }
+    },
+    "DIA_VINO_WINE_WHERE": {
+      "after": ["DIA_VINO_WINE"], "order": 10,
+      "player": "Gdzie dokładnie?",
+      "text": "Idź do Maletha na pastwisko, a potem dalej na zachód, do niskich krzaków. Usłyszysz to, zanim zobaczysz. Klika."
+    },
+    "DIA_VINO_WINE_YES": {
+      "after": ["DIA_VINO_WINE", "DIA_VINO_WINE_WHERE"], "order": 20,
+      "player": "Przyniosę ci to wino.",
+      "text": "Tylko nie wypij po drodze! I weź coś dłuższego niż nóż.",
+      "do": { "startMission": "MIS_VINO_WINE" }
+    },
+    "DIA_VINO_WINE_NO": {
+      "after": ["DIA_VINO_WINE", "DIA_VINO_WINE_WHERE"], "order": 30,
+      "player": "Pij wodę, zdrowsza.",
+      "text": "Wodę? Od wody rdzewieją grabie."
+    },
+    "DIA_VINO_WINE_MISSING": {
+      "who": ["bau_952_vino"], "order": 35,
+      "player": "Gdzie jest to twoje wino?",
+      "text": "W krzaku za pastwiskiem, na zachód od Maletha. Jeśli po drodze pękła butelka, nic mi nie mów, tylko przynieś drugą.",
+      "when": { "missionActive": "MIS_VINO_WINE", "not": { "missionReady": "MIS_VINO_WINE" } }
+    },
+    "DIA_VINO_WINE_DELIVER": {
+      "who": ["bau_952_vino"], "order": 35,
+      "player": "Oto twoja butelka.",
+      "text": "Cała! A to coś z nogami? Nie, nie mów, będę spał gorzej. Masz, to moje oszczędności. I łyk czegoś mocniejszego.",
+      "when": { "missionReady": "MIS_VINO_WINE" }, "do": { "finishMission": "MIS_VINO_WINE" }
+    },
+
+    // Maleth: supper from the campfire
+    "DIA_MALETH_SUPPER": {
+      "who": ["bau_954_maleth"], "order": 25,
+      "player": "Jadłeś coś dzisiaj?",
+      "text": "Suchy chleb. Od tygodnia. Hilda gotuje w domu, a ja nie zostawię owiec samych. Mam trochę surowego mięsa, ale tu nie wolno mi palić ognia. Upieczesz mi je?",
+      "when": { "dialogue": "DIA_MALETH_WHO_ARE_YOU", "missionAvailable": "MIS_MALETH_SUPPER", "attitude": ["friend", "neutral"] }
+    },
+    "DIA_MALETH_SUPPER_YES": {
+      "after": ["DIA_MALETH_SUPPER"], "order": 10,
+      "player": "Dawaj to mięso. Tylko pokaż, jak się to robi.",
+      "text": "Nad żarem, nie w płomieniu, i obracaj, zanim zacznie skwierczeć. Ognisko pali się przy młynie, na wschód od domu. Patelnia tam leży.",
+      "do": { "startMission": "MIS_MALETH_SUPPER", "give": { "ITFOMUTTONRAW": 3 }, "learn": "RECIPE_ROASTED_MEAT" }
+    },
+    "DIA_MALETH_SUPPER_NO": {
+      "after": ["DIA_MALETH_SUPPER"], "order": 20,
+      "player": "Nie jestem kucharzem.",
+      "text": "Ja też nie. Dlatego jem chleb."
+    },
+    "DIA_MALETH_SUPPER_MISSING": {
+      "who": ["bau_954_maleth"], "order": 25,
+      "player": "Co z twoją kolacją?",
+      "text": "Czekam i burczy mi w brzuchu. Brakuje: {left:MIS_MALETH_SUPPER}. Ma być prosto z ogniska przy młynie. Jeśli mięso się spaliło, surowe znajdziesz u wilków.",
+      "when": { "missionActive": "MIS_MALETH_SUPPER", "not": { "missionReady": "MIS_MALETH_SUPPER" } }
+    },
+    "DIA_MALETH_SUPPER_DELIVER": {
+      "who": ["bau_954_maleth"], "order": 25,
+      "player": "Kolacja, prosto z ognia.",
+      "text": "Jeszcze gorące! Nawet owce się oglądają. Weź mleko, świeże, i parę monet. Pasterz też umie się odwdzięczyć.",
+      "when": { "missionReady": "MIS_MALETH_SUPPER" }, "do": { "finishMission": "MIS_MALETH_SUPPER" }
+    },
+
+    // Hilda: the lost ring
+    "DIA_HILDA_RING": {
+      "who": ["bau_951_hilda"], "order": 56,
+      "player": "Czemu chowasz rękę?",
+      "text": "Ciszej, Lobart usłyszy! Zgubiłam pierścień po matce. Szłam ścieżką od stodoły do tablicy ogłoszeń i dopiero w domu zobaczyłam pusty palec. Poszukasz?",
+      "when": { "dialogue": "DIA_HILDA_WHO_ARE_YOU", "missionAvailable": "MIS_HILDA_RING", "attitude": ["friend", "neutral"] }
+    },
+    "DIA_HILDA_RING_YES": {
+      "after": ["DIA_HILDA_RING"], "order": 10,
+      "player": "Poszukam.",
+      "text": "Zajrzyj pod krzaki przy drodze, potknęłam się tam o korzeń. Srebrny, cienki, nic wielkiego. Dla mnie wszystko.",
+      "do": { "startMission": "MIS_HILDA_RING" }
+    },
+    "DIA_HILDA_RING_NO": {
+      "after": ["DIA_HILDA_RING"], "order": 20,
+      "player": "Powiedz po prostu Lobartowi.",
+      "text": "Dobra rada. Od kogoś, kto nie jest jego żoną."
+    },
+    "DIA_HILDA_RING_MISSING": {
+      "who": ["bau_951_hilda"], "order": 56,
+      "player": "Gdzie mam szukać pierścienia?",
+      "text": "Na zachód od stodoły, przy ścieżce do tablicy ogłoszeń. Pod krzakami, tam gdzie się potknęłam.",
+      "when": { "missionActive": "MIS_HILDA_RING", "not": { "missionReady": "MIS_HILDA_RING" } }
+    },
+    "DIA_HILDA_RING_DELIVER": {
+      "who": ["bau_951_hilda"], "order": 56,
+      "player": "Czy to ten pierścień?",
+      "text": "Ten! Niech cię Innos prowadzi, {player}. Weź złoto z garnka na czarną godzinę i miskę gulaszu. I ani słowa mężowi.",
+      "when": { "missionReady": "MIS_HILDA_RING" }, "do": { "finishMission": "MIS_HILDA_RING" }
+    },
+
+    // Lobart: the lost rakes
+    "DIA_LOBART_RAKES": {
+      "who": ["bau_950_lobart"], "order": 57,
+      "player": "Czego tak szukasz?",
+      "text": "Grabi! Trzy pary zginęły w tydzień. Bandyta by ich nie ruszył, więc to moi. Patrzą w ziemię i mówią, że nic nie wiedzą. Tobie może powiedzą.",
+      "when": { "missionDone": "MIS_LOBART_TURNIPS", "missionAvailable": "MIS_LOBART_RAKES", "attitude": ["friend", "neutral"] }
+    },
+    "DIA_LOBART_RAKES_YES": {
+      "after": ["DIA_LOBART_RAKES"], "order": 10,
+      "player": "Pogadam z nimi.",
+      "text": "Parobkowie są na polu od rana. Przynieś wszystkie trzy, a zapłacę. Nowe kosztowałyby mnie więcej.",
+      "do": { "startMission": "MIS_LOBART_RAKES" }
+    },
+    "DIA_LOBART_RAKES_NO": {
+      "after": ["DIA_LOBART_RAKES"], "order": 20,
+      "player": "Może same wrócą.",
+      "text": "Prędzej rzepa sama wskoczy do wozu."
+    },
+    "DIA_LOBART_RAKES_MISSING": {
+      "who": ["bau_950_lobart"], "order": 57,
+      "player": "Co z tymi grabiami?",
+      "text": "Dalej brakuje: {left:MIS_LOBART_RAKES}. Przyciśnij parobków na polu. Oni wiedzą, tylko się wstydzą.",
+      "when": { "missionActive": "MIS_LOBART_RAKES", "not": { "missionReady": "MIS_LOBART_RAKES" } }
+    },
+    "DIA_LOBART_RAKES_DELIVER": {
+      "who": ["bau_950_lobart"], "order": 57,
+      "player": "Trzy pary grabi. Nikt ich nie ukradł.",
+      "text": "Rzucili je tam, gdzie zasnęli, co? Tak myślałem. Masz zapłatę, {player}. A z nimi sam porozmawiam.",
+      "when": { "missionReady": "MIS_LOBART_RAKES" }, "do": { "finishMission": "MIS_LOBART_RAKES" }
+    },
+
+    // The others on Lobart's farm
+    "DIA_FARMHAND_RAKES": {
+      "who": ["bau_953_bauer", "bau_955_bauer"], "once": true, "order": 20,
+      "player": "Lobart szuka grabi. Wiesz coś o tym?",
+      "text": "Tylko mu nie mów... Człowiek przyśnie w cieniu, a potem zapomni, gdzie był cień. Jedne leżą przy płocie między polami, drugie pod krzakiem na południe od dużego pola, trzecie przy snopkach za polem północnym.",
+      "when": { "missionActive": "MIS_LOBART_RAKES" }
+    },
+    "DIA_FARMHAND_WHO_ARE_YOU": {
+      "who": ["bau_953_bauer", "bau_955_bauer"], "once": true, "order": 10,
+      "player": "Kim jesteś?",
+      "text": "Nikt ważny. Dzierżę widły, gdy każą, i śpię, gdy pozwolą."
+    },
+    "DIA_FARM_HELLO_AFTER": {
+      "who": ["FAC_LOBART"], "kind": "Greeting", "order": 100,
+      "text": ["To ty zebrałeś rzepę? Lobart nie mógł się nachwalić.", "Mniej schylania dla nas wszystkich. Czego potrzebujesz?"],
+      "when": { "missionDone": "MIS_LOBART_TURNIPS", "attitude": ["friend", "neutral"] }
+    },
+    "DIA_FARM_WORK": {
+      "who": ["FAC_LOBART"], "once": true, "order": 400,
+      "player": "Szukam roboty.",
+      "text": "Pogadaj z Lobartem. Rzepa gnije mu na polu, a nas jest za mało.",
+      "when": { "missionAvailable": "MIS_LOBART_TURNIPS", "attitude": ["friend", "neutral"] }
+    },
+    "DIA_FARM_NO_WARES": {
+      "who": ["bau_951_hilda", "npc:bau_5001_mirka"], "order": 890,
+      "player": "Pokaż mi swoje towary.",
+      "text": "Obcym nie sprzedajemy. Spytaj Lobarta o robotę, a jak będzie zadowolony, to i my będziemy.",
+      "when": { "attitude": ["friend", "neutral"] }
+    },
+
+    // Mirka
+    "DIA_MIRKA_HELLO_DISLIKE": {
+      "who": ["npc:bau_5001_mirka"], "kind": "Greeting", "order": 10,
+      "text": "Słyszałam o tobie od Lobarta. Nic dobrego.",
+      "when": { "attitude": "cold" }
+    },
+    "DIA_MIRKA_HELLO_FIRST": {
+      "who": ["npc:bau_5001_mirka"], "kind": "Greeting", "once": true, "order": 20,
+      "text": "Ostrożnie, zaraz nadepniesz na szałwię! Ciebie tu jeszcze nie widziałam."
+    },
+    "DIA_MIRKA_HELLO_AFTER": {
+      "who": ["npc:bau_5001_mirka"], "kind": "Greeting", "order": 30,
+      "text": ["{player}! Maść wyszła jak trzeba, dzięki tobie.", "Dla ciebie zawsze mam chwilę."],
+      "when": { "missionDone": "MIS_MIRKA_HERBS" }
+    },
+    "DIA_MIRKA_HELLO_RUNNING": {
+      "who": ["npc:bau_5001_mirka"], "kind": "Greeting", "order": 40,
+      "text": "I jak? Znalazłeś wszystko?",
+      "when": { "missionActive": "MIS_MIRKA_HERBS" }
+    },
+    "DIA_MIRKA_HELLO": {
+      "who": ["npc:bau_5001_mirka"], "kind": "Greeting", "order": 50,
+      "text": ["{player}, prawda? Patrz pod nogi.", "Zioła rosną, dzień leci. Czego ci trzeba?"]
+    },
+    "DIA_MIRKA_WHO_ARE_YOU": {
+      "who": ["npc:bau_5001_mirka"], "once": true, "order": 10,
+      "player": "Kim jesteś?",
+      "text": "Mirka. Zbieram zioła i łatam ludzi Lobarta, kiedy się pokaleczą. Czyli codziennie."
+    },
+    "DIA_MIRKA_INTRODUCE_YOURSELF": {
+      "after": ["DIA_MIRKA_WHO_ARE_YOU"], "order": 10,
+      "player": "Jestem {player}. Miło cię poznać.",
+      "text": "Dobrze wychowany. To rzadkość przy tym trakcie.",
+      "do": { "affinity": 5, "npcAnimation": "T_GREETNOV" }
+    },
+    "DIA_MIRKA_SILENCE": {
+      "after": ["DIA_MIRKA_WHO_ARE_YOU"], "order": 20,
+      "player": "Zapamiętam.",
+      "text": "Zapamiętaj też, gdzie rośnie szałwia."
+    },
+    "DIA_MIRKA_HELP": {
+      "who": ["npc:bau_5001_mirka"], "order": 20,
+      "player": "Mogę ci w czymś pomóc?",
+      "text": "Robię maść dla ludzi Lobarta. Potrzebuję trzech roślin leczniczych i garnka, który pożyczyła Hilda. Pomożesz?",
+      "when": { "missionAvailable": "MIS_MIRKA_HERBS", "attitude": ["friend", "neutral"] }
+    },
+    "DIA_MIRKA_HELP_PAY": {
+      "after": ["DIA_MIRKA_HELP"], "order": 10,
+      "player": "A co z tego będę miał?",
+      "text": "Miksturę, trochę złota i dobre słowo na farmie. A ten, kto mi pomoże, może się ode mnie czegoś nauczyć."
+    },
+    "DIA_MIRKA_HELP_YES": {
+      "after": ["DIA_MIRKA_HELP", "DIA_MIRKA_HELP_PAY"], "order": 20,
+      "player": "Pomogę.",
+      "text": "Rośliny rosną tuż obok. Hildę znajdziesz w kuchni.",
+      "do": { "startMission": "MIS_MIRKA_HERBS" }
+    },
+    "DIA_MIRKA_HELP_NO": {
+      "after": ["DIA_MIRKA_HELP", "DIA_MIRKA_HELP_PAY"], "order": 30,
+      "player": "Innym razem.",
+      "text": "Zioła poczekają. Ludzie z ranami gorzej."
+    },
+    "DIA_MIRKA_DELIVER": {
+      "who": ["npc:bau_5001_mirka"], "order": 20,
+      "player": "Mam zioła i garnek od Hildy.",
+      "text": "Wszystko jest. Trzymaj miksturę, świeżo uwarzona. I parę monet, żebyś nie mówił, że Mirka skąpi.",
+      "when": { "missionReady": "MIS_MIRKA_HERBS" }, "do": { "finishMission": "MIS_MIRKA_HERBS" }
+    },
+    "DIA_MIRKA_MISSING": {
+      "who": ["npc:bau_5001_mirka"], "order": 20,
+      "player": "Czego jeszcze brakuje?",
+      "text": "Brakuje: {left:MIS_MIRKA_HERBS}. Rośliny rosną tuż za mną, a o garnek spytaj Hildę w kuchni.",
+      "when": { "missionActive": "MIS_MIRKA_HERBS", "not": { "missionReady": "MIS_MIRKA_HERBS" } }
+    },
+    "DIA_MIRKA_BANDAGE": {
+      "who": ["npc:bau_5001_mirka"], "repeat": { "minutes": 60 }, "order": 30,
+      "player": "Jestem ranny.",
+      "text": "Siadaj i nie jęcz. Za godzinę przyjdź po następny opatrunek, wcześniej nie mam z czego.",
+      "when": { "health": { "max": 60 }, "attitude": ["friend", "neutral"] }, "do": { "heal": 50 }
+    },
+    "DIA_MIRKA_TEACH": {
+      "who": ["npc:bau_5001_mirka"], "order": 40,
+      "player": "Nauczysz mnie warzyć mikstury?",
+      "text": "Nauczę. Składniki kosztują, więc pięćdziesiąt sztuk złota.",
+      "when": { "missionDone": "MIS_MIRKA_HERBS", "not": { "recipe": "RECIPE_HEALING_01" } }
+    },
+    "DIA_MIRKA_TEACH_PAYS": {
+      "after": ["DIA_MIRKA_TEACH"], "order": 10,
+      "player": "Oto złoto.",
+      "text": "Patrz uważnie: najpierw zioła, potem woda, nigdy odwrotnie. Stół znajdziesz u każdego alchemika.",
+      "do": { "gold": -50, "learn": "RECIPE_HEALING_01" }
+    },
+    "DIA_MIRKA_TEACH_HESITATE": {
+      "after": ["DIA_MIRKA_TEACH"], "order": 20,
+      "player": "Muszę to przemyśleć.",
+      "text": "Myśl. Nauka nie ucieknie."
+    },
+    "DIA_MIRKA_TEACH_NO": {
+      "who": ["npc:bau_5001_mirka"], "once": true, "order": 41,
+      "player": "Nauczysz mnie warzyć mikstury?",
+      "text": "Obcych nie uczę. Najpierw pomóż mi z maścią, wtedy zobaczę, czy masz do tego ręce.",
+      "when": { "dialogue": "DIA_MIRKA_WHO_ARE_YOU", "not": { "missionDone": "MIS_MIRKA_HERBS" } }
+    },
+    "DIA_MIRKA_HERBS": {
+      "who": ["npc:bau_5001_mirka"], "once": true, "order": 50,
+      "player": "Gdzie rosną najlepsze zioła?",
+      "text": "Za stodołą, od strony lasu. Masz dwie gałązki, żebyś wiedział, czego szukać.",
+      "when": { "dialogue": "DIA_MIRKA_WHO_ARE_YOU", "affinity": 20 }, "do": { "give": { "ITPL_BLUEPLANT": 2 } }
+    },
+    "DIA_MIRKA_HERBS_NO": {
+      "who": ["npc:bau_5001_mirka"], "once": true, "order": 51,
+      "player": "Gdzie rosną najlepsze zioła?",
+      "text": "Tego mówię tylko tym, których lubię.",
+      "when": { "dialogue": "DIA_MIRKA_WHO_ARE_YOU", "affinity": { "max": 19 }, "noDialogue": "DIA_MIRKA_HERBS" }
+    },
+    "DIA_MIRKA_CAMPFIRE": {
+      "who": ["npc:bau_5001_mirka"], "once": true, "order": 60,
+      "player": "Opowiedz coś przy ogniu.",
+      "text": "Moja babka zbierała zioła w Górniczej Dolinie. Mówiła, że roślina, którą zerwiesz bez podziękowania, leczy tylko do połowy.",
+      "when": { "hours": ["20:00", "23:30"], "attitude": ["friend", "neutral"] }
+    },
+    "DIA_MIRKA_CAMPFIRE_BELIEF": {
+      "after": ["DIA_MIRKA_CAMPFIRE"], "order": 10,
+      "player": "Wierzysz w to?",
+      "text": "Dziękuję każdej. Na wszelki wypadek."
+    },
+    "DIA_MIRKA_CAMPFIRE_GOODNIGHT": {
+      "after": ["DIA_MIRKA_CAMPFIRE"], "order": 20,
+      "player": "Dobranoc.",
+      "text": "Dobranoc. I nie zadepcz szałwii.",
+      "do": { "end": true }
+    },
+    "DIA_MIRKA_CONSENT": {
+      "who": ["npc:bau_5001_mirka"], "order": 70,
+      "player": "Dam ci dwadzieścia sztuk złota. Zapomnijmy o tym.",
+      "text": "Złoto nie leczy wszystkiego. Ale na początek wystarczy.",
+      "when": { "attitude": "cold" }, "do": { "gold": -20, "affinity": 25 }
+    },
+    "DIA_MIRKA_INSULT": {
+      "who": ["npc:bau_5001_mirka"], "order": 80,
+      "player": "Pilnuj swoich ziół, wiedźmo.",
+      "text": "Lobart! Ten tutaj szuka guza!",
+      "when": { "attitude": "cold" }, "do": { "affinity": -20, "attack": true }
+    },
+
+    // Akil
+    "DIA_AKIL_HELLO_FIRST": {
+      "who": ["bau_940_akil"], "kind": "Greeting", "once": true, "order": 10,
+      "text": "Ciszej, człowieku. Ci dwaj z mieczami nie przyszli tu na zupę.",
+      "when": { "missionNew": "MIS_AKIL_MERCENARIES", "attitude": ["friend", "neutral"] }
+    },
+    "DIA_AKIL_HELLO_PARCEL": {
+      "who": ["bau_940_akil"], "kind": "Greeting", "order": 20,
+      "text": "I co z paczką? Baltram ją dostał?",
+      "when": { "missionActive": "MIS_AKIL_PARCEL", "attitude": ["friend", "neutral"] }
+    },
+    "DIA_AKIL_HELLO_AFTER": {
+      "who": ["bau_940_akil"], "kind": "Greeting", "order": 30,
+      "text": ["{player}! Odkąd z nimi pogadałeś, znowu sypiam.", "Na tej farmie zawsze masz miejsce przy stole."],
+      "when": { "missionDone": "MIS_AKIL_MERCENARIES", "attitude": ["friend", "neutral"] }
+    },
+    "DIA_AKIL_HELLO": {
+      "who": ["bau_940_akil"], "kind": "Greeting", "order": 40,
+      "text": ["Mów szybko, patrzą na nas.", "Dzień jak co dzień. Pole, owce i nieproszeni goście."],
+      "when": { "attitude": ["friend", "neutral"] }
+    },
+    "DIA_AKIL_TROUBLE": {
+      "who": ["bau_940_akil"], "order": 20,
+      "player": "Masz jakieś kłopoty?",
+      "text": "Widzisz tych dwóch? Engardo i Alvares, ludzie Onara. Chcą czynszu, chociaż ta ziemia nigdy do niego nie należała. Pogadasz z nimi?",
+      "when": { "missionAvailable": "MIS_AKIL_MERCENARIES", "alive": "sld_841_engardo", "attitude": ["friend", "neutral"] }
+    },
+    "DIA_AKIL_TROUBLE_GUARD": {
+      "after": ["DIA_AKIL_TROUBLE"], "order": 10,
+      "player": "Czemu nie wezwiesz straży?",
+      "text": "Do miasta jest kawał drogi, a oni stoją tutaj. Zanim ktoś przyjdzie, nie będzie już czego pilnować."
+    },
+    "DIA_AKIL_TROUBLE_YES": {
+      "after": ["DIA_AKIL_TROUBLE", "DIA_AKIL_TROUBLE_GUARD"], "order": 20,
+      "player": "Porozmawiam z nimi.",
+      "text": "Zacznij od Engarda, to on tu rządzi. Tylko bez krwi. Za jednego zabitego Onar przyśle dziesięciu.",
+      "do": { "startMission": "MIS_AKIL_MERCENARIES" }
+    },
+    "DIA_AKIL_TROUBLE_NO": {
+      "after": ["DIA_AKIL_TROUBLE", "DIA_AKIL_TROUBLE_GUARD"], "order": 30,
+      "player": "To nie moja sprawa.",
+      "text": "Pewnie. Niczyja. Dlatego oni tu stoją."
+    },
+    "DIA_AKIL_MERCENARIES_MISSING": {
+      "who": ["bau_940_akil"], "order": 20,
+      "player": "Co mam im powiedzieć?",
+      "text": "Zapytaj Engarda, za ile sobie odpuści. Złoto, piwo, dobre słowo, wszystko jedno. Byle nikt nie zginął.",
+      "when": { "missionActive": "MIS_AKIL_MERCENARIES", "not": { "missionReady": "MIS_AKIL_MERCENARIES" }, "alive": "sld_841_engardo" }
+    },
+    "DIA_AKIL_MERCENARIES_DEAD": {
+      "who": ["bau_940_akil"], "order": 20,
+      "player": "Engardo nie żyje.",
+      "text": "Prosiłem, żeby bez krwi! Teraz Onar nam tego nie daruje. Zapomnij, że cię o coś prosiłem.",
+      "when": { "missionActive": "MIS_AKIL_MERCENARIES", "not": { "missionReady": "MIS_AKIL_MERCENARIES" }, "dead": "sld_841_engardo" }, "do": { "abandonMission": "MIS_AKIL_MERCENARIES" }
+    },
+    "DIA_AKIL_MERCENARIES_DELIVER": {
+      "who": ["bau_940_akil"], "order": 20,
+      "player": "Engardo zostawi was w spokoju.",
+      "text": "Naprawdę? Niech stoją, byle nas nie ruszali. Weź to, więcej nie mam. I dziękuję.",
+      "when": { "missionReady": "MIS_AKIL_MERCENARIES" }, "do": { "finishMission": "MIS_AKIL_MERCENARIES" }
+    },
+    "DIA_AKIL_PARCEL": {
+      "who": ["bau_940_akil"], "order": 30,
+      "player": "Mogę zrobić coś jeszcze?",
+      "text": "Baltram z targu w Khorinis czeka na dostawę, a ja nie puszczę parobka przez las. Zaniesiesz mu paczkę?",
+      "when": { "missionDone": "MIS_AKIL_MERCENARIES", "missionAvailable": "MIS_AKIL_PARCEL", "alive": "vlk_410_baltram", "attitude": ["friend", "neutral"] }
+    },
+    "DIA_AKIL_PARCEL_WAY": {
+      "after": ["DIA_AKIL_PARCEL"], "order": 10,
+      "player": "Co jest w środku?",
+      "text": "Ser, wędzonka i trochę wełny. Dla wilków i bandytów wystarczy, więc trzymaj się traktu."
+    },
+    "DIA_AKIL_PARCEL_YES": {
+      "after": ["DIA_AKIL_PARCEL", "DIA_AKIL_PARCEL_WAY"], "order": 20,
+      "player": "Dawaj tę paczkę.",
+      "text": "Ostrożnie, ciężka. Baltram stoi na targu od świtu do wieczora.",
+      "when": { "noFact": "FACT_AKIL_PARCEL_GIVEN" }, "do": { "startMission": "MIS_AKIL_PARCEL", "give": "ITMI_BALTRAMPAKET", "remember": "FACT_AKIL_PARCEL_GIVEN" }
+    },
+    "DIA_AKIL_PARCEL_YES_AGAIN": {
+      "after": ["DIA_AKIL_PARCEL", "DIA_AKIL_PARCEL_WAY"], "order": 21,
+      "player": "Dobrze, tym razem ją zaniosę.",
+      "text": "Paczkę już ode mnie dostałeś. Jeśli przepadła, powiedz od razu, spakuję drugą.",
+      "when": { "fact": "FACT_AKIL_PARCEL_GIVEN" }, "do": { "startMission": "MIS_AKIL_PARCEL" }
+    },
+    "DIA_AKIL_PARCEL_NO": {
+      "after": ["DIA_AKIL_PARCEL", "DIA_AKIL_PARCEL_WAY"], "order": 30,
+      "player": "Nie po drodze mi.",
+      "text": "Szkoda. Ser nie będzie czekał w nieskończoność."
+    },
+    "DIA_AKIL_PARCEL_LOST": {
+      "who": ["bau_940_akil"], "order": 31,
+      "player": "Zgubiłem paczkę.",
+      "text": "Zgubiłeś?! Pięćdziesiąt sztuk złota i spakuję drugą. Tej pilnuj.",
+      "when": { "missionActive": "MIS_AKIL_PARCEL", "noDialogue": "DIA_BALTRAM_PARCEL", "noItem": "ITMI_BALTRAMPAKET" }, "do": { "gold": -50, "give": "ITMI_BALTRAMPAKET" }
+    },
+    "DIA_AKIL_PARCEL_DELIVER": {
+      "who": ["bau_940_akil"], "order": 30,
+      "player": "Baltram dostał swoją paczkę.",
+      "text": "Cały towar, w jednym kawałku? Tu jest twoja część. Uczciwie na nią zapracowałeś.",
+      "when": { "missionReady": "MIS_AKIL_PARCEL" }, "do": { "finishMission": "MIS_AKIL_PARCEL" }
+    },
+
+    // Engardo and Alvares, the mercenaries on Akil's farm
+    "DIA_ENGARDO_HELLO_AFTER": {
+      "who": ["sld_841_engardo"], "kind": "Greeting", "order": 10,
+      "text": "Spokojnie, trzymamy ręce przy sobie. Tak jak było umówione.",
+      "when": { "dialogue": "DIA_ENGARDO_CONSENT", "attitude": ["friend", "neutral"] }
+    },
+    "DIA_ENGARDO_HELLO": {
+      "who": ["sld_841_engardo"], "kind": "Greeting", "order": 20,
+      "text": ["Odejdź. Rozmawiamy tu o czynszu.", "Jeszcze jeden z widłami? A nie, ty nie stąd."],
+      "when": { "attitude": ["friend", "neutral"] }
+    },
+    "DIA_ENGARDO_WHO_ARE_YOU": {
+      "who": ["sld_841_engardo"], "once": true, "order": 10,
+      "player": "Kim jesteś?",
+      "text": "Engardo. Zbieram to, co należy się Onarowi. Nawet jeśli ktoś uważa, że się nie należy."
+    },
+    "DIA_ENGARDO_BUSINESS": {
+      "who": ["sld_841_engardo"], "order": 20,
+      "player": "Akil ma dość waszych wizyt.",
+      "text": "Akil ma dość? A Onar ma dość czekania. Stoimy tu, aż coś dostaniemy. Masz jakąś propozycję?",
+      "when": { "missionActive": "MIS_AKIL_MERCENARIES", "noFact": "FACT_ENGARDO_SETTLED" }
+    },
+    "DIA_ENGARDO_GOLD": {
+      "after": ["DIA_ENGARDO_BUSINESS"], "order": 10,
+      "player": "Pięćdziesiąt sztuk złota i dajecie mu spokój.",
+      "text": "Złoto rozumie każdy. Onar też je zrozumie.",
+      "do": { "gold": -50, "remember": "FACT_ENGARDO_SETTLED" }
+    },
+    "DIA_ENGARDO_BEER": {
+      "after": ["DIA_ENGARDO_BUSINESS"], "order": 20,
+      "player": "Trzy piwa za tydzień spokoju.",
+      "text": "Od rana stoję tu o suchym pysku. Dawaj, a Onarowi powiem, że nikogo nie zastaliśmy.",
+      "do": { "take": { "ITFO_BEER": 3 }, "affinity": 5, "remember": "FACT_ENGARDO_SETTLED" }
+    },
+    "DIA_ENGARDO_THREAT": {
+      "after": ["DIA_ENGARDO_BUSINESS"], "order": 30,
+      "player": "Dwóch na jednego farmera. Spróbujcie ze mną.",
+      "text": "Hm. Ręce masz jak kowal. Za taki czynsz nie będę liczył własnych zębów.",
+      "when": { "stats": { "strength": 50 } }, "do": { "affinity": -10, "remember": "FACT_ENGARDO_SETTLED" }
+    },
+    "DIA_ENGARDO_ONAR": {
+      "after": ["DIA_ENGARDO_BUSINESS"], "order": 40,
+      "player": "Znają mnie u Onara. Ręczę za Akila.",
+      "text": "To ty? Słyszałem o tobie na farmie. Dobra, ale jak zniknie, przyjdę po ciebie.",
+      "when": { "reputation": { "FAC_ONAR": 15 } }, "do": { "remember": "FACT_ENGARDO_SETTLED" }
+    },
+    "DIA_ENGARDO_NOTHING": {
+      "after": ["DIA_ENGARDO_BUSINESS"], "order": 50,
+      "player": "Jeszcze pomyślę.",
+      "text": "Myśl. My mamy czas. Akil trochę mniej."
+    },
+    "DIA_ENGARDO_CONSENT": {
+      "who": ["sld_841_engardo"], "once": true, "order": 20,
+      "player": "Czyli zostawicie Akila w spokoju?",
+      "text": "Trochę tu jeszcze postoimy, żeby to jakoś wyglądało. Ale nikogo nie ruszymy. Idź, uspokój go.",
+      "when": { "missionActive": "MIS_AKIL_MERCENARIES", "fact": "FACT_ENGARDO_SETTLED" }
+    },
+    "DIA_ALVARES_HELLO": {
+      "who": ["sld_840_alvares"], "kind": "Greeting", "order": 10,
+      "text": ["Gadaj z Engardem. Ja tu tylko stoję i groźnie wyglądam.", "Patrz, ale nie dotykaj."],
+      "when": { "attitude": ["friend", "neutral"] }
+    },
+    "DIA_ALVARES_WHO_ARE_YOU": {
+      "who": ["sld_840_alvares"], "once": true, "order": 10,
+      "player": "Kim jesteś?",
+      "text": "Alvares. Jak Engardo skończy gadać, zaczynam ja."
+    },
+    "DIA_ALVARES_ADVICE": {
+      "who": ["sld_840_alvares"], "once": true, "order": 20,
+      "player": "Jak dogadać się z Engardem?",
+      "text": "Od rana marzy o piwie. O trzech, mówiąc dokładnie. Ale nie wiesz tego ode mnie.",
+      "when": { "missionActive": "MIS_AKIL_MERCENARIES", "noFact": "FACT_ENGARDO_SETTLED" }
+    },
+
+    // Kati
+    "DIA_KATI_HELLO_FIRST": {
+      "who": ["bau_941_kati"], "kind": "Greeting", "once": true, "order": 10,
+      "text": "Jeśli jesteś z tamtymi, to zupy nie ma. Jeśli nie, to też nie, ale przynajmniej mi przykro.",
+      "when": { "missionNew": "MIS_KATI_MUSHROOMS", "attitude": ["friend", "neutral"] }
+    },
+    "DIA_KATI_HELLO_RUNNING": {
+      "who": ["bau_941_kati"], "kind": "Greeting", "order": 20,
+      "text": "Masz grzyby? Woda już się gotuje.",
+      "when": { "missionActive": "MIS_KATI_MUSHROOMS", "attitude": ["friend", "neutral"] }
+    },
+    "DIA_KATI_HELLO_AFTER": {
+      "who": ["bau_941_kati"], "kind": "Greeting", "order": 30,
+      "text": ["{player}, wejdź. Coś w garnku jeszcze zostało.", "Od tej zupy wszyscy pytają, kiedy znowu przyjdziesz."],
+      "when": { "missionDone": "MIS_KATI_MUSHROOMS", "attitude": ["friend", "neutral"] }
+    },
+    "DIA_KATI_HELLO": {
+      "who": ["bau_941_kati"], "kind": "Greeting", "order": 40,
+      "text": ["Tylko nie prowokuj tamtych dwóch.", "Słucham, ale jednym okiem pilnuję męża."],
+      "when": { "attitude": ["friend", "neutral"] }
+    },
+    "DIA_KATI_WHO_ARE_YOU": {
+      "who": ["bau_941_kati"], "once": true, "order": 10,
+      "player": "Kim jesteś?",
+      "text": "Kati, żona Akila. On się martwi o ziemię, a ja o to, żeby miał kto na niej pracować."
+    },
+    "DIA_KATI_HELP": {
+      "who": ["bau_941_kati"], "order": 20,
+      "player": "Mogę ci w czymś pomóc?",
+      "text": "Pięć gąb do wykarmienia i pusta spiżarnia. Na zachód od pola, gdzie pracuje Egill, rosną ciemne grzyby. Przyniesiesz mi pięć?",
+      "when": { "missionAvailable": "MIS_KATI_MUSHROOMS", "attitude": ["friend", "neutral"] }
+    },
+    "DIA_KATI_HELP_YES": {
+      "after": ["DIA_KATI_HELP"], "order": 10,
+      "player": "Przyniosę.",
+      "text": "Szukaj za polem, tam gdzie ziemia opada. I wracaj, zanim oni zjedzą mi garnek.",
+      "do": { "startMission": "MIS_KATI_MUSHROOMS" }
+    },
+    "DIA_KATI_HELP_NO": {
+      "after": ["DIA_KATI_HELP"], "order": 20,
+      "player": "Nie znam się na grzybach.",
+      "text": "To zupełnie jak Randolph. Po jego grzybach wszyscy widzieliśmy smoki."
+    },
+    "DIA_KATI_MUSHROOMS_MISSING": {
+      "who": ["bau_941_kati"], "order": 20,
+      "player": "Gdzie rosną te grzyby?",
+      "text": "Na zachód od pola Egilla, w dół zbocza. Brakuje mi jeszcze: {left:MIS_KATI_MUSHROOMS}.",
+      "when": { "missionActive": "MIS_KATI_MUSHROOMS", "not": { "missionReady": "MIS_KATI_MUSHROOMS" } }
+    },
+    "DIA_KATI_MUSHROOMS_DELIVER": {
+      "who": ["bau_941_kati"], "order": 20,
+      "player": "Mam grzyby.",
+      "text": "Piękne. I ani jednego trującego, przyjrzałam się. Dwie miski są twoje, zasłużyłeś.",
+      "when": { "missionReady": "MIS_KATI_MUSHROOMS" }, "do": { "finishMission": "MIS_KATI_MUSHROOMS" }
+    },
+    "DIA_KATI_BROTHERS": {
+      "who": ["bau_941_kati"], "once": true, "order": 30,
+      "player": "Ehnim i Egill znowu się kłócą.",
+      "text": "Znowu? Powiedz Egillowi, że kto nie poda bratu ręki, ten nie dostanie zupy. Na niego to działa.",
+      "when": { "missionActive": "MIS_AKIL_BROTHERS", "missionDone": "MIS_KATI_MUSHROOMS" }, "do": { "remember": "FACT_KATI_ABOUT_BROTHERS" }
+    },
+
+    // Ehnim and Egill, the brothers
+    "DIA_EHNIM_HELLO_AFTER": {
+      "who": ["bau_944_ehnim"], "kind": "Greeting", "order": 10,
+      "text": ["{player}! Egill oddał mi grabie. Sam z siebie!", "Z bratem jest teraz spokój. Aż dziwnie."],
+      "when": { "missionDone": "MIS_AKIL_BROTHERS", "attitude": ["friend", "neutral"] }
+    },
+    "DIA_EHNIM_HELLO": {
+      "who": ["bau_944_ehnim"], "kind": "Greeting", "order": 20,
+      "text": ["Jeśli przysłał cię Egill, to nie mam nic do powiedzenia.", "Widzisz tu drugiego do roboty? Ja też nie."],
+      "when": { "attitude": ["friend", "neutral"] }
+    },
+    "DIA_EHNIM_WHO_ARE_YOU": {
+      "who": ["bau_944_ehnim"], "once": true, "order": 10,
+      "player": "Kim jesteś?",
+      "text": "Ehnim. Pracuję za dwóch, bo mój brat Egill pracuje za żadnego."
+    },
+    "DIA_EHNIM_BROTHER": {
+      "who": ["bau_944_ehnim"], "order": 20,
+      "player": "O co poszło z twoim bratem?",
+      "text": "O głupią butelkę. Od tygodnia się do mnie nie odzywa, a pole samo się nie zagrabi. Porozmawiasz z nim?",
+      "when": { "missionAvailable": "MIS_AKIL_BROTHERS", "alive": "bau_945_egill", "attitude": ["friend", "neutral"] }
+    },
+    "DIA_EHNIM_BROTHER_YES": {
+      "after": ["DIA_EHNIM_BROTHER"], "order": 10,
+      "player": "Spróbuję was pogodzić.",
+      "text": "Jest na polu, po drugiej stronie. Tylko nie mów mu, że to ja prosiłem.",
+      "do": { "startMission": "MIS_AKIL_BROTHERS" }
+    },
+    "DIA_EHNIM_BROTHER_NO": {
+      "after": ["DIA_EHNIM_BROTHER"], "order": 20,
+      "player": "Załatwcie to sami.",
+      "text": "Ostatnim razem załatwialiśmy to widłami."
+    },
+    "DIA_EHNIM_BROTHERS_MISSING": {
+      "who": ["bau_944_ehnim"], "order": 20,
+      "player": "Egill dalej jest zły.",
+      "text": "To znajdź coś, co go zmiękczy. Lubi wypić, lubi zjeść, a Kati potrafi go ustawić jednym zdaniem.",
+      "when": { "missionActive": "MIS_AKIL_BROTHERS", "dialogue": "DIA_EGILL_GRUDGE", "not": { "missionReady": "MIS_AKIL_BROTHERS" } }
+    },
+    "DIA_EHNIM_BROTHERS_DELIVER": {
+      "who": ["bau_944_ehnim"], "order": 20,
+      "player": "Egill poda ci rękę.",
+      "text": "Naprawdę to powiedział? No to stawiam. To moja ostatnia butelka, więc nikt już nie będzie się o nią kłócił.",
+      "when": { "missionReady": "MIS_AKIL_BROTHERS" }, "do": { "finishMission": "MIS_AKIL_BROTHERS" }
+    },
+    "DIA_EGILL_HELLO_AFTER": {
+      "who": ["bau_945_egill"], "kind": "Greeting", "order": 10,
+      "text": ["Dobrze, że jesteś. Ehnim chrapie, ale to dalej mój brat.", "{player}! Dziś grabimy we dwóch."],
+      "when": { "missionDone": "MIS_AKIL_BROTHERS", "attitude": ["friend", "neutral"] }
+    },
+    "DIA_EGILL_HELLO": {
+      "who": ["bau_945_egill"], "kind": "Greeting", "order": 20,
+      "text": ["Nie przeszkadzaj, liczę kamienie na tym polu.", "Czego? Ehnim cię przysłał?"],
+      "when": { "attitude": ["friend", "neutral"] }
+    },
+    "DIA_EGILL_WHO_ARE_YOU": {
+      "who": ["bau_945_egill"], "once": true, "order": 10,
+      "player": "Kim jesteś?",
+      "text": "Egill. Ten przystojniejszy z braci. I ten okradziony."
+    },
+    "DIA_EGILL_GRUDGE": {
+      "who": ["bau_945_egill"], "once": true, "order": 20,
+      "player": "Dlaczego nie rozmawiasz z bratem?",
+      "text": "Bo wypił moją gorzałkę! Chowałem ją na święto, a on powiedział, że wyparowała. Niech odda, to pogadamy.",
+      "when": { "missionActive": "MIS_AKIL_BROTHERS" }
+    },
+    "DIA_EGILL_LIE": {
+      "after": ["DIA_EGILL_GRUDGE"], "order": 10,
+      "player": "Może naprawdę wyparowała?",
+      "text": "Razem z korkiem?"
+    },
+    "DIA_EGILL_UNDERSTAND": {
+      "after": ["DIA_EGILL_GRUDGE"], "order": 20,
+      "player": "Zobaczę, co da się zrobić.",
+      "text": "Butelka gorzałki. Nie piwo i nie wino."
+    },
+    "DIA_EGILL_BOOZE": {
+      "who": ["bau_945_egill"], "order": 30,
+      "player": "Mam dla ciebie gorzałkę. Na zgodę.",
+      "text": "Pełna! I nawet nikt z niej nie pił. No dobrze, może trochę przesadziłem.",
+      "when": { "missionActive": "MIS_AKIL_BROTHERS", "dialogue": "DIA_EGILL_GRUDGE", "noFact": "FACT_EGILL_APPEASED" }, "do": { "take": "ITFO_BOOZE", "affinity": 10, "remember": "FACT_EGILL_APPEASED" }
+    },
+    "DIA_EGILL_SOUP": {
+      "who": ["bau_945_egill"], "order": 31,
+      "player": "Kati mówi, że bez zgody nie będzie zupy.",
+      "text": "Tego nie zrobi. Zrobi? Przecież ona zawsze dotrzymuje słowa.",
+      "when": { "missionActive": "MIS_AKIL_BROTHERS", "dialogue": "DIA_EGILL_GRUDGE", "fact": "FACT_KATI_ABOUT_BROTHERS", "noFact": "FACT_EGILL_APPEASED" }, "do": { "remember": "FACT_EGILL_APPEASED" }
+    },
+    "DIA_EGILL_CONSENT": {
+      "who": ["bau_945_egill"], "once": true, "order": 32,
+      "player": "To podasz Ehnimowi rękę?",
+      "text": "Podam. Ale niech on też coś zagrabi, zanim zajdzie słońce.",
+      "when": { "missionActive": "MIS_AKIL_BROTHERS", "fact": "FACT_EGILL_APPEASED" }
+    },
+
+    // Randolph and his debt in the tavern
+    "DIA_RANDOLPH_HELLO_AFTER": {
+      "who": ["bau_942_randolph"], "kind": "Greeting", "order": 10,
+      "text": ["{player}! Wracam do gospody z podniesioną głową.", "Orlan znowu mi nalewa. Małe, ale nalewa."],
+      "when": { "missionDone": "MIS_RANDOLPH_DEBT", "attitude": ["friend", "neutral"] }
+    },
+    "DIA_RANDOLPH_HELLO": {
+      "who": ["bau_942_randolph"], "kind": "Greeting", "order": 20,
+      "text": ["Ciszej. Głowa mi pęka.", "Stoję na straży. Nikt tego nie chciał, ale stoję."],
+      "when": { "attitude": ["friend", "neutral"] }
+    },
+    "DIA_RANDOLPH_WHO_ARE_YOU": {
+      "who": ["bau_942_randolph"], "once": true, "order": 10,
+      "player": "Kim jesteś?",
+      "text": "Randolph. Najsilniejszy parobek na farmie i najsłabsza głowa w gospodzie."
+    },
+    "DIA_RANDOLPH_DEBT": {
+      "who": ["bau_942_randolph"], "order": 20,
+      "player": "Coś cię gryzie?",
+      "text": "Założyłem się w gospodzie, że wypiję więcej niż inni. Wypiłem mniej. Orlan czeka na trzydzieści sztuk złota, a ja wstydzę się tam pokazać. Zapłacisz za mnie? Oddam z nawiązką.",
+      "when": { "missionAvailable": "MIS_RANDOLPH_DEBT", "alive": "bau_970_orlan", "attitude": ["friend", "neutral"] }
+    },
+    "DIA_RANDOLPH_DEBT_CERTAIN": {
+      "after": ["DIA_RANDOLPH_DEBT"], "order": 10,
+      "player": "Skąd mam wiedzieć, że oddasz?",
+      "text": "Bo Akil płaci mi jutro, a Kati pilnuje, żebym tego nie przepił."
+    },
+    "DIA_RANDOLPH_DEBT_YES": {
+      "after": ["DIA_RANDOLPH_DEBT", "DIA_RANDOLPH_DEBT_CERTAIN"], "order": 20,
+      "player": "Dobrze, zapłacę Orlanowi.",
+      "text": "Gospoda stoi na rozstajach. Weź od niego pokwitowanie i ani słowa Akilowi.",
+      "do": { "startMission": "MIS_RANDOLPH_DEBT" }
+    },
+    "DIA_RANDOLPH_DEBT_NO": {
+      "after": ["DIA_RANDOLPH_DEBT", "DIA_RANDOLPH_DEBT_CERTAIN"], "order": 30,
+      "player": "Kto pije, ten płaci.",
+      "text": "To samo powiedział Orlan. Tylko głośniej."
+    },
+    "DIA_RANDOLPH_DEBT_MISSING": {
+      "who": ["bau_942_randolph"], "order": 20,
+      "player": "Ile jesteś winien Orlanowi?",
+      "text": "Trzydzieści. Było dwadzieścia, ale w rozpaczy zamówiłem jeszcze jedno.",
+      "when": { "missionActive": "MIS_RANDOLPH_DEBT", "not": { "missionReady": "MIS_RANDOLPH_DEBT" } }
+    },
+    "DIA_RANDOLPH_DEBT_DELIVER": {
+      "who": ["bau_942_randolph"], "order": 20,
+      "player": "Dług spłacony, oto pokwitowanie.",
+      "text": "Kamień z serca! Tu masz swoje złoto i trochę na wierzch. Nigdy więcej zakładów. W tym tygodniu.",
+      "when": { "missionReady": "MIS_RANDOLPH_DEBT" }, "do": { "finishMission": "MIS_RANDOLPH_DEBT" }
+    },
+    "DIA_ORLAN_DEBT": {
+      "who": ["bau_970_orlan"], "once": true, "order": 30,
+      "player": "Płacę dług Randolpha. Trzydzieści sztuk złota.",
+      "text": "Randolph ma przyjaciół? Zadziwiające. Proszę, pokwitowanie. I przekaż mu, że następne piwo dostanie dopiero za gotówkę.",
+      "when": { "missionActive": "MIS_RANDOLPH_DEBT" }, "do": { "gold": -30, "affinity": 5 }
+    },
+
+    // Baltram and the parcel from Akil
+    "DIA_BALTRAM_PARCEL": {
+      "who": ["vlk_410_baltram"], "once": true, "order": 30,
+      "player": "Mam paczkę od Akila.",
+      "text": "Nareszcie! Już myślałem, że dostali ją bandyci. Wszystko się zgadza. Powiedz Akilowi, że biorę następną.",
+      "when": { "missionActive": "MIS_AKIL_PARCEL" }, "do": { "take": "ITMI_BALTRAMPAKET", "affinity": 10, "reputation": 3 }
+    },
+
+    // The others on Akil's farm
+    "DIA_AKIL_FARM_WORK": {
+      "who": ["FAC_AKIL"], "once": true, "order": 401,
+      "player": "Szukam roboty.",
+      "text": "Pogadaj z Akilem, kiedy będzie miał chwilę. A Kati zawsze potrzebuje czegoś do garnka.",
+      "when": { "missionAvailable": "MIS_AKIL_MERCENARIES", "attitude": ["friend", "neutral"] }
+    },
+
+    // Greetings and farewells of everybody
+    "DIA_HELLO_FRIEND_GUARD": {
+      "who": ["MIL", "PAL"], "kind": "Greeting", "order": 110,
+      "text": ["{player}. Dobrze, że zaglądasz.", "Spocznij. Co cię sprowadza, {player}?"],
+      "when": { "attitude": "friend" }
+    },
+    "DIA_HELLO_FRIEND": {
+      "kind": "Greeting", "order": 120,
+      "text": ["{player}! Dobrze cię widzieć.", "Dla ciebie zawsze mam chwilę, {player}.", "Siadaj i mów, co słychać."],
+      "when": { "attitude": "friend" }
+    },
+    "DIA_HELLO_DISLIKE": {
+      "kind": "Greeting", "order": 130,
+      "text": ["Czego chcesz?", "Mów szybko i idź swoją drogą.", "Nie ufam ci. Streszczaj się."],
+      "when": { "attitude": "cold" }
+    },
+    "DIA_HELLO_GUARD": {
+      "who": ["MIL", "PAL"], "kind": "Greeting", "order": 140,
+      "text": ["Stój. O co chodzi?", "Jestem na służbie. Mów."]
+    },
+    "DIA_HELLO_MERCENARY": {
+      "who": ["SLD"], "kind": "Greeting", "order": 150,
+      "text": ["No? Czego szukasz na naszym terenie?", "Gadaj, byle ciekawie."]
+    },
+    "DIA_HELLO_MAGE": {
+      "who": ["KDF", "KDW", "NOV"], "kind": "Greeting", "order": 160,
+      "text": ["Bądź pozdrowiony, wędrowcze.", "Niech cię bogowie prowadzą. Słucham."]
+    },
+    "DIA_HELLO_BANDIT": {
+      "who": ["BDT"], "kind": "Greeting", "order": 170,
+      "text": ["Zgubiłeś się czy szukasz kłopotów?", "Trzymaj ręce tak, żebym je widział."]
+    },
+    "DIA_HELLO_HUNTER": {
+      "who": ["OUT"], "kind": "Greeting", "order": 180,
+      "text": ["Mów ciszej. Zwierzyna ma dobry słuch.", "Rzadko tu kogoś spotykam."]
+    },
+    "DIA_HELLO": {
+      "kind": "Greeting", "order": 190,
+      "text": ["Tak?", "Witaj. W czym mogę pomóc?", "Słucham cię."]
+    },
+    "DIA_FAREWELL_FRIEND": {
+      "kind": "Farewell", "order": 10,
+      "text": ["Bywaj, {player}!", "Wpadnij znowu."],
+      "when": { "attitude": "friend" }
+    },
+    "DIA_FAREWELL_DISLIKE": {
+      "kind": "Farewell", "order": 20,
+      "text": ["No, wreszcie.", "I nie wracaj."],
+      "when": { "attitude": "cold" }
+    },
+    "DIA_FAREWELL": {
+      "kind": "Farewell", "order": 30,
+      "text": ["Bywaj.", "Na razie."]
+    },
+
+    // Who are you? Once with every character
+    "DIA_AKIL_WHO_ARE_YOU": {
+      "who": ["bau_940_akil"], "once": true, "order": 500,
+      "player": "Kim jesteś?",
+      "text": "Akil. Gospodaruję tu z żoną Kati i paroma parobkami."
+    },
+    "DIA_BENGAR_WHO_ARE_YOU": {
+      "who": ["bau_960_bengar"], "once": true, "order": 501,
+      "player": "Kim jesteś?",
+      "text": "Bengar. Dzierżawię to pastwisko od Onara, więc wiecznie jestem mu coś winien."
+    },
+    "DIA_SEKOB_WHO_ARE_YOU": {
+      "who": ["bau_930_sekob"], "once": true, "order": 502,
+      "player": "Kim jesteś?",
+      "text": "Sekob. Ta ziemia jest Onara, ale robota jest moja."
+    },
+    "DIA_ONAR_WHO_ARE_YOU": {
+      "who": ["bau_900_onar"], "once": true, "order": 503,
+      "player": "Kim jesteś?",
+      "text": "Onar. Wszystko, co widzisz dookoła, należy do mnie. Nie do króla."
+    },
+    "DIA_LEE_WHO_ARE_YOU": {
+      "who": ["sld_800_lee"], "once": true, "order": 504,
+      "player": "Kim jesteś?",
+      "text": "Lee. Kiedyś dowodziłem armią króla. Dziś pilnuję ludzi Onara i czekam na statek."
+    },
+    "DIA_HAGEN_WHO_ARE_YOU": {
+      "who": ["pal_200_hagen"], "once": true, "order": 505,
+      "player": "Kim jesteś?",
+      "text": "Lord Hagen, dowódca paladynów na tej wyspie."
+    },
+    "DIA_PYROKAR_WHO_ARE_YOU": {
+      "who": ["kdf_500_pyrokar"], "once": true, "order": 506,
+      "player": "Kim jesteś?",
+      "text": "Pyrokar. Stoję na czele Kręgu Ognia w tym klasztorze."
+    },
+    "DIA_XARDAS_WHO_ARE_YOU": {
+      "who": ["none_100_xardas"], "once": true, "order": 507,
+      "player": "Kim jesteś?",
+      "text": "Moje imię znasz albo powinieneś się go bać. Xardas."
+    },
+    "DIA_ORLAN_WHO_ARE_YOU": {
+      "who": ["bau_970_orlan"], "once": true, "order": 508,
+      "player": "Kim jesteś?",
+      "text": "Orlan. Moja gospoda stoi na rozstajach, więc słyszę o wszystkim pierwszy."
+    },
+    "DIA_DEXTER_WHO_ARE_YOU": {
+      "who": ["bdt_1060_dexter"], "once": true, "order": 509,
+      "player": "Kim jesteś?",
+      "text": "Dexter. Ci ludzie robią to, co powiem. Zapamiętaj to sobie."
+    },
+    "DIA_WANDERER_WHO_ARE_YOU": {
+      "who": ["FAC_WANDERERS"], "once": true, "order": 510,
+      "player": "Kim jesteś?",
+      "text": "Nazywam się {name}. Nie należę do nikogo i dobrze mi z tym."
+    },
+    "DIA_FARMER_WHO_ARE_YOU": {
+      "who": ["BAU"], "once": true, "order": 511,
+      "player": "Kim jesteś?",
+      "text": ["{name}. Pracuję tu od rana do nocy, jak wszyscy.", "Mówią mi {name}. Ziemia, grabie i ból pleców, oto całe moje życie."]
+    },
+    "DIA_CITIZEN_WHO_ARE_YOU": {
+      "who": ["VLK"], "once": true, "order": 512,
+      "player": "Kim jesteś?",
+      "text": ["{name}, mieszkam w Khorinis od urodzenia.", "Nazywam się {name}. Uczciwie zarabiam na chleb."]
+    },
+    "DIA_GUARD_WHO_ARE_YOU": {
+      "who": ["MIL", "PAL"], "once": true, "order": 513,
+      "player": "Kim jesteś?",
+      "text": ["{name}. Pilnuję tu porządku i tyle ci wystarczy.", "Mówią mi {name}. Dbam, żeby tacy jak ty nie robili głupstw."]
+    },
+    "DIA_MERCENARY_WHO_ARE_YOU": {
+      "who": ["SLD"], "once": true, "order": 514,
+      "player": "Kim jesteś?",
+      "text": ["{name}, najemnik. Onar płaci, my bijemy, kogo trzeba.", "Mam na imię {name}. Byłem za Barierą i wróciłem w jednym kawałku."]
+    },
+    "DIA_MAGE_WHO_ARE_YOU": {
+      "who": ["KDF", "KDW"], "once": true, "order": 515,
+      "player": "Kim jesteś?",
+      "text": "Zwą mnie {name}. Poświęciłem życie nauce i magii."
+    },
+    "DIA_NOVICE_WHO_ARE_YOU": {
+      "who": ["NOV"], "once": true, "order": 516,
+      "player": "Kim jesteś?",
+      "text": "Jestem nowicjuszem, na imię mam {name}. Służę Innosowi, głównie miotłą."
+    },
+    "DIA_BANDIT_WHO_ARE_YOU": {
+      "who": ["BDT"], "once": true, "order": 517,
+      "player": "Kim jesteś?",
+      "text": "Tu nikt nie pyta o imiona. Ale niech będzie: {name}."
+    },
+    "DIA_HUNTER_WHO_ARE_YOU": {
+      "who": ["OUT"], "once": true, "order": 518,
+      "player": "Kim jesteś?",
+      "text": "{name}. Poluję, a skóry sprzedaję w mieście."
+    },
+
+    // About the place: whoever heard it once does not ask again
+    "DIA_PLACE_LOBART": {
+      "who": ["FAC_LOBART"], "order": 550,
+      "player": "Opowiedz mi o tym miejscu.",
+      "text": "To farma Lobarta. Rzepa, owce i dwa kroki do miasta. Mogło być gorzej.",
+      "when": { "noFact": "FACT_KNOWS_LOBART" }, "do": { "remember": "FACT_KNOWS_LOBART" }
+    },
+    "DIA_PLACE_AKIL": {
+      "who": ["FAC_AKIL"], "order": 551,
+      "player": "Opowiedz mi o tym miejscu.",
+      "text": "Farma Akila. Żyzna ziemia, ale droga do miasta prowadzi przez las pełen bandytów.",
+      "when": { "noFact": "FACT_KNOWS_AKIL" }, "do": { "remember": "FACT_KNOWS_AKIL" }
+    },
+    "DIA_PLACE_BENGAR": {
+      "who": ["FAC_BENGAR"], "order": 552,
+      "player": "Opowiedz mi o tym miejscu.",
+      "text": "Farma Bengara, na skraju pastwisk. Za nami jest już tylko przełęcz i to, co z niej schodzi.",
+      "when": { "noFact": "FACT_KNOWS_BENGAR" }, "do": { "remember": "FACT_KNOWS_BENGAR" }
+    },
+    "DIA_PLACE_SEKOB": {
+      "who": ["FAC_SEKOB"], "order": 553,
+      "player": "Opowiedz mi o tym miejscu.",
+      "text": "Farma Sekoba. Pola ciągną się stąd aż do gospodarstwa Onara.",
+      "when": { "noFact": "FACT_KNOWS_SEKOB" }, "do": { "remember": "FACT_KNOWS_SEKOB" }
+    },
+    "DIA_PLACE_ONAR": {
+      "who": ["FAC_ONAR"], "order": 554,
+      "player": "Opowiedz mi o tym miejscu.",
+      "text": "Największe gospodarstwo na wyspie. Onar przestał słuchać króla, więc wynajął ludzi, którzy tego pilnują.",
+      "when": { "noFact": "FACT_KNOWS_ONAR" }, "do": { "remember": "FACT_KNOWS_ONAR" }
+    },
+    "DIA_PLACE_KHORINIS": {
+      "who": ["FAC_KHORINIS"], "order": 555,
+      "player": "Opowiedz mi o tym miejscu.",
+      "text": "Khorinis, jedyny port na wyspie. Na dole port, dalej targ i rzemieślnicy, a w górnym mieście bogacze i paladyni.",
+      "when": { "noFact": "FACT_KNOWS_KHORINIS" }, "do": { "remember": "FACT_KNOWS_KHORINIS" }
+    },
+    "DIA_PLACE_TAVERN": {
+      "who": ["FAC_TAVERN"], "order": 556,
+      "player": "Opowiedz mi o tym miejscu.",
+      "text": "Gospoda na rozstajach. Stąd dojdziesz do miasta, do klasztoru i na wielkie farmy.",
+      "when": { "noFact": "FACT_KNOWS_TAVERN" }, "do": { "remember": "FACT_KNOWS_TAVERN" }
+    },
+    "DIA_PLACE_MONASTERY": {
+      "who": ["FAC_MONASTERY"], "order": 557,
+      "player": "Opowiedz mi o tym miejscu.",
+      "text": "Klasztor Magów Ognia. Modlitwa, nauka i wino, z którego jesteśmy znani na całej wyspie.",
+      "when": { "noFact": "FACT_KNOWS_MONASTERY" }, "do": { "remember": "FACT_KNOWS_MONASTERY" }
+    },
+    "DIA_PLACE_WATER_MAGES": {
+      "who": ["FAC_WATER_MAGES"], "order": 558,
+      "player": "Opowiedz mi o tym miejscu.",
+      "text": "To ruiny ludu, o którym nikt już nie pamięta. Próbujemy zrozumieć, dokąd odeszli.",
+      "when": { "noFact": "FACT_KNOWS_WATER_MAGES" }, "do": { "remember": "FACT_KNOWS_WATER_MAGES" }
+    },
+    "DIA_PLACE_THIEVES": {
+      "who": ["FAC_THIEVES"], "order": 559,
+      "player": "Opowiedz mi o tym miejscu.",
+      "text": "Jakie miejsce? Nic tu nie ma i nikogo tu nie widziałeś.",
+      "when": { "noFact": "FACT_KNOWS_THIEVES" }, "do": { "remember": "FACT_KNOWS_THIEVES" }
+    },
+    "DIA_PLACE_DEXTER": {
+      "who": ["FAC_DEXTER"], "order": 560,
+      "player": "Opowiedz mi o tym miejscu.",
+      "text": "Stara kopalnia przy zamku. Teraz nasza. Ściany grube, a drogę widać z daleka.",
+      "when": { "noFact": "FACT_KNOWS_DEXTER" }, "do": { "remember": "FACT_KNOWS_DEXTER" }
+    },
+    "DIA_PLACE_HUNTERS": {
+      "who": ["FAC_HUNTERS"], "order": 561,
+      "player": "Opowiedz mi o tym miejscu.",
+      "text": "Las jak las. Karmi, jeśli masz oczy otwarte, a zjada, jeśli nie masz.",
+      "when": { "noFact": "FACT_KNOWS_HUNTERS" }, "do": { "remember": "FACT_KNOWS_HUNTERS" }
+    },
+    "DIA_PLACE_BANDITS": {
+      "who": ["FAC_BANDITS"], "order": 562,
+      "player": "Opowiedz mi o tym miejscu.",
+      "text": "Dobra kryjówka. I lepiej, żeby taka została.",
+      "when": { "noFact": "FACT_KNOWS_BANDITS" }, "do": { "remember": "FACT_KNOWS_BANDITS" }
+    },
+    "DIA_PLACE_WANDERERS": {
+      "who": ["FAC_WANDERERS"], "order": 563,
+      "player": "Opowiedz mi o tym miejscu.",
+      "text": "Zatrzymałem się tu na jakiś czas. Spokojnie i nikt nie zadaje pytań. Zwykle.",
+      "when": { "noFact": "FACT_KNOWS_WANDERERS" }, "do": { "remember": "FACT_KNOWS_WANDERERS" }
+    },
+
+    // Questions that can be repeated
+    "DIA_OPINION_FRIEND": {
+      "order": 600,
+      "player": "Co o mnie myślicie?",
+      "text": ["Jesteś tu swój. {place} stoi za tobą murem.", "Gdyby wszyscy byli jak ty, żyłoby się tu lepiej."],
+      "when": { "attitude": "friend" }
+    },
+    "DIA_OPINION_DISLIKE": {
+      "order": 601,
+      "player": "Co o mnie myślicie?",
+      "text": ["Szczerze? Lepiej, żebyś zniknął.", "Ludzie gadają o tobie różne rzeczy. Żadnej dobrej."],
+      "when": { "attitude": "cold" }
+    },
+    "DIA_OPINION": {
+      "order": 602,
+      "player": "Co o mnie myślicie?",
+      "text": ["Nie znam cię na tyle, żeby coś myśleć. Zaglądaj częściej.", "Na razie nie zrobiłeś nam nic złego. Dobry początek."]
+    },
+    "DIA_WHATS_NEW_FARMER": {
+      "who": ["BAU"], "order": 603,
+      "player": "Co słychać?",
+      "text": ["Wilki podchodzą pod zagrodę, a straż przychodzi tylko po podatki.", "Plony średnie, plecy bolą. Czyli po staremu.", "Ktoś w nocy kradnie nam owce. Pewnie ci z lasu."]
+    },
+    "DIA_WHATS_NEW_CITIZEN": {
+      "who": ["VLK"], "order": 604,
+      "player": "Co słychać?",
+      "text": ["Statki przestały przypływać i wszystko drożeje.", "W porcie znowu ktoś zniknął. Straż wzrusza ramionami.", "Paladyni siedzą w górnym mieście i nikt nie wie, na co czekają."]
+    },
+    "DIA_WHATS_NEW_GUARD": {
+      "who": ["MIL", "PAL"], "order": 605,
+      "player": "Co słychać?",
+      "text": ["Spokój. I niech tak zostanie.", "Chłopi się burzą, najemnicy im w tym pomagają."]
+    },
+    "DIA_WHATS_NEW_MERCENARY": {
+      "who": ["SLD"], "order": 606,
+      "player": "Co słychać?",
+      "text": ["Nudy. Od tygodnia nikt nie spróbował nas napaść.", "Straż miejska podobno coś szykuje. Niech przyjdą."]
+    },
+    "DIA_WHATS_NEW_MAGE": {
+      "who": ["KDF", "KDW", "NOV"], "order": 607,
+      "player": "Co słychać?",
+      "text": ["Niepokój wisi w powietrzu. Czuje go każdy, kto umie słuchać.", "W bibliotece czeka na mnie jeszcze sto ksiąg."]
+    },
+    "DIA_WHATS_NEW_BANDIT": {
+      "who": ["BDT"], "order": 608,
+      "player": "Co słychać?",
+      "text": ["Za dużo patroli na drodze, za mało sakiewek.", "Cicho. I bardzo dobrze."]
+    },
+    "DIA_WHATS_NEW_HUNTER": {
+      "who": ["OUT"], "order": 609,
+      "player": "Co słychać?",
+      "text": ["Zwierzyna ucieka z gór. Coś ją płoszy.", "Widziałem ślady większe niż moja głowa. Nie idź tam sam."]
+    },
+
+    // Markets: who opens them and what they say to somebody they do not trust.
+    "DIA_MARKET_LOBART": {
+      "who": ["bau_950_lobart"], "order": 870,
+      "player": "Pokaż mi swoje towary.",
+      "when": { "any": [{ "score": 15 }, { "missionDone": "MIS_LOBART_TURNIPS", "attitude": ["friend", "neutral"] }] }, "do": { "market": "MARKET_LOBART" }
+    },
+    "DIA_MARKET_HILDA": {
+      "who": ["bau_951_hilda"], "order": 870,
+      "player": "Pokaż mi swoje towary.",
+      "when": { "any": [{ "score": 15 }, { "missionDone": "MIS_LOBART_TURNIPS", "attitude": ["friend", "neutral"] }] }, "do": { "market": "MARKET_HILDA" }
+    },
+    "DIA_MARKET_MIRKA": {
+      "who": ["npc:bau_5001_mirka"], "order": 870,
+      "player": "Pokaż mi swoje towary.",
+      "when": { "any": [{ "score": 15 }, { "missionDone": "MIS_LOBART_TURNIPS", "attitude": ["friend", "neutral"] }] }, "do": { "market": "MARKET_MIRKA" }
+    },
+    "DIA_MARKET_MATTEO": {
+      "who": ["vlk_416_matteo"], "order": 870,
+      "player": "Pokaż mi swoje towary.",
+      "when": { "score": 15 }, "do": { "market": "MARKET_MATTEO" }
+    },
+    "DIA_MARKET_BOSPER": {
+      "who": ["vlk_413_bosper"], "order": 870,
+      "player": "Pokaż mi swoje towary.",
+      "when": { "score": 15 }, "do": { "market": "MARKET_BOSPER" }
+    },
+    "DIA_MARKET_HARAD": {
+      "who": ["vlk_412_harad"], "order": 870,
+      "player": "Pokaż mi swoje towary.",
+      "when": { "score": 15 }, "do": { "market": "MARKET_HARAD" }
+    },
+    "DIA_MARKET_CONSTANTINO": {
+      "who": ["vlk_417_constantino"], "order": 870,
+      "player": "Pokaż mi swoje towary.",
+      "when": { "score": 15 }, "do": { "market": "MARKET_CONSTANTINO" }
+    },
+    "DIA_MARKET_CORAGON": {
+      "who": ["vlk_420_coragon"], "order": 870,
+      "player": "Pokaż mi swoje towary.",
+      "when": { "score": 15 }, "do": { "market": "MARKET_CORAGON" }
+    },
+    "DIA_MARKET_HAKON": {
+      "who": ["vlk_407_hakon"], "order": 870,
+      "player": "Pokaż mi swoje towary.",
+      "when": { "score": 15 }, "do": { "market": "MARKET_HAKON" }
+    },
+    "DIA_MARKET_JORA": {
+      "who": ["vlk_408_jora"], "order": 870,
+      "player": "Pokaż mi swoje towary.",
+      "when": { "score": 15 }, "do": { "market": "MARKET_JORA" }
+    },
+    "DIA_MARKET_ZURIS": {
+      "who": ["vlk_409_zuris"], "order": 870,
+      "player": "Pokaż mi swoje towary.",
+      "when": { "score": 15 }, "do": { "market": "MARKET_ZURIS" }
+    },
+    "DIA_MARKET_BALTRAM": {
+      "who": ["vlk_410_baltram"], "order": 870,
+      "player": "Pokaż mi swoje towary.",
+      "when": { "score": 15 }, "do": { "market": "MARKET_BALTRAM" }
+    },
+    "DIA_MARKET_SARA": {
+      "who": ["vlk_470_sarah"], "order": 870,
+      "player": "Pokaż mi swoje towary.",
+      "when": { "score": 15 }, "do": { "market": "MARKET_SARA" }
+    },
+    "DIA_MARKET_IGNAZ": {
+      "who": ["vlk_498_ignaz"], "order": 870,
+      "player": "Pokaż mi swoje towary.",
+      "when": { "score": 15 }, "do": { "market": "MARKET_IGNAZ" }
+    },
+    "DIA_MARKET_KARDIF": {
+      "who": ["vlk_431_kardif"], "order": 870,
+      "player": "Pokaż mi swoje towary.",
+      "when": { "score": 15 }, "do": { "market": "MARKET_KARDIF" }
+    },
+    "DIA_MARKET_HALVOR": {
+      "who": ["vlk_469_halvor"], "order": 870,
+      "player": "Pokaż mi swoje towary.",
+      "when": { "score": 15 }, "do": { "market": "MARKET_HALVOR" }
+    },
+    "DIA_MARKET_FENIA": {
+      "who": ["vlk_476_fenia"], "order": 870,
+      "player": "Pokaż mi swoje towary.",
+      "when": { "score": 15 }, "do": { "market": "MARKET_FENIA" }
+    },
+    "DIA_MARKET_BRAHIM": {
+      "who": ["vlk_437_brahim"], "order": 870,
+      "player": "Pokaż mi swoje towary.",
+      "when": { "score": 15 }, "do": { "market": "MARKET_BRAHIM" }
+    },
+    "DIA_MARKET_MARTIN": {
+      "who": ["mil_350_addon_martin"], "order": 870,
+      "player": "Pokaż mi swoje towary.",
+      "when": { "score": 15 }, "do": { "market": "MARKET_MARTIN" }
+    },
+    "DIA_MARKET_LUTERO": {
+      "who": ["vlk_404_lutero"], "order": 870,
+      "player": "Pokaż mi swoje towary.",
+      "when": { "score": 15 }, "do": { "market": "MARKET_LUTERO" }
+    },
+    "DIA_MARKET_GARDENER": {
+      "who": ["vlk_411_gaertner"], "order": 870,
+      "player": "Pokaż mi swoje towary.",
+      "when": { "score": 15 }, "do": { "market": "MARKET_GARDENER" }
+    },
+    "DIA_MARKET_SALANDRIL": {
+      "who": ["vlk_422_salandril"], "order": 870,
+      "player": "Pokaż mi swoje towary.",
+      "when": { "score": 15 }, "do": { "market": "MARKET_SALANDRIL" }
+    },
+    "DIA_MARKET_THIEVES": {
+      "who": ["vlk_447_cassia", "vlk_445_ramirez", "vlk_446_jesper"], "order": 870,
+      "player": "Pokaż mi swoje towary.",
+      "when": { "score": 15 }, "do": { "market": "MARKET_THIEVES" }
+    },
+    "DIA_MARKET_CANTHAR": {
+      "who": ["vlk_468_canthar"], "order": 870,
+      "player": "Pokaż mi swoje towary.",
+      "when": { "score": 15 }, "do": { "market": "MARKET_CANTHAR" }
+    },
+    "DIA_MARKET_GORAX": {
+      "who": ["kdf_508_gorax"], "order": 870,
+      "player": "Pokaż mi swoje towary.",
+      "when": { "score": 15 }, "do": { "market": "MARKET_GORAX" }
+    },
+    "DIA_MARKET_ISGAROTH": {
+      "who": ["kdf_509_isgaroth"], "order": 870,
+      "player": "Pokaż mi swoje towary.",
+      "when": { "score": 15 }, "do": { "market": "MARKET_ISGAROTH" }
+    },
+    "DIA_MARKET_KARRAS": {
+      "who": ["kdf_503_karras"], "order": 870,
+      "player": "Pokaż mi swoje towary.",
+      "when": { "score": 15 }, "do": { "market": "MARKET_KARRAS" }
+    },
+    "DIA_MARKET_CRONOS": {
+      "who": ["kdw_1401_addon_cronos_nw"], "order": 870,
+      "player": "Pokaż mi swoje towary.",
+      "when": { "score": 15 }, "do": { "market": "MARKET_CRONOS" }
+    },
+    "DIA_MARKET_ELENA": {
+      "who": ["bau_911_elena"], "order": 870,
+      "player": "Pokaż mi swoje towary.",
+      "when": { "score": 15 }, "do": { "market": "MARKET_ELENA" }
+    },
+    "DIA_MARKET_BENNET": {
+      "who": ["sld_809_bennet"], "order": 870,
+      "player": "Pokaż mi swoje towary.",
+      "when": { "score": 15 }, "do": { "market": "MARKET_BENNET" }
+    },
+    "DIA_MARKET_KHALED": {
+      "who": ["sld_823_khaled"], "order": 870,
+      "player": "Pokaż mi swoje towary.",
+      "when": { "score": 15 }, "do": { "market": "MARKET_KHALED" }
+    },
+    "DIA_MARKET_ROSI": {
+      "who": ["bau_936_rosi"], "order": 870,
+      "player": "Pokaż mi swoje towary.",
+      "when": { "score": 15 }, "do": { "market": "MARKET_ROSI" }
+    },
+    "DIA_MARKET_ORLAN": {
+      "who": ["bau_970_orlan"], "order": 870,
+      "player": "Pokaż mi swoje towary.",
+      "when": { "score": 15 }, "do": { "market": "MARKET_ORLAN" }
+    },
+    "DIA_MARKET_SAGITTA": {
+      "who": ["bau_980_sagitta"], "order": 870,
+      "player": "Pokaż mi swoje towary.",
+      "when": { "score": 15 }, "do": { "market": "MARKET_SAGITTA" }
+    },
+    "DIA_MARKET_EROL": {
+      "who": ["vlk_4303_addon_erol"], "order": 870,
+      "player": "Pokaż mi swoje towary.",
+      "when": { "score": 15 }, "do": { "market": "MARKET_EROL" }
+    },
+    "DIA_WARES_DISLIKE": {
+      "who": [
+        "bau_950_lobart", "bau_951_hilda", "npc:bau_5001_mirka", "vlk_416_matteo", "vlk_413_bosper", "vlk_412_harad",
+        "vlk_417_constantino", "vlk_420_coragon", "vlk_407_hakon", "vlk_408_jora", "vlk_409_zuris", "vlk_410_baltram",
+        "vlk_470_sarah", "vlk_498_ignaz", "vlk_493_nagur", "vlk_431_kardif", "vlk_469_halvor", "vlk_476_fenia", "vlk_437_brahim",
+        "mil_350_addon_martin", "vlk_404_lutero", "vlk_411_gaertner", "vlk_422_salandril", "vlk_447_cassia", "vlk_445_ramirez",
+        "vlk_446_jesper", "vlk_468_canthar", "kdf_508_gorax", "kdf_509_isgaroth", "kdf_503_karras", "kdw_1401_addon_cronos_nw",
+        "bau_911_elena", "sld_809_bennet", "sld_823_khaled", "bau_936_rosi", "bau_970_orlan", "bau_980_sagitta",
+        "vlk_4303_addon_erol"
+      ], "order": 880,
+      "player": "Pokaż mi swoje towary.",
+      "text": ["Tobie? Nic nie sprzedam.", "Prędzej wyrzucę to do morza."],
+      "when": { "attitude": "cold" }
+    },
+    "DIA_WARES_STRANGER": {
+      "who": [
+        "bau_950_lobart", "bau_951_hilda", "npc:bau_5001_mirka", "vlk_416_matteo", "vlk_413_bosper", "vlk_412_harad",
+        "vlk_417_constantino", "vlk_420_coragon", "vlk_407_hakon", "vlk_408_jora", "vlk_409_zuris", "vlk_410_baltram",
+        "vlk_470_sarah", "vlk_498_ignaz", "vlk_493_nagur", "vlk_431_kardif", "vlk_469_halvor", "vlk_476_fenia", "vlk_437_brahim",
+        "mil_350_addon_martin", "vlk_404_lutero", "vlk_411_gaertner", "vlk_422_salandril", "vlk_447_cassia", "vlk_445_ramirez",
+        "vlk_446_jesper", "vlk_468_canthar", "kdf_508_gorax", "kdf_509_isgaroth", "kdf_503_karras", "kdw_1401_addon_cronos_nw",
+        "bau_911_elena", "sld_809_bennet", "sld_823_khaled", "bau_936_rosi", "bau_970_orlan", "bau_980_sagitta",
+        "vlk_4303_addon_erol"
+      ], "order": 910,
+      "player": "Pokaż mi swoje towary.",
+      "text": ["Nie handluję z obcymi. Najpierw pokaż, że można ci ufać.", "Za mało cię znam. Wróć, gdy się tu przydasz."]
+    },
+    // The gates of Khorinis: strangers need a pass (life.json, "gates").
+    "DIA_GATE_HELLO_COLLEAGUE": {
+      "who": ["mil_309_stadtwache", "mil_310_stadtwache", "mil_332_stadtwache", "mil_333_stadtwache"],
+      "kind": "Greeting",
+      "order": 60,
+      "text": ["Spokojnie dziś. Oby tak zostało.", "Na zmianę? Jeszcze nie? Szkoda."],
+      "when": { "guild": ["GIL_MIL", "GIL_PAL"] }
+    },
+    "DIA_GATE_HELLO_STRANGER": {
+      "who": ["mil_309_stadtwache", "mil_310_stadtwache", "mil_332_stadtwache", "mil_333_stadtwache"],
+      "kind": "Greeting",
+      "order": 70,
+      "text": ["Stój. Miasto jest zamknięte dla obcych.", "Nie znam cię, więc nie wejdziesz. Tak to działa."],
+      "when": { "noFact": "FACT_CITY_PASS", "not": { "any": [{ "guild": ["GIL_MIL", "GIL_PAL", "GIL_KDF", "GIL_NOV"] }, { "reputation": { "FAC_KHORINIS": 15 } }] } }
+    },
+    "DIA_GATE_WHY": {
+      "who": ["mil_309_stadtwache", "mil_310_stadtwache", "mil_332_stadtwache", "mil_333_stadtwache"],
+      "order": 20,
+      "player": "Dlaczego nie mogę wejść?",
+      "text": "Rozkaz lorda Hagena. Wchodzą swoi, chłopi i ludzie z przepustką. Resztę odsyłamy, zanim zacznie sprawiać kłopoty.",
+      "when": { "noFact": "FACT_CITY_PASS", "not": { "any": [{ "guild": ["GIL_MIL", "GIL_PAL", "GIL_KDF", "GIL_NOV"] }, { "reputation": { "FAC_KHORINIS": 15 } }] } }
+    },
+    "DIA_GATE_WHY_PASS": {
+      "after": ["DIA_GATE_WHY"],
+      "order": 10,
+      "player": "Skąd wziąć przepustkę?",
+      "text": "Od nas, jeśli masz w mieście interes. I sto sztuk złota na koszty pisarza."
+    },
+    "DIA_GATE_WHY_FARMER": {
+      "after": ["DIA_GATE_WHY"],
+      "order": 20,
+      "player": "A gdybym był chłopem?",
+      "text": "Chłopi wożą nam jedzenie, więc ich nie zatrzymujemy. Ale ty na chłopa nie wyglądasz. Lobart sprzedaje takie ubrania każdemu, kto mu pomoże."
+    },
+    "DIA_GATE_BRIBE": {
+      "who": ["mil_309_stadtwache", "mil_310_stadtwache", "mil_332_stadtwache", "mil_333_stadtwache"],
+      "order": 21,
+      "player": "Oto sto sztuk złota na koszty pisarza.",
+      "text": "Hm, wszystko się zgadza. Masz przepustkę. Zachowuj się, bo zapamiętałem twoją twarz.",
+      "when": { "noFact": "FACT_CITY_PASS", "not": { "any": [{ "guild": ["GIL_MIL", "GIL_PAL", "GIL_KDF", "GIL_NOV"] }, { "reputation": { "FAC_KHORINIS": 15 } }] } },
+      "do": { "gold": -100, "remember": "FACT_CITY_PASS" }
+    },
+    // Lord Andre: missions, joining the guard, rounds and pay.
+    "DIA_ANDRE_HELLO_GUARD": {
+      "who": ["mil_311_andre"],
+      "kind": "Greeting",
+      "order": 40,
+      "text": ["Meldujesz się na służbę? Dobrze.", "Miasto samo się nie upilnuje. Co masz?"],
+      "when": { "guild": "GIL_MIL" }
+    },
+    "DIA_ANDRE_WAGE": {
+      "who": ["mil_311_andre"],
+      "order": 7,
+      "player": "Przyszedłem po żołd.",
+      "text": "Kto pracuje, ten dostaje. Przelicz przy mnie, żeby potem nie było gadania.",
+      "when": { "wage": { "min": 1 }, "fine": { "max": 0 } },
+      "do": { "payWage": true }
+    },
+    "DIA_ANDRE_WAGE_FINE": {
+      "who": ["mil_311_andre"],
+      "order": 7,
+      "player": "Przyszedłem po żołd.",
+      "text": "Najpierw zapłać grzywnę. Potem porozmawiamy o żołdzie.",
+      "when": { "wage": { "min": 1 }, "fine": { "min": 1 } }
+    },
+    "DIA_ANDRE_RATS": {
+      "who": ["mil_311_andre"],
+      "order": 30,
+      "player": "Potrzebujesz ludzi do pracy?",
+      "text": "Ludzi? Potrzebuję setki. Na początek zejdź do kanałów i wybij szczury, zanim zjedzą nam zapasy. Dam pięćdziesiąt sztuk złota.",
+      "when": { "missionAvailable": "MIS_ANDRE_RATS", "attitude": ["friend", "neutral"] }
+    },
+    "DIA_ANDRE_RATS_YES": {
+      "after": ["DIA_ANDRE_RATS"],
+      "order": 20,
+      "player": "Zajmę się szczurami.",
+      "text": "Wejście jest od strony portu. Weź pochodnię i nie daj się otoczyć.",
+      "do": { "startMission": "MIS_ANDRE_RATS" }
+    },
+    "DIA_ANDRE_RATS_NO": {
+      "after": ["DIA_ANDRE_RATS"],
+      "order": 30,
+      "player": "Szczury to nie robota dla mnie.",
+      "text": "Każdy strażnik od tego zaczynał. Zastanów się."
+    },
+    "DIA_ANDRE_RATS_DELIVER": {
+      "who": ["mil_311_andre"],
+      "order": 30,
+      "player": "W kanałach jest już spokojniej.",
+      "text": "Czuć to po tobie. Dobra robota, oto złoto.",
+      "when": { "missionReady": "MIS_ANDRE_RATS" },
+      "do": { "finishMission": "MIS_ANDRE_RATS" }
+    },
+    "DIA_ANDRE_PURSE": {
+      "who": ["mil_311_andre"],
+      "order": 31,
+      "player": "Masz dla mnie kolejne zadanie?",
+      "text": "Jora z targu stracił sakiewkę. Widzieli przy nim Rengaru, ale nikt nie chce zeznawać. Odzyskaj ją, tylko bez trupów na środku miasta.",
+      "when": { "missionAvailable": "MIS_ANDRE_PURSE", "attitude": ["friend", "neutral"], "missionDone": "MIS_ANDRE_RATS" }
+    },
+    "DIA_ANDRE_PURSE_YES": {
+      "after": ["DIA_ANDRE_PURSE"],
+      "order": 20,
+      "player": "Porozmawiam z Rengaru.",
+      "text": "Znajdziesz go na targu, od rana do zmierzchu. Ma szybkie nogi i słabe nerwy.",
+      "do": { "startMission": "MIS_ANDRE_PURSE" }
+    },
+    "DIA_ANDRE_PURSE_NO": {
+      "after": ["DIA_ANDRE_PURSE"],
+      "order": 30,
+      "player": "Nie jestem od szukania sakiewek.",
+      "text": "Straż robi głównie to. Wróć, jak zmienisz zdanie."
+    },
+    "DIA_ANDRE_PURSE_DELIVER": {
+      "who": ["mil_311_andre"],
+      "order": 31,
+      "player": "Jora ma swoją sakiewkę.",
+      "text": "Bez krwi i bez krzyku. Tak się to robi.",
+      "when": { "missionReady": "MIS_ANDRE_PURSE" },
+      "do": { "finishMission": "MIS_ANDRE_PURSE" }
+    },
+    "DIA_RENGARU_PURSE": {
+      "who": ["vlk_492_rengaru"],
+      "once": true,
+      "order": 10,
+      "player": "Oddaj sakiewkę Jory albo idziesz ze mną do koszar.",
+      "text": "Ciszej! Dobrze, dobrze, leżała na ziemi, tylko ją podniosłem. Bierz i zapomnij, że mnie znasz.",
+      "when": { "missionActive": "MIS_ANDRE_PURSE" },
+      "do": { "remember": "FACT_JORA_PURSE" }
+    },
+    "DIA_JORA_PURSE": {
+      "who": ["vlk_408_jora"],
+      "once": true,
+      "order": 10,
+      "player": "To chyba twoja sakiewka.",
+      "text": "Moja sakiewka! I nawet coś w niej zostało. Innos z tobą, zapamiętam to.",
+      "when": { "missionActive": "MIS_ANDRE_PURSE", "fact": "FACT_JORA_PURSE" },
+      "do": { "affinity": 20 }
+    },
+    "DIA_ANDRE_ROAD": {
+      "who": ["mil_311_andre"],
+      "order": 32,
+      "player": "Co jeszcze jest do zrobienia?",
+      "text": "Gobliny siedzą nad traktem do farmy Lobarta i obrzucają chłopów kamieniami. Zostaw je tam martwe i pogadamy o czymś poważniejszym.",
+      "when": { "missionAvailable": "MIS_ANDRE_ROAD", "attitude": ["friend", "neutral"], "missionDone": "MIS_ANDRE_PURSE" }
+    },
+    "DIA_ANDRE_ROAD_YES": {
+      "after": ["DIA_ANDRE_ROAD"],
+      "order": 20,
+      "player": "Trakt będzie wolny.",
+      "text": "Idź główną bramą, aż droga zacznie się wspinać. Siedzą przy kamieniach na wzgórzu.",
+      "do": { "startMission": "MIS_ANDRE_ROAD" }
+    },
+    "DIA_ANDRE_ROAD_NO": { "after": ["DIA_ANDRE_ROAD"], "order": 30, "player": "Może później.", "text": "Chłopi nie będą czekać wiecznie. Ja też nie." },
+    "DIA_ANDRE_ROAD_DELIVER": {
+      "who": ["mil_311_andre"],
+      "order": 32,
+      "player": "Gobliny nie będą już napadać na chłopów.",
+      "text": "Słyszałem od ludzi z porannych wozów. Takich potrzebuję w straży.",
+      "when": { "missionReady": "MIS_ANDRE_ROAD" },
+      "do": { "finishMission": "MIS_ANDRE_ROAD" }
+    },
+    "DIA_ANDRE_JOIN": {
+      "who": ["mil_311_andre"],
+      "order": 33,
+      "player": "Chcę wstąpić do straży miejskiej.",
+      "text": "Sprawdziłeś się trzy razy. Dostaniesz zbroję, miecz i żołd za każdy obchód. W zamian miasto ma prawo do twojego czasu. Wchodzisz?",
+      "when": { "missionDone": "MIS_ANDRE_ROAD", "attitude": ["friend", "neutral"], "not": { "guild": ["GIL_MIL", "GIL_PAL", "GIL_BDT", "GIL_THIEVES"] }, "fine": { "max": 0 } }
+    },
+    "DIA_ANDRE_JOIN_RIGHTS": {
+      "after": ["DIA_ANDRE_JOIN"],
+      "order": 10,
+      "player": "Co będzie mi wolno?",
+      "text": "W mieście możesz ukarać grzywną każdego, kto łamie prawo, a takiego, co uzbierał pięćdziesiąt sztuk złota grzywien, zamknąć w celi. Nadużyjesz tego, sam tam trafisz."
+    },
+    "DIA_ANDRE_JOIN_YES": {
+      "after": ["DIA_ANDRE_JOIN", "DIA_ANDRE_JOIN_RIGHTS"],
+      "order": 20,
+      "player": "Wchodzę.",
+      "text": "W takim razie witaj w straży. Zbroję załóż od razu, niech cię widzą. Po pierwszy obchód wróć do mnie.",
+      "when": { "noFact": "FACT_GUARD_GEAR" },
+      "do": { "guild": "GIL_MIL", "give": { "ITAR_MIL_L": 1, "ITMW_SHORTSWORD1": 1 }, "reputation": 10, "remember": "FACT_GUARD_GEAR" }
+    },
+    "DIA_ANDRE_JOIN_YES_AGAIN": {
+      "after": ["DIA_ANDRE_JOIN", "DIA_ANDRE_JOIN_RIGHTS"],
+      "order": 21,
+      "player": "Wracam na służbę.",
+      "text": "Drugi raz zbroi nie wydaję, więc mam nadzieję, że jej pilnowałeś. Do roboty.",
+      "when": { "fact": "FACT_GUARD_GEAR" },
+      "do": { "guild": "GIL_MIL" }
+    },
+    "DIA_ANDRE_JOIN_NO": { "after": ["DIA_ANDRE_JOIN", "DIA_ANDRE_JOIN_RIGHTS"], "order": 30, "player": "Muszę to przemyśleć.", "text": "Myśl, ale nie za długo." },
+    "DIA_ANDRE_JOIN_CRIMINAL": {
+      "who": ["mil_311_andre"],
+      "order": 34,
+      "player": "Chcę wstąpić do straży miejskiej.",
+      "text": "Ty? Z grzywną na koncie? Najpierw spłać, co jesteś winien.",
+      "when": { "missionDone": "MIS_ANDRE_ROAD", "not": { "guild": ["GIL_MIL", "GIL_PAL", "GIL_BDT", "GIL_THIEVES"] }, "fine": { "min": 1 } }
+    },
+    "DIA_ANDRE_PATROL": {
+      "who": ["mil_311_andre"],
+      "order": 40,
+      "player": "Jaki obchód mam dzisiaj zrobić?",
+      "text": "Wybieraj, każdy jest potrzebny. Idziesz od posterunku do posterunku i kończysz w koszarach. Złoto dostaniesz u mnie.",
+      "when": { "guild": "GIL_MIL", "onPatrol": false }
+    },
+    "DIA_ANDRE_PATROL_CITY": {
+      "after": ["DIA_ANDRE_PATROL"],
+      "order": 10,
+      "player": "Wezmę miasto.",
+      "text": "Brama, świątynia, targ, gospoda. I nie przysiadaj się do piwa.",
+      "when": { "cooldown": { "fact": "patrol:PATROL_CITY", "minutes": 30 } },
+      "do": { "patrol": "PATROL_CITY", "end": true }
+    },
+    "DIA_ANDRE_PATROL_HARBOUR": {
+      "after": ["DIA_ANDRE_PATROL"],
+      "order": 20,
+      "player": "Wezmę port.",
+      "text": "Miej oczy z tyłu głowy. W porcie nikt nie lubi munduru.",
+      "when": { "cooldown": { "fact": "patrol:PATROL_HARBOUR", "minutes": 30 } },
+      "do": { "patrol": "PATROL_HARBOUR", "end": true }
+    },
+    "DIA_ANDRE_PATROL_ROAD": {
+      "after": ["DIA_ANDRE_PATROL"],
+      "order": 30,
+      "player": "Wezmę trakt.",
+      "text": "Do farmy Lobarta i z powrotem. Jak zobaczysz bandytów, wróć po ludzi.",
+      "when": { "cooldown": { "fact": "patrol:PATROL_ROAD", "minutes": 45 } },
+      "do": { "patrol": "PATROL_ROAD", "end": true }
+    },
+    "DIA_ANDRE_PATROL_LATER": { "after": ["DIA_ANDRE_PATROL"], "order": 90, "player": "Może później.", "text": "Byle nie za późno." },
+    "DIA_ANDRE_PROMOTION": {
+      "who": ["mil_311_andre"],
+      "order": 41,
+      "player": "Mam już za sobą sporo obchodów.",
+      "text": "Wiem, liczyłem. Kto tyle razy przeszedł port i wrócił w jednym kawałku, zasługuje na porządną zbroję. Noś ją z głową.",
+      "when": { "guild": "GIL_MIL", "counter": { "patrol:PATROL_CITY": { "min": 5 }, "patrol:PATROL_HARBOUR": { "min": 5 }, "patrol:PATROL_ROAD": { "min": 3 } }, "noFact": "FACT_GUARD_PROMOTED" },
+      "do": { "give": "ITAR_MIL_M", "remember": "FACT_GUARD_PROMOTED", "experience": 300 }
+    },
+    "DIA_ANDRE_LEAVE": {
+      "who": ["mil_311_andre"],
+      "order": 890,
+      "player": "Chcę odejść ze straży.",
+      "text": "Nikogo nie trzymam siłą. Zbroję możesz zatrzymać, ale rozkazów w niej już nie wydasz. Na pewno?",
+      "when": { "guild": "GIL_MIL" }
+    },
+    "DIA_ANDRE_LEAVE_YES": {
+      "after": ["DIA_ANDRE_LEAVE"],
+      "order": 10,
+      "player": "Na pewno.",
+      "text": "Szkoda. Drzwi zostawiam uchylone.",
+      "do": { "guild": "GIL_NONE" }
+    },
+    "DIA_ANDRE_LEAVE_NO": { "after": ["DIA_ANDRE_LEAVE"], "order": 20, "player": "Jednak zostaję.", "text": "Tak myślałem." },
+    // Masters of Khorinis. One master at a time: FACT_APPRENTICE_HARAD, FACT_APPRENTICE_BOSPER, FACT_APPRENTICE_CONSTANTINO.
+    "DIA_HARAD_APPRENTICE_TAKEN": {
+      "who": ["vlk_412_harad"],
+      "order": 30,
+      "player": "Przyjmiesz mnie na czeladnika?",
+      "text": "Masz już mistrza. Najpierw skończ jedno, potem bierz się za drugie.",
+      "when": { "any": [{ "fact": "FACT_APPRENTICE_BOSPER" }, { "fact": "FACT_APPRENTICE_CONSTANTINO" }] }
+    },
+    "DIA_HARAD_APPRENTICE": {
+      "who": ["vlk_412_harad"],
+      "order": 31,
+      "player": "Przyjmiesz mnie na czeladnika?",
+      "text": "Każdy by chciał. A jak przychodzi do dźwigania, to nikogo nie ma. Przynieś mi pięć brył węgla, to zobaczymy, ile jesteś wart.",
+      "when": { "missionAvailable": "MIS_HARAD_TEST", "attitude": ["friend", "neutral"], "noFact": ["FACT_APPRENTICE_BOSPER", "FACT_APPRENTICE_CONSTANTINO"] }
+    },
+    "DIA_HARAD_APPRENTICE_YES": {
+      "after": ["DIA_HARAD_APPRENTICE"],
+      "order": 20,
+      "player": "Przyniosę węgiel.",
+      "text": "W starej kopalni za farmą Lobarta jest go pełno. Kilof kupisz u niego.",
+      "do": { "startMission": "MIS_HARAD_TEST" }
+    },
+    "DIA_HARAD_APPRENTICE_NO": { "after": ["DIA_HARAD_APPRENTICE"], "order": 30, "player": "Dźwigać węgiel? Nie.", "text": "Tak myślałem. Drzwi są tam." },
+    "DIA_HARAD_APPRENTICE_DELIVER": {
+      "who": ["vlk_412_harad"],
+      "order": 31,
+      "player": "Pięć brył węgla, tak jak chciałeś.",
+      "text": "No proszę, ręce masz czarne jak trzeba. Od dziś jesteś moim czeladnikiem. Patrz, jak grzeje się stal i jak robi się sztylet.",
+      "when": { "missionReady": "MIS_HARAD_TEST" },
+      "do": { "finishMission": "MIS_HARAD_TEST", "remember": "FACT_APPRENTICE_HARAD", "learn": ["RECIPE_HOT_STEEL", "RECIPE_DAGGER"] }
+    },
+    "DIA_HARAD_QUIT": {
+      "who": ["vlk_412_harad"],
+      "order": 892,
+      "player": "Chcę odejść z nauki.",
+      "text": "Idź. Ale nie wracaj z płaczem, że nikt ci nie płaci.",
+      "when": { "fact": "FACT_APPRENTICE_HARAD" },
+      "do": { "forget": "FACT_APPRENTICE_HARAD", "affinity": -15 }
+    },
+    "DIA_HARAD_DAGGERS": {
+      "who": ["vlk_412_harad"],
+      "order": 40,
+      "player": "Masz dla mnie zamówienie?",
+      "text": "Trzy sztylety dla kupca z targu. Sto dziesięć sztuk złota dla ciebie, reszta idzie na dach.",
+      "when": { "missionAvailable": "MIS_HARAD_DAGGERS", "attitude": ["friend", "neutral"], "fact": "FACT_APPRENTICE_HARAD" }
+    },
+    "DIA_HARAD_DAGGERS_YES": {
+      "after": ["DIA_HARAD_DAGGERS"],
+      "order": 20,
+      "player": "Wykuję je.",
+      "text": "Stal kupisz u mnie. I nie przegrzej jej.",
+      "do": { "startMission": "MIS_HARAD_DAGGERS" }
+    },
+    "DIA_HARAD_DAGGERS_NO": { "after": ["DIA_HARAD_DAGGERS"], "order": 30, "player": "Nie teraz.", "text": "Kupiec nie będzie czekał wiecznie." },
+    "DIA_HARAD_DAGGERS_DELIVER": {
+      "who": ["vlk_412_harad"],
+      "order": 40,
+      "player": "Trzy sztylety gotowe.",
+      "text": "Równe, ostre, jeden trochę krzywy. Ujdzie. Oto twoja część.",
+      "when": { "missionReady": "MIS_HARAD_DAGGERS" },
+      "do": { "finishMission": "MIS_HARAD_DAGGERS" }
+    },
+    "DIA_HARAD_SWORDS": {
+      "who": ["vlk_412_harad"],
+      "order": 41,
+      "player": "Jest coś trudniejszego?",
+      "text": "Koszary chcą dwa krótkie miecze. Andre ogląda każdy osobiście, więc bez fuszerki. Sto dziewięćdziesiąt za oba.",
+      "when": { "missionAvailable": "MIS_HARAD_SWORDS", "attitude": ["friend", "neutral"], "fact": "FACT_APPRENTICE_HARAD", "missionDone": "MIS_HARAD_DAGGERS", "recipe": "RECIPE_SHORT_SWORD" }
+    },
+    "DIA_HARAD_SWORDS_YES": {
+      "after": ["DIA_HARAD_SWORDS"],
+      "order": 20,
+      "player": "Zrobię miecze dla straży.",
+      "text": "Trzymaj równy rytm. Miecz słyszy, jak bijesz.",
+      "do": { "startMission": "MIS_HARAD_SWORDS" }
+    },
+    "DIA_HARAD_SWORDS_NO": { "after": ["DIA_HARAD_SWORDS"], "order": 30, "player": "Za wcześnie na mnie.", "text": "Lepiej powiedzieć to teraz niż w koszarach." },
+    "DIA_HARAD_SWORDS_DELIVER": {
+      "who": ["vlk_412_harad"],
+      "order": 41,
+      "player": "Miecze dla straży są gotowe.",
+      "text": "Hm. Ten bym nawet sam nosił. Weź złoto.",
+      "when": { "missionReady": "MIS_HARAD_SWORDS" },
+      "do": { "finishMission": "MIS_HARAD_SWORDS" }
+    },
+    "DIA_HARAD_TEACH_SHORT_SWORD": {
+      "who": ["vlk_412_harad"],
+      "order": 300,
+      "player": "Naucz mnie: krótki miecz. (3 punktów nauki, 60 sztuk złota)",
+      "text": "Dwa rozgrzane pręty, jedno kowadło i cierpliwość. Patrz na krawędź, nie na młot.",
+      "when": { "fact": "FACT_APPRENTICE_HARAD", "not": { "recipe": "RECIPE_SHORT_SWORD" } },
+      "do": { "points": -3, "gold": -60, "learn": "RECIPE_SHORT_SWORD" }
+    },
+    "DIA_HARAD_TEACH_BLADE": {
+      "who": ["vlk_412_harad"],
+      "order": 301,
+      "player": "Naucz mnie: ostrze. (3 punktów nauki, 80 sztuk złota)",
+      "text": "Ostrze to jeszcze nie miecz. Ale bez dobrego ostrza nie ma miecza wcale.",
+      "when": { "fact": "FACT_APPRENTICE_HARAD", "not": { "recipe": "RECIPE_BLADE" } },
+      "do": { "points": -3, "gold": -80, "learn": "RECIPE_BLADE" }
+    },
+    "DIA_HARAD_TEACH_SWORD": {
+      "who": ["vlk_412_harad"],
+      "order": 302,
+      "player": "Naucz mnie: miecz. (5 punktów nauki, 150 sztuk złota)",
+      "text": "Trzy pręty i smoła na rękojeść. Teraz robisz broń, a nie zabawki.",
+      "when": { "fact": "FACT_APPRENTICE_HARAD", "not": { "recipe": "RECIPE_SWORD" } },
+      "do": { "points": -5, "gold": -150, "learn": "RECIPE_SWORD" }
+    },
+    "DIA_HARAD_TEACH_LONG_SWORD": {
+      "who": ["vlk_412_harad"],
+      "order": 303,
+      "player": "Naucz mnie: długi miecz. (8 punktów nauki, 300 sztuk złota)",
+      "text": "Dwa ostrza zgrzewasz w jedno, a potem szlifujesz, aż zobaczysz w nim swoją głupią minę.",
+      "when": { "fact": "FACT_APPRENTICE_HARAD", "not": { "recipe": "RECIPE_LONG_SWORD" }, "missionDone": "MIS_HARAD_SWORDS" },
+      "do": { "points": -8, "gold": -300, "learn": "RECIPE_LONG_SWORD" }
+    },
+    "DIA_HARAD_TEACH_RAPIER": {
+      "who": ["vlk_412_harad"],
+      "order": 304,
+      "player": "Naucz mnie: rapier mistrza. (10 punktów nauki, 500 sztuk złota)",
+      "text": "Bryłka rudy do stali. Lekki, sprężysty i nie wybacza błędów. Tak jak ja.",
+      "when": { "fact": "FACT_APPRENTICE_HARAD", "not": { "recipe": "RECIPE_RAPIER" }, "missionDone": "MIS_HARAD_SWORDS", "level": 5 },
+      "do": { "points": -10, "gold": -500, "learn": "RECIPE_RAPIER" }
+    },
+    "DIA_HARAD_TEACH_ORE_SWORD": {
+      "who": ["vlk_412_harad"],
+      "order": 305,
+      "player": "Naucz mnie: miecz z domieszką rudy. (15 punktów nauki, 800 sztuk złota)",
+      "text": "Więcej nie umiem nawet ja. Dwie bryłki rudy, trzy ostrza i cały dzień roboty.",
+      "when": { "fact": "FACT_APPRENTICE_HARAD", "not": { "recipe": "RECIPE_ORE_SWORD" }, "missionDone": "MIS_HARAD_SWORDS", "level": 8 },
+      "do": { "points": -15, "gold": -800, "learn": "RECIPE_ORE_SWORD" }
+    },
+    "DIA_BOSPER_APPRENTICE_TAKEN": {
+      "who": ["vlk_413_bosper"],
+      "order": 30,
+      "player": "Przyjmiesz mnie na czeladnika?",
+      "text": "Pracujesz już dla kogoś innego. Nie podbieram ludzi sąsiadom.",
+      "when": { "any": [{ "fact": "FACT_APPRENTICE_HARAD" }, { "fact": "FACT_APPRENTICE_CONSTANTINO" }] }
+    },
+    "DIA_BOSPER_APPRENTICE": {
+      "who": ["vlk_413_bosper"],
+      "order": 31,
+      "player": "Przyjmiesz mnie na czeladnika?",
+      "text": "Łuk to drewno, a cięciwa to zwierz. Kto nie umie podejść wilka, ten nie zrozumie łuku. Przynieś trzy wilcze skóry.",
+      "when": { "missionAvailable": "MIS_BOSPER_TEST", "attitude": ["friend", "neutral"], "noFact": ["FACT_APPRENTICE_HARAD", "FACT_APPRENTICE_CONSTANTINO"] }
+    },
+    "DIA_BOSPER_APPRENTICE_YES": {
+      "after": ["DIA_BOSPER_APPRENTICE"],
+      "order": 20,
+      "player": "Przyniosę skóry.",
+      "text": "Oprawiać uczy Maleth, pasterz od Lobarta. Bez tego przyniesiesz mi same dziury.",
+      "do": { "startMission": "MIS_BOSPER_TEST" }
+    },
+    "DIA_BOSPER_APPRENTICE_NO": { "after": ["DIA_BOSPER_APPRENTICE"], "order": 30, "player": "Wilki? Wolę spokojniejszą pracę.", "text": "To idź do świątyni." },
+    "DIA_BOSPER_APPRENTICE_DELIVER": {
+      "who": ["vlk_413_bosper"],
+      "order": 31,
+      "player": "Trzy wilcze skóry.",
+      "text": "Czyste cięcia, żadnych dziur. Dobrze. Zostajesz. Zaczniemy od strzał, na nich nikt nie zbankrutował.",
+      "when": { "missionReady": "MIS_BOSPER_TEST" },
+      "do": { "finishMission": "MIS_BOSPER_TEST", "remember": "FACT_APPRENTICE_BOSPER", "learn": ["RECIPE_ARROWS"] }
+    },
+    "DIA_BOSPER_QUIT": {
+      "who": ["vlk_413_bosper"],
+      "order": 892,
+      "player": "Chcę odejść z nauki.",
+      "text": "Szkoda, miałeś dobrą rękę. Powodzenia.",
+      "when": { "fact": "FACT_APPRENTICE_BOSPER" },
+      "do": { "forget": "FACT_APPRENTICE_BOSPER", "affinity": -15 }
+    },
+    "DIA_BOSPER_FURS": {
+      "who": ["vlk_413_bosper"],
+      "order": 40,
+      "player": "Czego brakuje w warsztacie?",
+      "text": "Skór, zawsze skór. Cztery wilcze i dostaniesz siedemdziesiąt pięć sztuk złota.",
+      "when": { "missionAvailable": "MIS_BOSPER_FURS", "attitude": ["friend", "neutral"], "fact": "FACT_APPRENTICE_BOSPER" }
+    },
+    "DIA_BOSPER_FURS_YES": {
+      "after": ["DIA_BOSPER_FURS"],
+      "order": 20,
+      "player": "Idę na łowy.",
+      "text": "Pamiętaj o wietrze. Wilk czuje cię, zanim go zobaczysz.",
+      "do": { "startMission": "MIS_BOSPER_FURS" }
+    },
+    "DIA_BOSPER_FURS_NO": { "after": ["DIA_BOSPER_FURS"], "order": 30, "player": "Dziś nie poluję.", "text": "Skóry same nie przyjdą." },
+    "DIA_BOSPER_FURS_DELIVER": {
+      "who": ["vlk_413_bosper"],
+      "order": 40,
+      "player": "Cztery skóry, świeże.",
+      "text": "Dobre futro, zimowe. Proszę, twoje złoto.",
+      "when": { "missionReady": "MIS_BOSPER_FURS" },
+      "do": { "finishMission": "MIS_BOSPER_FURS" }
+    },
+    "DIA_BOSPER_BOWS": {
+      "who": ["vlk_413_bosper"],
+      "order": 41,
+      "player": "Mogę zrobić coś na sprzedaż?",
+      "text": "Dwa krótkie łuki. Mam na nie kupca, sto trzydzieści sztuk złota dla ciebie.",
+      "when": { "missionAvailable": "MIS_BOSPER_BOWS", "attitude": ["friend", "neutral"], "fact": "FACT_APPRENTICE_BOSPER", "recipe": "RECIPE_SHORT_BOW" }
+    },
+    "DIA_BOSPER_BOWS_YES": {
+      "after": ["DIA_BOSPER_BOWS"],
+      "order": 20,
+      "player": "Zrobię dwa łuki.",
+      "text": "Drewno bierz proste, bez sęków. Laga od chłopów nada się lepiej, niż myślisz.",
+      "do": { "startMission": "MIS_BOSPER_BOWS" }
+    },
+    "DIA_BOSPER_BOWS_NO": { "after": ["DIA_BOSPER_BOWS"], "order": 30, "player": "Innym razem.", "text": "Kupiec poczeka do jutra." },
+    "DIA_BOSPER_BOWS_DELIVER": {
+      "who": ["vlk_413_bosper"],
+      "order": 41,
+      "player": "Oto dwa łuki.",
+      "text": "Naciąg równy, smoła sucha. Sprzedane.",
+      "when": { "missionReady": "MIS_BOSPER_BOWS" },
+      "do": { "finishMission": "MIS_BOSPER_BOWS" }
+    },
+    "DIA_BOSPER_TEACH_SHORT_BOW": {
+      "who": ["vlk_413_bosper"],
+      "order": 300,
+      "player": "Naucz mnie: krótki łuk. (3 punktów nauki, 60 sztuk złota)",
+      "text": "Dwie proste lagi, pasek skóry i smoła. Zginasz powoli, inaczej pęknie.",
+      "when": { "fact": "FACT_APPRENTICE_BOSPER", "not": { "recipe": "RECIPE_SHORT_BOW" } },
+      "do": { "points": -3, "gold": -60, "learn": "RECIPE_SHORT_BOW" }
+    },
+    "DIA_BOSPER_TEACH_HUNTING_BOW": {
+      "who": ["vlk_413_bosper"],
+      "order": 301,
+      "player": "Naucz mnie: łuk myśliwski. (6 punktów nauki, 200 sztuk złota)",
+      "text": "Tu już liczy się cięciwa. Trzy wilcze skóry, cięte wzdłuż.",
+      "when": { "fact": "FACT_APPRENTICE_BOSPER", "not": { "recipe": "RECIPE_HUNTING_BOW" }, "missionDone": "MIS_BOSPER_BOWS" },
+      "do": { "points": -6, "gold": -200, "learn": "RECIPE_HUNTING_BOW" }
+    },
+    "DIA_BOSPER_TEACH_LONG_BOW": {
+      "who": ["vlk_413_bosper"],
+      "order": 302,
+      "player": "Naucz mnie: długi łuk. (12 punktów nauki, 600 sztuk złota)",
+      "text": "Skóra cieniostwora. Nic innego nie wytrzyma takiego naciągu.",
+      "when": { "fact": "FACT_APPRENTICE_BOSPER", "not": { "recipe": "RECIPE_LONG_BOW" }, "missionDone": "MIS_BOSPER_BOWS", "level": 6 },
+      "do": { "points": -12, "gold": -600, "learn": "RECIPE_LONG_BOW" }
+    },
+    "DIA_CONSTANTINO_APPRENTICE_TAKEN": {
+      "who": ["vlk_417_constantino"],
+      "order": 30,
+      "player": "Przyjmiesz mnie na czeladnika?",
+      "text": "Uczysz się już u kogoś innego. Alchemia nie znosi zdrady ani pośpiechu.",
+      "when": { "any": [{ "fact": "FACT_APPRENTICE_HARAD" }, { "fact": "FACT_APPRENTICE_BOSPER" }] }
+    },
+    "DIA_CONSTANTINO_APPRENTICE": {
+      "who": ["vlk_417_constantino"],
+      "order": 31,
+      "player": "Przyjmiesz mnie na czeladnika?",
+      "text": "Ostatni czeladnik pomylił pokrzywę z rdestem. Świeć Innosie nad jego brwiami. Przynieś trzy rośliny lecznicze i dwie ogniste pokrzywy.",
+      "when": { "missionAvailable": "MIS_CONSTANTINO_TEST", "attitude": ["friend", "neutral"], "noFact": ["FACT_APPRENTICE_HARAD", "FACT_APPRENTICE_BOSPER"] }
+    },
+    "DIA_CONSTANTINO_APPRENTICE_YES": {
+      "after": ["DIA_CONSTANTINO_APPRENTICE"],
+      "order": 20,
+      "player": "Znajdę te zioła.",
+      "text": "Rosną pod lasem, tam gdzie nie depczą ich owce.",
+      "do": { "startMission": "MIS_CONSTANTINO_TEST" }
+    },
+    "DIA_CONSTANTINO_APPRENTICE_NO": { "after": ["DIA_CONSTANTINO_APPRENTICE"], "order": 30, "player": "Lubię swoje brwi.", "text": "Rozsądnie. I nudno." },
+    "DIA_CONSTANTINO_APPRENTICE_DELIVER": {
+      "who": ["vlk_417_constantino"],
+      "order": 31,
+      "player": "Zioła, o które prosiłeś.",
+      "text": "Żadnego rdestu, godne podziwu. Dobrze, zostajesz czeladnikiem. Pierwsza lekcja: esencja lecznicza. Druga: umyj menzurki.",
+      "when": { "missionReady": "MIS_CONSTANTINO_TEST" },
+      "do": { "finishMission": "MIS_CONSTANTINO_TEST", "remember": "FACT_APPRENTICE_CONSTANTINO", "learn": ["RECIPE_HEALING_01"] }
+    },
+    "DIA_CONSTANTINO_QUIT": {
+      "who": ["vlk_417_constantino"],
+      "order": 892,
+      "player": "Chcę odejść z nauki.",
+      "text": "Idź więc. Menzurki zostaw.",
+      "when": { "fact": "FACT_APPRENTICE_CONSTANTINO" },
+      "do": { "forget": "FACT_APPRENTICE_CONSTANTINO", "affinity": -15 }
+    },
+    "DIA_CONSTANTINO_HEALING": {
+      "who": ["vlk_417_constantino"],
+      "order": 40,
+      "player": "Komu brakuje leków?",
+      "text": "W porcie, jak zawsze. Trzy esencje lecznicze. Zapłacę dziewięćdziesiąt pięć sztuk złota.",
+      "when": { "missionAvailable": "MIS_CONSTANTINO_HEALING", "attitude": ["friend", "neutral"], "fact": "FACT_APPRENTICE_CONSTANTINO" }
+    },
+    "DIA_CONSTANTINO_HEALING_YES": {
+      "after": ["DIA_CONSTANTINO_HEALING"],
+      "order": 20,
+      "player": "Uwarzę je.",
+      "text": "Najpierw zioła, potem woda. Nigdy odwrotnie.",
+      "do": { "startMission": "MIS_CONSTANTINO_HEALING" }
+    },
+    "DIA_CONSTANTINO_HEALING_NO": {
+      "after": ["DIA_CONSTANTINO_HEALING"],
+      "order": 30,
+      "player": "Nie mam teraz czasu.",
+      "text": "A oni nie mają teraz zębów. Wróć później."
+    },
+    "DIA_CONSTANTINO_HEALING_DELIVER": {
+      "who": ["vlk_417_constantino"],
+      "order": 40,
+      "player": "Trzy esencje lecznicze.",
+      "text": "Klarowne. Nikt od tego nie umrze, a to już coś.",
+      "when": { "missionReady": "MIS_CONSTANTINO_HEALING" },
+      "do": { "finishMission": "MIS_CONSTANTINO_HEALING" }
+    },
+    "DIA_CONSTANTINO_MANA": {
+      "who": ["vlk_417_constantino"],
+      "order": 41,
+      "player": "Czego chce klasztor?",
+      "text": "Trzech esencji many. Magowie płacą dobrze, a marudzą jeszcze lepiej. Osiemdziesiąt pięć sztuk złota.",
+      "when": { "missionAvailable": "MIS_CONSTANTINO_MANA", "attitude": ["friend", "neutral"], "fact": "FACT_APPRENTICE_CONSTANTINO", "recipe": "RECIPE_MANA_01" }
+    },
+    "DIA_CONSTANTINO_MANA_YES": {
+      "after": ["DIA_CONSTANTINO_MANA"],
+      "order": 20,
+      "player": "Zrobię esencje many.",
+      "text": "Pokrzywę zbieraj w rękawicach.",
+      "do": { "startMission": "MIS_CONSTANTINO_MANA" }
+    },
+    "DIA_CONSTANTINO_MANA_NO": { "after": ["DIA_CONSTANTINO_MANA"], "order": 30, "player": "Niech poczekają.", "text": "Magowie nie umieją czekać. Ja umiem." },
+    "DIA_CONSTANTINO_MANA_DELIVER": {
+      "who": ["vlk_417_constantino"],
+      "order": 41,
+      "player": "Esencje many dla klasztoru.",
+      "text": "Barwa dobra, zapach okropny. Czyli prawidłowo.",
+      "when": { "missionReady": "MIS_CONSTANTINO_MANA" },
+      "do": { "finishMission": "MIS_CONSTANTINO_MANA" }
+    },
+    "DIA_CONSTANTINO_TEACH_MANA_01": {
+      "who": ["vlk_417_constantino"],
+      "order": 300,
+      "player": "Naucz mnie: esencja many. (3 punktów nauki, 60 sztuk złota)",
+      "text": "To samo, co z leczniczą, tylko parzy. Dlatego rękawice.",
+      "when": { "fact": "FACT_APPRENTICE_CONSTANTINO", "not": { "recipe": "RECIPE_MANA_01" } },
+      "do": { "points": -3, "gold": -60, "learn": "RECIPE_MANA_01" }
+    },
+    "DIA_CONSTANTINO_TEACH_HEALING_02": {
+      "who": ["vlk_417_constantino"],
+      "order": 301,
+      "player": "Naucz mnie: ekstrakt leczniczy. (5 punktów nauki, 120 sztuk złota)",
+      "text": "Mocniejsze ziele, wolniejszy ogień. Mieszaj zawsze w jedną stronę.",
+      "when": { "fact": "FACT_APPRENTICE_CONSTANTINO", "not": { "recipe": "RECIPE_HEALING_02" } },
+      "do": { "points": -5, "gold": -120, "learn": "RECIPE_HEALING_02" }
+    },
+    "DIA_CONSTANTINO_TEACH_MANA_02": {
+      "who": ["vlk_417_constantino"],
+      "order": 302,
+      "player": "Naucz mnie: ekstrakt many. (5 punktów nauki, 150 sztuk złota)",
+      "text": "Ogniste ziele samo podgrzewa menzurkę. Nie dokładaj węgla.",
+      "when": { "fact": "FACT_APPRENTICE_CONSTANTINO", "not": { "recipe": "RECIPE_MANA_02" } },
+      "do": { "points": -5, "gold": -150, "learn": "RECIPE_MANA_02" }
+    },
+    "DIA_CONSTANTINO_TEACH_HEALING_03": {
+      "who": ["vlk_417_constantino"],
+      "order": 303,
+      "player": "Naucz mnie: eliksir leczniczy. (10 punktów nauki, 350 sztuk złota)",
+      "text": "Korzeń, nie liście. Liście sprzedaj Zurisowi.",
+      "when": { "fact": "FACT_APPRENTICE_CONSTANTINO", "not": { "recipe": "RECIPE_HEALING_03" }, "missionDone": "MIS_CONSTANTINO_HEALING", "level": 4 },
+      "do": { "points": -10, "gold": -350, "learn": "RECIPE_HEALING_03" }
+    },
+    "DIA_CONSTANTINO_TEACH_MANA_03": {
+      "who": ["vlk_417_constantino"],
+      "order": 304,
+      "player": "Naucz mnie: eliksir many. (10 punktów nauki, 350 sztuk złota)",
+      "text": "Ognisty korzeń. Jeśli zacznie śpiewać, uciekaj.",
+      "when": { "fact": "FACT_APPRENTICE_CONSTANTINO", "not": { "recipe": "RECIPE_MANA_03" }, "missionDone": "MIS_CONSTANTINO_MANA", "level": 4 },
+      "do": { "points": -10, "gold": -350, "learn": "RECIPE_MANA_03" }
+    },
+    "DIA_CONSTANTINO_TEACH_DEXTERITY": {
+      "who": ["vlk_417_constantino"],
+      "order": 305,
+      "player": "Naucz mnie: eliksir zręczności. (20 punktów nauki, 1000 sztuk złota)",
+      "text": "Szczaw królewski i goblinie jagody. Robi się go raz na rok, bo tyle zajmuje znalezienie szczawiu.",
+      "when": { "fact": "FACT_APPRENTICE_CONSTANTINO", "not": { "recipe": "RECIPE_DEXTERITY" }, "missionDone": ["MIS_CONSTANTINO_HEALING", "MIS_CONSTANTINO_MANA"], "level": 8 },
+      "do": { "points": -20, "gold": -1000, "learn": "RECIPE_DEXTERITY" }
+    },
+    // The other side of the law: the fence in the harbour, the guild of thieves and pockets (life.json, "pockets").
+    "DIA_NAGUR_WORK": {
+      "who": ["vlk_493_nagur"],
+      "order": 30,
+      "player": "Szukam zarobku. Bez pytań.",
+      "text": "Ja pytań nie zadaję, ja znam ludzi. Zejdź do kanałów i idź na wschód, aż ktoś przyłoży ci nóż do pleców. Powiedz, że przysyła cię Nagur.",
+      "when": { "attitude": ["friend", "neutral"], "noFact": "FACT_KNOWS_GUILD", "not": { "guild": ["GIL_MIL", "GIL_PAL"] } },
+      "do": { "remember": "FACT_KNOWS_GUILD" }
+    },
+    "DIA_NAGUR_WORK_GUARD": {
+      "who": ["vlk_493_nagur"],
+      "order": 31,
+      "player": "Szukam zarobku. Bez pytań.",
+      "text": "W tej zbroi? Ja tylko piję piwo, panie strażniku.",
+      "when": { "guild": ["GIL_MIL", "GIL_PAL"] }
+    },
+    "DIA_MARKET_FENCE": {
+      "who": ["vlk_493_nagur"],
+      "order": 870,
+      "player": "Pokaż mi swoje towary.",
+      "when": { "any": [{ "guild": "GIL_THIEVES" }, { "score": 15 }], "not": { "guild": ["GIL_MIL", "GIL_PAL"] }, "hours": ["18:00", "06:00"] },
+      "do": { "market": "MARKET_FENCE" }
+    },
+    "DIA_NAGUR_FENCE_DAY": {
+      "who": ["vlk_493_nagur"],
+      "order": 871,
+      "player": "Pokaż mi swoje towary.",
+      "text": "Oszalałeś? W biały dzień? Wróć, jak się ściemni.",
+      "when": { "any": [{ "guild": "GIL_THIEVES" }, { "score": 15 }], "not": { "guild": ["GIL_MIL", "GIL_PAL"] } }
+    },
+    "DIA_NAGUR_FENCE_GUARD": {
+      "who": ["vlk_493_nagur"],
+      "order": 872,
+      "player": "Pokaż mi swoje towary.",
+      "text": "Jakie towary? Mam kufel, i to nie mój.",
+      "when": { "guild": ["GIL_MIL", "GIL_PAL"] }
+    },
+    "DIA_CASSIA_HELLO_FIRST": {
+      "who": ["vlk_447_cassia"],
+      "kind": "Greeting",
+      "order": 20,
+      "text": "Ktoś cię tu przysłał, inaczej już byś nie żył. Mów, zanim zmienię zdanie.",
+      "when": { "fact": "FACT_KNOWS_GUILD", "not": { "guild": "GIL_THIEVES" }, "attitude": ["friend", "neutral"] }
+    },
+    "DIA_CASSIA_HELLO_GUILD": {
+      "who": ["vlk_447_cassia"],
+      "kind": "Greeting",
+      "order": 19,
+      "text": ["Ciche kroki. Uczysz się.", "Co przynosisz?"],
+      "when": { "guild": "GIL_THIEVES" }
+    },
+    "DIA_CASSIA_SILVER": {
+      "who": ["vlk_447_cassia"],
+      "order": 30,
+      "player": "Przysyła mnie Nagur. Chcę do was dołączyć.",
+      "text": "Każdy może tak powiedzieć. Przynieś mi srebrny puchar i srebrny talerz. Nie pytam skąd, ale jeśli je kupisz, będę wiedziała.",
+      "when": { "missionAvailable": "MIS_CASSIA_SILVER", "attitude": ["friend", "neutral"], "fact": "FACT_KNOWS_GUILD", "not": { "guild": ["GIL_MIL", "GIL_PAL"] } }
+    },
+    "DIA_CASSIA_SILVER_YES": {
+      "after": ["DIA_CASSIA_SILVER"],
+      "order": 20,
+      "player": "Dostaniesz swoje srebro.",
+      "text": "Ramirez ma wytrychy, Jesper zna się na kieszeniach. Miasto znajdziesz sam.",
+      "do": { "startMission": "MIS_CASSIA_SILVER" }
+    },
+    "DIA_CASSIA_SILVER_NO": { "after": ["DIA_CASSIA_SILVER"], "order": 30, "player": "To nie dla mnie.", "text": "W takim razie nigdy tu nie byłeś." },
+    "DIA_CASSIA_SILVER_DELIVER": {
+      "who": ["vlk_447_cassia"],
+      "order": 30,
+      "player": "Oto srebro.",
+      "text": "Prosto z czyjegoś stołu. Dobrze. Od dziś jesteś jednym z nas. Kto pyta o gildię, ten nic od ciebie nie usłyszy.",
+      "when": { "missionReady": "MIS_CASSIA_SILVER" },
+      "do": { "finishMission": "MIS_CASSIA_SILVER", "guild": "GIL_THIEVES" }
+    },
+    "DIA_CASSIA_PLATE": {
+      "who": ["vlk_447_cassia"],
+      "order": 31,
+      "player": "Masz dla mnie coś większego?",
+      "text": "Gerbrandt z górnego miasta trzyma w skrzyni złoty talerz. Chcę z niego jeść. Dwieście sześćdziesiąt sztuk złota za kolację w dobrym stylu.",
+      "when": { "missionAvailable": "MIS_CASSIA_PLATE", "attitude": ["friend", "neutral"], "missionDone": "MIS_CASSIA_SILVER", "guild": "GIL_THIEVES" }
+    },
+    "DIA_CASSIA_PLATE_YES": {
+      "after": ["DIA_CASSIA_PLATE"],
+      "order": 20,
+      "player": "Talerz będzie twój.",
+      "text": "Zamek jest trudny. Weź zapas wytrychów i poczekaj, aż dom zaśnie.",
+      "do": { "startMission": "MIS_CASSIA_PLATE" }
+    },
+    "DIA_CASSIA_PLATE_NO": {
+      "after": ["DIA_CASSIA_PLATE"],
+      "order": 30,
+      "player": "Górne miasto to za wiele.",
+      "text": "Na razie. Wrócisz, gdy ręce przestaną ci drżeć."
+    },
+    "DIA_CASSIA_PLATE_DELIVER": {
+      "who": ["vlk_447_cassia"],
+      "order": 31,
+      "player": "Podano do stołu.",
+      "text": "Piękny. Gerbrandt miał jednak gust. Oto twoja działka.",
+      "when": { "missionReady": "MIS_CASSIA_PLATE" },
+      "do": { "finishMission": "MIS_CASSIA_PLATE" }
+    },
+    "DIA_CASSIA_LEAVE": {
+      "who": ["vlk_447_cassia"],
+      "order": 890,
+      "player": "Chcę odejść z gildii.",
+      "text": "Odejść można. Mówić nie. Pamiętaj o tym, a będziesz żył długo.",
+      "when": { "guild": "GIL_THIEVES" },
+      "do": { "guild": "GIL_NONE", "affinity": -15 }
+    },
+    "DIA_JESPER_TEACH_POCKETS": {
+      "who": ["vlk_446_jesper"],
+      "order": 300,
+      "player": "Naucz mnie kraść z kieszeni. (5 punktów nauki)",
+      "text": "Dwa palce, nie cała dłoń. Patrz im w oczy i mów o pogodzie. Jak poczują, uciekaj, a nie tłumacz się.",
+      "when": { "any": [{ "guild": "GIL_THIEVES" }, { "fact": "FACT_KNOWS_GUILD" }], "noFact": "SKILL_PICKPOCKET", "attitude": ["friend", "neutral"] },
+      "do": { "points": -5, "remember": "SKILL_PICKPOCKET" }
+    },
+    "DIA_RAMIREZ_TEACH_DEXTERITY": {
+      "who": ["vlk_445_ramirez"],
+      "order": 300,
+      "player": "Pokaż mi, jak mieć lżejszą rękę. (5 punktów nauki)",
+      "text": "Obracaj monetę między palcami, aż przestaniesz o niej myśleć. Potem rób to samo z zamkiem.",
+      "when": { "any": [{ "guild": "GIL_THIEVES" }, { "fact": "FACT_KNOWS_GUILD" }], "attitude": ["friend", "neutral"] },
+      "do": { "points": -5, "raise": { "dexterity": 3 } }
+    },
+    "DIA_RAMIREZ_TEACH_LOCKPICKS": {
+      "who": ["vlk_445_ramirez"],
+      "order": 301,
+      "player": "Naucz mnie robić wytrychy. (3 punkty nauki)",
+      "text": "Jeden rozgrzany pręt, pięć wytrychów. Kowadło znajdziesz u Harada, tylko nie mów mu, co robisz.",
+      "when": { "guild": "GIL_THIEVES", "not": { "recipe": "RECIPE_LOCKPICKS" } },
+      "do": { "points": -3, "learn": ["RECIPE_HOT_STEEL", "RECIPE_LOCKPICKS"] }
+    },
+    "DIA_RAMIREZ_LOCKS": {
+      "who": ["vlk_445_ramirez"],
+      "order": 40,
+      "player": "Jak otwiera się zamki?",
+      "text": "Każdy zamek ma swój rytm: w lewo, w prawo. Trafisz, zapadka zostaje. Pomylisz się, zaczynasz od nowa, a wytrych może pęknąć. I rób to, kiedy nikt nie słucha.",
+      "when": { "any": [{ "guild": "GIL_THIEVES" }, { "fact": "FACT_KNOWS_GUILD" }], "attitude": ["friend", "neutral"] }
+    },
+    "DIA_RAMIREZ_RINGS": {
+      "who": ["vlk_445_ramirez"],
+      "order": 41,
+      "player": "Czego teraz szukasz?",
+      "text": "Dwóch srebrnych pierścieni. Mam kupca, który lubi, gdy były już noszone. Sto pięćdziesiąt za parę.",
+      "when": { "missionAvailable": "MIS_RAMIREZ_RINGS", "attitude": ["friend", "neutral"], "guild": "GIL_THIEVES" }
+    },
+    "DIA_RAMIREZ_RINGS_YES": {
+      "after": ["DIA_RAMIREZ_RINGS"],
+      "order": 20,
+      "player": "Znajdę je.",
+      "text": "Kupcy na targu noszą sakiewki, bogacze pierścienie.",
+      "do": { "startMission": "MIS_RAMIREZ_RINGS" }
+    },
+    "DIA_RAMIREZ_RINGS_NO": { "after": ["DIA_RAMIREZ_RINGS"], "order": 30, "player": "Nie tym razem.", "text": "Twoja strata." },
+    "DIA_RAMIREZ_RINGS_DELIVER": {
+      "who": ["vlk_445_ramirez"],
+      "order": 41,
+      "player": "Dwa pierścienie, prawie nieużywane.",
+      "text": "Jeszcze ciepłe. Oto złoto.",
+      "when": { "missionReady": "MIS_RAMIREZ_RINGS" },
+      "do": { "finishMission": "MIS_RAMIREZ_RINGS" }
+    },
+    "DIA_POCKET_SMALL": {
+      "who": [
+        "vlk_416_matteo",
+        "vlk_413_bosper",
+        "vlk_412_harad",
+        "vlk_417_constantino",
+        "vlk_407_hakon",
+        "vlk_408_jora",
+        "vlk_409_zuris",
+        "vlk_410_baltram",
+        "vlk_420_coragon",
+        "vlk_431_kardif",
+        "vlk_406_herold",
+        "vlk_418_gritta",
+        "vlk_414_hanna",
+        "vlk_492_rengaru",
+        "vlk_422_salandril",
+        "vlk_403_gerbrandt",
+        "vlk_404_lutero",
+        "bau_954_maleth",
+        "bau_952_vino"
+      ],
+      "order": 880,
+      "player": "(Sięgnij do kieszeni: mała szansa)",
+      "text": ["Hm? Mówiłeś coś?", "Co tak blisko stoisz?"],
+      "when": { "fact": "SKILL_PICKPOCKET", "pocket": { "max": 39 } },
+      "do": { "pickpocket": true }
+    },
+    "DIA_POCKET_EVEN": {
+      "who": [
+        "vlk_416_matteo",
+        "vlk_413_bosper",
+        "vlk_412_harad",
+        "vlk_417_constantino",
+        "vlk_407_hakon",
+        "vlk_408_jora",
+        "vlk_409_zuris",
+        "vlk_410_baltram",
+        "vlk_420_coragon",
+        "vlk_431_kardif",
+        "vlk_406_herold",
+        "vlk_418_gritta",
+        "vlk_414_hanna",
+        "vlk_492_rengaru",
+        "vlk_422_salandril",
+        "vlk_403_gerbrandt",
+        "vlk_404_lutero",
+        "bau_954_maleth",
+        "bau_952_vino"
+      ],
+      "order": 881,
+      "player": "(Sięgnij do kieszeni: spora szansa)",
+      "text": ["Hm? Mówiłeś coś?", "Co tak blisko stoisz?"],
+      "when": { "fact": "SKILL_PICKPOCKET", "pocket": { "min": 40, "max": 69 } },
+      "do": { "pickpocket": true }
+    },
+    "DIA_POCKET_SURE": {
+      "who": [
+        "vlk_416_matteo",
+        "vlk_413_bosper",
+        "vlk_412_harad",
+        "vlk_417_constantino",
+        "vlk_407_hakon",
+        "vlk_408_jora",
+        "vlk_409_zuris",
+        "vlk_410_baltram",
+        "vlk_420_coragon",
+        "vlk_431_kardif",
+        "vlk_406_herold",
+        "vlk_418_gritta",
+        "vlk_414_hanna",
+        "vlk_492_rengaru",
+        "vlk_422_salandril",
+        "vlk_403_gerbrandt",
+        "vlk_404_lutero",
+        "bau_954_maleth",
+        "bau_952_vino"
+      ],
+      "order": 882,
+      "player": "(Sięgnij do kieszeni: prawie na pewno)",
+      "text": ["Hm? Mówiłeś coś?", "Co tak blisko stoisz?"],
+      "when": { "fact": "SKILL_PICKPOCKET", "pocket": { "min": 70 } },
+      "do": { "pickpocket": true }
+    },
+    // A room in the hotel.
+    "DIA_HANNA_ROOM": {
+      "who": ["vlk_414_hanna"],
+      "order": 30,
+      "player": "Masz wolny pokój?",
+      "text": "Jeden, na końcu korytarza. Trzydzieści sztuk złota i jest twój na trzy dni. Śniadania nie ma.",
+      "when": { "attitude": ["friend", "neutral"], "not": { "rents": "ROOM_HOTEL_07" } }
+    },
+    "DIA_HANNA_ROOM_YES": {
+      "after": ["DIA_HANNA_ROOM"],
+      "order": 10,
+      "player": "Biorę.",
+      "text": "Proszę, klucz. Buty zostaw przed drzwiami.",
+      "do": { "gold": -30, "rent": "ROOM_HOTEL_07" }
+    },
+    "DIA_HANNA_ROOM_NO": { "after": ["DIA_HANNA_ROOM"], "order": 20, "player": "Prześpię się pod gołym niebem.", "text": "Noce są zimne. Wrócisz." }
+  }
+}

@@ -1,0 +1,126 @@
+{
+  // Ready lives of animals and monsters for blocks.json, kind "Mob". They fit every body from the game that fights with its
+  // own weapons: all of them have T_WARN, T_FISTJUMPB and the attacks. "$idle" are animations the given body has (R_ROAM1...).
+  "trees": {
+
+    "TREE_MOB_MELEE": {
+      "type": "Sequence", "abort": "Self",
+      "children": [
+        { "type": "Compare", "key": "$target", "op": "exists" },
+        { "type": "DrawWeapon" },
+        {
+          "type": "Selector",
+          "children": [
+            {
+              "type": "Sequence", "name": "cios",
+              "children": [
+                { "type": "InRange", "target": "$target" },
+                { "type": "Face", "target": "$target" },
+                { "type": "Attack", "target": "$target", "swing": "Forward" },
+                // Time to land before the chase goes on.
+                { "type": "Succeeder", "child": { "type": "Chance", "p": "$dodge",
+                  "child": { "type": "Sequence", "children": [
+                    { "type": "Wait", "seconds": 0.18 },
+                    { "type": "Gesture", "anim": ["T_FISTJUMPB"], "seconds": 0.96 }
+                  ] } } }
+              ]
+            },
+            { "type": "Chase", "target": "$target" }
+          ]
+        }
+      ]
+    },
+
+    "TREE_MOB_RETALIATE": {
+      "type": "Sequence", "abort": "Self",
+      "children": [
+        { "type": "Compare", "name": "zaatakowany", "key": "attacker", "op": "exists" },
+        { "type": "Use", "tree": "TREE_MOB_MELEE", "with": { "target": "attacker", "dodge": "$dodge" } }
+      ]
+    },
+
+    "TREE_MOB_ATTACK": {
+      // Somebody hostile is closer than $territory cm.
+      "type": "Sequence", "abort": "Self",
+      "children": [
+        { "type": "Compare", "name": "wróg", "key": "enemy", "op": "exists" },
+        { "type": "Compare", "name": "dość blisko", "key": "enemy.distance", "op": "<=", "value": "$territory" },
+        { "type": "Use", "tree": "TREE_MOB_MELEE", "with": { "target": "enemy", "dodge": "$dodge" } }
+      ]
+    },
+
+    "TREE_MOB_WARN": {
+      // Roars before the first attack, so there is a moment to walk away.
+      "type": "Sequence", "abort": "Self",
+      "children": [
+        { "type": "Compare", "name": "wróg", "key": "enemy", "op": "exists" },
+        { "type": "Compare", "name": "podchodzi", "key": "enemy.distance", "op": "<=", "value": "$territory" },
+        { "type": "Cooldown", "seconds": 20, "child": { "type": "Sequence", "children": [
+          { "type": "Face", "target": "enemy" },
+          { "type": "Gesture", "anim": ["T_WARN"], "seconds": 2.4 }
+        ] } }
+      ]
+    },
+
+    "TREE_MOB_FLEE": {
+      "type": "Sequence", "abort": "Self",
+      "children": [
+        { "type": "Compare", "name": "zagrożenie", "key": "threat", "op": "exists" },
+        { "type": "Compare", "name": "blisko", "key": "threat.distance", "op": "<=", "value": "$territory" },
+        { "type": "Flee", "from": "threat", "distance": 2200, "timeout": 8 }
+      ]
+    },
+
+    "TREE_MOB_LIFE": {
+      "type": "Sequence",
+      "children": [
+        { "type": "Wander", "around": "home", "radius": "$roam", "walk": true, "timeout": 20 },
+        { "type": "Wait", "seconds": [3, 9] },
+        { "type": "Succeeder", "child": { "type": "Chance", "p": 0.5, "child": { "type": "Gesture", "anim": "$idle", "seconds": 3 } } }
+      ]
+    },
+
+    "TREE_MOB_TERRITORIAL": {
+      "type": "Selector", "abort": "LowerPriority",
+      "children": [
+        { "type": "Use", "tree": "TREE_MOB_RETALIATE", "with": { "dodge": "$dodge" } },
+        { "type": "Use", "tree": "TREE_MOB_WARN", "with": { "territory": "$territory" } },
+        { "type": "Use", "tree": "TREE_MOB_ATTACK", "with": { "territory": "$territory", "dodge": "$dodge" } },
+        { "type": "Use", "tree": "TREE_MOB_LIFE", "with": { "roam": "$roam", "idle": "$idle" } }
+      ]
+    },
+
+    "TREE_MOB_AGGRESSIVE": {
+      "type": "Selector", "abort": "LowerPriority",
+      "children": [
+        { "type": "Use", "tree": "TREE_MOB_RETALIATE", "with": { "dodge": "$dodge" } },
+        { "type": "Use", "tree": "TREE_MOB_ATTACK", "with": { "territory": "$territory", "dodge": "$dodge" } },
+        { "type": "Use", "tree": "TREE_MOB_LIFE", "with": { "roam": "$roam", "idle": "$idle" } }
+      ]
+    },
+
+    "TREE_MOB_CUNNING": {
+      "type": "Selector", "abort": "LowerPriority",
+      "children": [
+        { "type": "Use", "tree": "TREE_BEAST_WOUNDED" },
+        { "type": "Use", "tree": "TREE_MOB_AGGRESSIVE", "with": { "territory": "$territory", "dodge": "$dodge", "roam": "$roam", "idle": "$idle" } }
+      ]
+    },
+
+    "TREE_MOB_PEACEFUL": {
+      "type": "Selector", "abort": "LowerPriority",
+      "children": [
+        { "type": "Use", "tree": "TREE_MOB_RETALIATE", "with": { "dodge": "$dodge" } },
+        { "type": "Use", "tree": "TREE_MOB_LIFE", "with": { "roam": "$roam", "idle": "$idle" } }
+      ]
+    },
+
+    "TREE_MOB_TIMID": {
+      "type": "Selector", "abort": "LowerPriority",
+      "children": [
+        { "type": "Use", "tree": "TREE_MOB_FLEE", "with": { "territory": "$territory" } },
+        { "type": "Use", "tree": "TREE_MOB_LIFE", "with": { "roam": "$roam", "idle": "$idle" } }
+      ]
+    }
+  }
+}

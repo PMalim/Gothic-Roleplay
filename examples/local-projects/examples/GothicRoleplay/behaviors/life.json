@@ -1,0 +1,616 @@
+{
+  // Everyday life: work, hunting, crime, rooms, horses and raids. The panel is the easiest way to change it, on the page "Everyday life". Description: docs/zycie.md.
+  "rules": {
+    // A new level at 500, 1500, 3000... points of experience.
+    "levels": { "step": 500, "points": 10, "health": 10, "highest": 40, "craft": 5 },
+    // Fines count only when somebody of the community has seen the crime. The cell is in the barracks of Khorinis.
+    "crime": {
+      "kinds": ["farm", "city", "monastery", "tavern"],
+      "theft": 10, "hit": 15, "kill": 400, "highest": 1000, "witnessRadius": 1500, "arrestAt": 50,
+      "secondsPerGold": 2, "longestMinutes": 10,
+      "cell": { "x": 4464, "y": 830, "z": 5046, "angle": 300 }, "cellRadius": 300,
+      "exit": { "x": 3544, "y": 830, "z": 5444, "angle": 300 }
+    },
+    // 100 is a full stomach. Hunger only slows down the return of stamina.
+    "hunger": {
+      "start": 70, "perHour": 25, "full": 60, "hungry": 20, "fullRest": 1.3, "hungryRest": 0.7, "other": 10,
+      "food": {
+        "ITFO_STEW": 45, "ITFO_XPSTEW": 45, "ITFO_FISHSOUP": 40, "ITFOMUTTON": 35, "ITFO_BACON": 35, "ITFO_SAUSAGE": 30,
+        "ITFO_CHEESE": 25, "ITFO_BREAD": 25, "ITFO_FISH": 15, "ITFOMUTTONRAW": 12, "ITFO_MILK": 12, "ITFO_HONEY": 12,
+        "ITFO_APPLE": 8, "ITPL_BEET": 8, "ITPL_MUSHROOM_01": 6, "ITPL_MUSHROOM_02": 8, "ITFO_WATER": 3
+      }
+    },
+    "ailments": {
+      "woundBelow": 0.2, "woundMinutes": 60, "feverMinutes": 40, "rest": 0.6,
+      "risky": { "ITFOMUTTONRAW": 0.35, "ITFO_SMELLYFISH": 0.5 }
+    },
+    "stable": { "food": ["ITPL_BEET", "ITFO_APPLE"], "hungryAfterHours": 24 },
+    // Animals of farms ("community" of a pack): from which reputation one may be led away, and what feeding gives.
+    "livestock": { "food": ["ITPL_BEET", "ITFO_APPLE"], "takeAt": 15, "feed": 1, "feedLimit": 30, "hungryAfterMinutes": 30, "fine": 60, "missing": -10, "lostAt": 3000 },
+    // Brotherhoods founded by players.
+    "guilds": { "price": 300, "level": 2, "members": 20, "share": 0.25, "most": 20 },
+    "board": { "most": 3, "days": 7, "stamp": 2 },
+    // Guards of players, thieves, stalls, cold nights and rain.
+    "service": { "guilds": ["GIL_MIL", "GIL_PAL"], "community": "FAC_KHORINIS", "fine": 100, "minutes": 10 },
+    "theft": {
+      "chance": 0.5,
+      "perPoint": 0.02,
+      "pocketHours": 12,
+      "pocketFine": 40,
+      "affinity": -25,
+      "pick": "ITKE_LOCKPICK",
+      "break": 0.8,
+      "lockFine": 60,
+      // Chests of the world (gothic-chests.json) are locked and full again after so many real minutes.
+      "storeMinutes": 360,
+      "hearing": 600
+    },
+    "stalls": { "price": 25, "hours": 24, "mostHours": 72, "mostPrice": 10000 },
+    "cold": {
+      "nightPerMinute": 3,
+      "rainFactor": 2,
+      "warmPerMinute": 12,
+      "fireReach": 500,
+      "fires": ["BARBQ", "STOVE", "CAULDRON", "BSFIRE", "FIREPLACE"],
+      "chilledAt": 60,
+      "rest": 0.7,
+      "fever": 0.4
+    },
+    "sleep": { "tiredAfterHours": 3, "rest": 0.8 },
+    "weather": { "chance": 0.35, "shortestHours": 2, "longestHours": 5, "growth": 1.6 },
+    // Prayers at shrines. Only the first few in a day strengthen the faith, the next ones bring just the blessing.
+    "faith": { "most": 100, "stamina": 25, "seconds": 10, "gain": 4, "perDay": 5 }
+  },
+
+  // Work with a tool at a place. The pay waits at the community until the player asks for it in a dialogue (the action "payWage").
+  "jobs": {
+    "JOB_WOOD": {
+      "title": "Piłowanie drewna", "hint": "Piłuj drewno", "tool": "ITMI_SAW", "animation": "ANI_SAW_WOOD",
+      "points": [[11753, 1601, -17986], [10703, 1546, -21589]], "reach": 260,
+      "seconds": 6, "stamina": 5, "rounds": 15, "recoverMinutes": 2,
+      "pay": { "community": "FAC_LOBART", "gold": 2, "experience": 4 }
+    },
+    "JOB_STONE": {
+      "title": "Łupanie kamienia", "hint": "Łup kamień", "tool": "ITMW_2H_AXE_L_01", "animation": "ANI_PICK_ROCK",
+      "points": [[9230, 1545, -19290]], "reach": 280,
+      "seconds": 6, "stamina": 6, "rounds": 15, "recoverMinutes": 2,
+      "pay": { "community": "FAC_LOBART", "gold": 2, "experience": 5 },
+      "loot": [{ "item": "ITMI_QUARTZ", "chance": 0.06 }]
+    },
+    "JOB_OLD_MINE": {
+      "title": "Stara kopalnia", "hint": "Kop w skale", "tool": "ITMW_2H_AXE_L_01", "animation": "ANI_PICK_ROCK",
+      "points": [[19786, 3138, -20710]], "reach": 350,
+      "seconds": 7, "stamina": 8, "rounds": 12, "recoverMinutes": 4,
+      "pay": { "experience": 8 },
+      "loot": [
+        { "item": "ITMI_COAL", "chance": 0.45 }, { "item": "ITMI_SULFUR", "chance": 0.08 },
+        { "item": "ITMI_QUARTZ", "chance": 0.08 }, { "item": "ITMI_NUGGET", "chance": 0.02 }
+      ]
+    },
+    "JOB_FENCE": {
+      "title": "Naprawa zagrody", "hint": "Napraw zagrodę", "tool": "ITMW_1H_MACE_L_04", "animation": "ANI_REPAIR",
+      "points": [[10668, 1234, -13300]], "reach": 260,
+      "seconds": 5, "stamina": 4, "rounds": 10, "recoverMinutes": 3,
+      "pay": { "community": "FAC_LOBART", "gold": 2, "experience": 4 }
+    }
+  },
+
+  "rooms": {
+    "ROOM_LOBART_BARN": { "name": "Kąt w stodole Lobarta", "hours": 72, "bed": { "x": 14466, "y": 1794, "z": -16537 }, "bedReach": 260 },
+    "ROOM_HOTEL_07": { "name": "Pokój w hotelu Hanny", "hours": 72, "bed": { "x": 8419, "y": 580, "z": 3068 }, "bedReach": 220 }
+  },
+
+  "spots": {
+    // The world has statues of Innos and Beliar, but none of Adanos.
+    "SPOT_SHRINE_VATRAS": { "kind": "Shrine", "title": "Módl się do Adanosa", "x": 10136, "y": 279, "z": -709, "reach": 450, "god": "GOD_ADANOS" },
+    // The campfire of the world by the mill on Lobart's farm.
+    "SPOT_CAMPFIRE_MILL": { "kind": "Station", "title": "Upiecz coś nad ogniskiem", "x": 15694, "y": 1915, "z": -14432, "reach": 230, "station": "STATION_CAMPFIRE" },
+    "SPOT_BOARD": { "kind": "Board", "title": "Tablica ogłoszeń", "x": 12200, "y": 1391, "z": -16050, "angle": 300, "reach": 250, "model": "NW_MISC_SIGN_01.3DS" },
+    "SPOT_ROOM_CHEST": { "kind": "Chest", "title": "Skrzynia lokatora", "x": 14700, "y": 1794, "z": -16350, "angle": 0, "reach": 180, "model": "CHESTSMALL_NW_POOR_LOCKED.MDS", "room": "ROOM_LOBART_BARN" },
+    "SPOT_BROTHERHOOD_CHEST": { "kind": "GuildChest", "title": "Skrzynia bractwa", "x": 15650, "y": 1794, "z": -16150, "angle": 0, "reach": 180, "model": "CHESTSMALL_NW_POOR_LOCKED.MDS" },
+    "SPOT_STABLE": { "kind": "Stable", "title": "Stajnia", "x": 10800, "y": 1195, "z": -13100, "reach": 300, "exit": { "x": 10952, "y": 1216, "z": -12542, "angle": 90 } },
+    // The city: notices, stalls and houses of players.
+    "SPOT_BOARD_CITY": { "kind": "Board", "title": "Tablica ogłoszeń", "x": 8260, "y": 270, "z": -5520, "angle": 180, "reach": 250, "model": "NW_MISC_SIGN_01.3DS" },
+    "SPOT_STALL_01": { "kind": "Stall", "title": "Stragan przy placu", "x": 9660, "y": 270, "z": 6250, "angle": 200, "reach": 220, "model": "NW_MISC_SIGN_01.3DS" },
+    "SPOT_STALL_02": { "kind": "Stall", "title": "Stragan pod murem", "x": 9000, "y": 270, "z": 7000, "angle": 180, "reach": 220, "model": "NW_MISC_SIGN_01.3DS" },
+    "SPOT_STALL_03": { "kind": "Stall", "title": "Stragan przy bramie", "x": 10060, "y": 270, "z": 6620, "angle": 200, "reach": 220, "model": "NW_MISC_SIGN_01.3DS" },
+    "SPOT_HOUSE_HARBOUR": { "kind": "House", "title": "Chata w porcie", "x": 3244, "y": -116, "z": -6038, "reach": 160, "house": "HOUSE_HARBOUR" },
+    "SPOT_HOUSE_HARBOUR_CHEST": { "kind": "HouseChest", "title": "Skrzynia właściciela", "x": 2921, "y": -117, "z": -5975, "reach": 160, "house": "HOUSE_HARBOUR" },
+    "SPOT_HOUSE_CANAL": { "kind": "House", "title": "Izba w kanałach", "x": 5607, "y": -640, "z": 4400, "reach": 200, "house": "HOUSE_CANAL" },
+    "SPOT_HOUSE_CANAL_CHEST": { "kind": "HouseChest", "title": "Skrzynia właściciela", "x": 6416, "y": -640, "z": 4666, "reach": 180, "house": "HOUSE_CANAL" },
+    // Chests of the citizens. Whoever hears the lock calls the guard.
+    "SPOT_CHEST_MATTEO": {
+      "kind": "Treasure",
+      "title": "Skrzynia Mattea",
+      "x": 6413,
+      "y": 268,
+      "z": -5302,
+      "reach": 180,
+      "treasure": { "pins": 4, "community": "FAC_KHORINIS", "experience": 30, "loot": [{ "item": "ITMI_GOLD", "amount": 45 }, { "item": "ITMI_SILVERCUP", "amount": 1, "chance": 0.6 }, { "item": "ITPO_HEALTH_01", "amount": 1, "chance": 0.5 }] }
+    },
+    "SPOT_CHEST_BOSPER": {
+      "kind": "Treasure",
+      "title": "Skrzynia Bospera",
+      "x": 7087,
+      "y": 269,
+      "z": -2130,
+      "reach": 180,
+      "treasure": { "pins": 4, "community": "FAC_KHORINIS", "experience": 30, "loot": [{ "item": "ITMI_GOLD", "amount": 30 }, { "item": "ITRW_ARROW", "amount": 25 }, { "item": "ITAT_WOLFFUR", "amount": 2, "chance": 0.6 }] }
+    },
+    "SPOT_CHEST_GRITTA": {
+      "kind": "Treasure",
+      "title": "Skrzynia Gritty",
+      "x": 8268,
+      "y": 271,
+      "z": -2799,
+      "reach": 180,
+      "treasure": { "pins": 3, "community": "FAC_KHORINIS", "experience": 20, "loot": [{ "item": "ITMI_GOLD", "amount": 25 }, { "item": "ITMI_SILVERRING", "amount": 1, "chance": 0.3 }] }
+    },
+    "SPOT_CHEST_CONSTANTINO": {
+      "kind": "Treasure",
+      "title": "Skrzynia alchemika",
+      "x": 6613,
+      "y": 122,
+      "z": 29,
+      "reach": 180,
+      "treasure": { "pins": 5, "community": "FAC_KHORINIS", "experience": 40, "loot": [{ "item": "ITPO_HEALTH_02", "amount": 1 }, { "item": "ITPO_MANA_01", "amount": 2, "chance": 0.7 }, { "item": "ITPL_TEMP_HERB", "amount": 1, "chance": 0.4 }] }
+    },
+    "SPOT_CHEST_WAREHOUSE": {
+      "kind": "Treasure",
+      "title": "Skrzynia w magazynie",
+      "x": 11070,
+      "y": 265,
+      "z": 5327,
+      "reach": 180,
+      "treasure": { "pins": 3, "community": "FAC_KHORINIS", "experience": 20, "loot": [{ "item": "ITMI_GOLD", "amount": 20 }, { "item": "ITMI_COAL", "amount": 3, "chance": 0.7 }, { "item": "ITMI_PITCH", "amount": 2, "chance": 0.7 }, { "item": "ITMI_SILVERPLATE", "amount": 1, "chance": 0.4 }] }
+    },
+    "SPOT_CHEST_HARBOUR": {
+      "kind": "Treasure",
+      "title": "Skrzynia w porcie",
+      "x": 3489,
+      "y": -115,
+      "z": -2152,
+      "reach": 180,
+      "treasure": { "pins": 3, "community": "FAC_KHORINIS", "experience": 20, "loot": [{ "item": "ITMI_GOLD", "amount": 18 }, { "item": "ITFO_BOOZE", "amount": 2, "chance": 0.8 }, { "item": "ITMI_SILVERCANDLEHOLDER", "amount": 1, "chance": 0.5 }] }
+    },
+    "SPOT_CHEST_SALANDRIL": {
+      "kind": "Treasure",
+      "title": "Skrzynia Salandrila",
+      "x": 12695,
+      "y": 898,
+      "z": 2804,
+      "reach": 180,
+      "treasure": { "pins": 6, "community": "FAC_KHORINIS", "experience": 60, "loot": [{ "item": "ITMI_GOLD", "amount": 70 }, { "item": "ITPO_MANA_02", "amount": 2 }, { "item": "ITMI_ROCKCRYSTAL", "amount": 2, "chance": 0.6 }] }
+    },
+    "SPOT_CHEST_GERBRANDT": {
+      "kind": "Treasure",
+      "title": "Skrzynia Gerbrandta",
+      "x": 12360,
+      "y": 1299,
+      "z": -4545,
+      "reach": 180,
+      "treasure": { "pins": 7, "community": "FAC_KHORINIS", "experience": 80, "loot": [{ "item": "ITMI_GOLDPLATE", "amount": 1 }, { "item": "ITMI_GOLD", "amount": 90 }, { "item": "ITMI_GOLDRING", "amount": 1, "chance": 0.3 }] }
+    },
+    "SPOT_CHEST_JUDGE": {
+      "kind": "Treasure",
+      "title": "Skrzynia sędziego",
+      "x": 16313,
+      "y": 901,
+      "z": -3030,
+      "reach": 180,
+      "treasure": { "pins": 8, "community": "FAC_KHORINIS", "experience": 100, "loot": [{ "item": "ITMI_GOLD", "amount": 130 }, { "item": "ITMI_GOLDCUP", "amount": 1, "chance": 0.4 }, { "item": "ITRI_HP_01", "amount": 1, "chance": 0.15 }] }
+    },
+    // Hoards in lairs: open only when the guardians are dead ("pack").
+    "SPOT_HOARD_WATERFALL": {
+      "kind": "Treasure",
+      "title": "Łupy goblinów",
+      "x": 33912,
+      "y": 3650,
+      "z": -20389,
+      "reach": 180,
+      "treasure": { "pack": "PACK_GOBLINS_WATERFALL", "pins": 3, "experience": 50, "refillMinutes": 90, "loot": [{ "item": "ITMI_GOLD", "amount": 60 }, { "item": "ITKE_LOCKPICK", "amount": 2, "chance": 0.6 }, { "item": "ITPO_HEALTH_02", "amount": 1, "chance": 0.6 }, { "item": "ITRI_STR_01", "amount": 1, "chance": 0.05 }] }
+    },
+    "SPOT_HOARD_FOREST": {
+      "kind": "Treasure",
+      "title": "Kryjówka w leśnej jaskini",
+      "x": 15260,
+      "y": 2874,
+      "z": 11226,
+      "reach": 180,
+      "treasure": { "pins": 4, "experience": 50, "refillMinutes": 120, "loot": [{ "item": "ITMI_GOLD", "amount": 55 }, { "item": "ITMI_SILVERNECKLACE", "amount": 1, "chance": 0.4 }, { "item": "ITPO_HEALTH_01", "amount": 2 }] }
+    },
+    "SPOT_HOARD_OLD_MINE": {
+      "kind": "Treasure",
+      "title": "Skrzynia w starej kopalni",
+      "x": 17897,
+      "y": 3163,
+      "z": -20770,
+      "reach": 180,
+      "treasure": { "pins": 4, "experience": 50, "refillMinutes": 120, "loot": [{ "item": "ITMI_GOLD", "amount": 50 }, { "item": "ITMI_NUGGET", "amount": 1, "chance": 0.2 }, { "item": "ITMI_COAL", "amount": 4 }] }
+    },
+    "SPOT_HOARD_SECRET": {
+      "kind": "Treasure",
+      "title": "Zapomniana skrzynia",
+      "x": 26096,
+      "y": 970,
+      "z": -9055,
+      "reach": 180,
+      "model": "CHESTSMALL_NW_POOR_LOCKED.MDS",
+      "treasure": { "pack": "PACK_BUGS_CAVE", "pins": 0, "experience": 60, "refillMinutes": 90, "loot": [{ "item": "ITMI_GOLD", "amount": 70 }, { "item": "ITMI_AQUAMARINE", "amount": 1, "chance": 0.4 }, { "item": "ITPO_MANA_02", "amount": 1, "chance": 0.6 }] }
+    },
+    "SPOT_HOARD_CRAWLERS": {
+      "kind": "Treasure",
+      "title": "Skrzynia górnika",
+      "x": 35110,
+      "y": 4085,
+      "z": -12183,
+      "reach": 180,
+      "model": "CHESTSMALL_NW_POOR_LOCKED.MDS",
+      "treasure": { "pack": "PACK_CRAWLERS_CAVE", "pins": 2, "experience": 80, "refillMinutes": 120, "loot": [{ "item": "ITMI_NUGGET", "amount": 1 }, { "item": "ITMI_GOLD", "amount": 80 }, { "item": "ITMI_SULFUR", "amount": 2, "chance": 0.6 }] }
+    },
+    "SPOT_HOARD_LAKE": {
+      "kind": "Treasure",
+      "title": "Zatopiony dobytek",
+      "x": 49906,
+      "y": 2344,
+      "z": -3573,
+      "reach": 180,
+      "model": "CHESTSMALL_NW_POOR_LOCKED.MDS",
+      "treasure": { "pack": "PACK_LURKERS_CAVE", "pins": 3, "experience": 80, "refillMinutes": 120, "loot": [{ "item": "ITMI_GOLD", "amount": 110 }, { "item": "ITMI_SILVERCHALICE", "amount": 1, "chance": 0.4 }, { "item": "ITRI_DEX_01", "amount": 1, "chance": 0.1 }] }
+    },
+    "SPOT_HOARD_SHADOW": {
+      "kind": "Treasure",
+      "title": "Kości i złoto",
+      "x": 30944,
+      "y": -1686,
+      "z": 2602,
+      "reach": 180,
+      "model": "CHESTSMALL_NW_POOR_LOCKED.MDS",
+      "treasure": { "pack": "PACK_SHADOWBEAST_CAVE", "pins": 0, "experience": 120, "refillMinutes": 180, "loot": [{ "item": "ITMI_GOLD", "amount": 160 }, { "item": "ITPO_HEALTH_03", "amount": 2 }, { "item": "ITAM_HP_01", "amount": 1, "chance": 0.12 }] }
+    },
+    "SPOT_HOARD_TROLL": {
+      "kind": "Treasure",
+      "title": "Skarb trolla",
+      "x": 46478,
+      "y": 7760,
+      "z": 35824,
+      "reach": 180,
+      "model": "CHESTSMALL_NW_POOR_LOCKED.MDS",
+      "treasure": { "pack": "PACK_TROLL_CAVE", "pins": 0, "experience": 200, "refillMinutes": 240, "loot": [{ "item": "ITMI_GOLD", "amount": 260 }, { "item": "ITMI_NUGGET", "amount": 2 }, { "item": "ITMI_GOLDCHALICE", "amount": 1, "chance": 0.4 }, { "item": "ITPO_PERM_STR", "amount": 1, "chance": 0.08 }] }
+    },
+    "SPOT_HOARD_CRYPT": {
+      "kind": "Treasure",
+      "title": "Skrzynia umarłych",
+      "x": 36692,
+      "y": 5563,
+      "z": 32485,
+      "reach": 180,
+      "model": "CHESTSMALL_NW_POOR_LOCKED.MDS",
+      "treasure": { "pack": "PACK_ZOMBIES_CAVE", "pins": 5, "experience": 150, "refillMinutes": 180, "loot": [{ "item": "ITMI_GOLD", "amount": 190 }, { "item": "ITPO_MANA_03", "amount": 2 }, { "item": "ITMI_OLDCOIN", "amount": 6 }, { "item": "ITRI_PROT_EDGE_01", "amount": 1, "chance": 0.1 }] }
+    }
+  },
+
+  // What an animal leaves. "fact": only for those who have learnt it (Maleth teaches skinning).
+  "beasts": {
+    "WOLF": {
+      "experience": 30,
+      "loot": [{ "item": "ITFOMUTTONRAW" }, { "item": "ITAT_WOLFFUR", "fact": "SKILL_SKINNING" }, { "item": "ITAT_TEETH", "chance": 0.7, "fact": "SKILL_SKINNING" }]
+    },
+    "npc:wolf_old": {
+      "experience": 150,
+      "loot": [{ "item": "ITAT_CLAWLEADER" }, { "item": "ITFOMUTTONRAW", "amount": 2 }, { "item": "ITAT_WOLFFUR", "fact": "SKILL_SKINNING" }]
+    },
+    "SHEEP": { "experience": 5, "loot": [{ "item": "ITFOMUTTONRAW", "amount": 2 }, { "item": "ITAT_SHEEPFUR", "fact": "SKILL_SKINNING" }] },
+    "SCAVENGER": { "experience": 15, "loot": [{ "item": "ITFOMUTTONRAW" }] },
+    "MOLERAT": { "experience": 10, "loot": [{ "item": "ITFOMUTTONRAW" }] },
+    "GIANT_RAT": { "experience": 8, "loot": [{ "item": "ITFOMUTTONRAW" }, { "item": "ITAT_TEETH", "chance": 0.4, "fact": "SKILL_SKINNING" }] },
+    "KEILER": { "experience": 30, "loot": [{ "item": "ITFOMUTTONRAW", "amount": 2 }, { "item": "ITAT_ADDON_KEILERFUR", "fact": "SKILL_SKINNING" }] },
+    "BLOODFLY": { "experience": 15, "loot": [{ "item": "ITAT_STING", "chance": 0.5, "fact": "SKILL_SKINNING" }, { "item": "ITAT_WING", "fact": "SKILL_SKINNING" }] },
+    "GIANT_BUG": { "experience": 20, "loot": [{ "item": "ITAT_BUGMANDIBLES", "fact": "SKILL_SKINNING" }] },
+    "GOBBO_GREEN": { "experience": 15, "loot": [{ "item": "ITAT_GOBLINBONE", "chance": 0.5 }] },
+    "GOBBO_BLACK": { "experience": 35, "loot": [{ "item": "ITAT_GOBLINBONE" }] },
+    "LURKER": { "experience": 60, "loot": [{ "item": "ITAT_LURKERCLAW", "fact": "SKILL_SKINNING" }, { "item": "ITAT_LURKERSKIN", "fact": "SKILL_SKINNING" }] },
+    "WARAN": { "experience": 60, "loot": [{ "item": "ITFOMUTTONRAW", "amount": 2 }] },
+    "SNAPPER": { "experience": 90, "loot": [{ "item": "ITAT_CLAW", "amount": 2, "fact": "SKILL_SKINNING" }] },
+    "BLACKWOLF": { "experience": 50, "loot": [{ "item": "ITFOMUTTONRAW" }, { "item": "ITAT_WOLFFUR", "fact": "SKILL_SKINNING" }, { "item": "ITAT_TEETH", "chance": 0.7, "fact": "SKILL_SKINNING" }] },
+    "WARG": { "experience": 150, "loot": [{ "item": "ITAT_WARGFUR", "fact": "SKILL_SKINNING" }, { "item": "ITAT_TEETH", "amount": 2, "fact": "SKILL_SKINNING" }] },
+    "ICEWOLF": { "experience": 160, "loot": [{ "item": "ITAT_WOLFFUR", "fact": "SKILL_SKINNING" }, { "item": "ITAT_TEETH", "amount": 2, "fact": "SKILL_SKINNING" }] },
+    "MINECRAWLER": { "experience": 80, "loot": [{ "item": "ITAT_CRAWLERMANDIBLES", "fact": "SKILL_SKINNING" }] },
+    "SHADOWBEAST": { "experience": 250, "loot": [{ "item": "ITAT_SHADOWFUR", "fact": "SKILL_SKINNING" }, { "item": "ITAT_SHADOWHORN", "fact": "SKILL_SKINNING" }] },
+    "HARPIE": { "experience": 110, "loot": [] },
+    "ZOMBIE01": { "experience": 130, "loot": [] },
+    "STONEGOLEM": { "experience": 250, "loot": [{ "item": "ITAT_STONEGOLEMHEART" }] },
+    "TROLL": { "experience": 400, "loot": [{ "item": "ITAT_TROLLFUR", "fact": "SKILL_SKINNING" }, { "item": "ITAT_TROLLTOOTH", "amount": 2, "fact": "SKILL_SKINNING" }] }
+  },
+
+  // Far enough from the houses that nobody meets them by accident. Those with a "community" are its herd.
+  "packs": {
+    "PACK_SHEEP_LOBART": { "who": "npc:sheep", "community": "FAC_LOBART", "count": 6, "x": 12563, "y": 1750, "z": -19547, "spread": 330, "respawnMinutes": 20 },
+    "PACK_WOLVES_SOUTH": { "who": "npc:wolf", "count": 2, "x": 9000, "y": 1435, "z": -23000, "spread": 250, "respawnMinutes": 20 },
+    "PACK_WOLVES_FOREST": { "who": "npc:wolf", "count": 2, "x": 16100, "y": 1928, "z": -23000, "spread": 250, "respawnMinutes": 20 },
+    "PACK_OLD_WOLF": { "who": "npc:wolf_old", "count": 1, "x": 19000, "y": 2843, "z": -22900, "respawnMinutes": 90 },
+    // Lairs with a hoard, and beasts from the wanted list.
+    "PACK_RATS_CANAL": { "who": "npc:giant_rat", "count": 4, "x": 1624, "y": -629, "z": 7300, "spread": 180, "respawnMinutes": 15 },
+    "PACK_GOBLINS_ROAD": { "who": "npc:gobbo_green", "count": 3, "x": 7500, "y": 864, "z": -14300, "spread": 220, "respawnMinutes": 20 },
+    "PACK_SNAPPERS_COAST": { "who": "npc:snapper", "count": 2, "x": -42, "y": 33, "z": -7941, "spread": 250, "respawnMinutes": 45 },
+    "PACK_GOBLINS_WATERFALL": { "who": "npc:gobbo_black", "count": 4, "x": 34050, "y": 3702, "z": -19980, "spread": 190, "respawnMinutes": 40 },
+    "PACK_BUGS_CAVE": { "who": "npc:giant_bug", "count": 3, "x": 25917, "y": 1019, "z": -9500, "spread": 200, "respawnMinutes": 35 },
+    "PACK_CRAWLERS_CAVE": { "who": "npc:minecrawler", "count": 3, "x": 34800, "y": 4135, "z": -12250, "spread": 180, "respawnMinutes": 50 },
+    "PACK_LURKERS_CAVE": { "who": "npc:lurker", "count": 3, "x": 49260, "y": 2420, "z": -4000, "spread": 220, "respawnMinutes": 50 },
+    "PACK_SHADOWBEAST_CAVE": { "who": "npc:shadowbeast", "count": 1, "x": 31480, "y": -1682, "z": 1475, "respawnMinutes": 120 },
+    "PACK_ZOMBIES_CAVE": { "who": "npc:zombie01", "count": 3, "x": 36200, "y": 5553, "z": 32700, "spread": 170, "respawnMinutes": 90 },
+    "PACK_TROLL_CAVE": { "who": "npc:troll", "count": 1, "x": 46480, "y": 7810, "z": 35265, "respawnMinutes": 180 }
+  },
+
+  "raids": {
+    "RAID_LOBART_BANDITS": {
+      "name": "Napad na farmę Lobarta", "community": "FAC_LOBART",
+      "who": { "npc:bdt_5001_bandit": 3 },
+      "place": { "x": 12075, "y": 1390, "z": -16184 },
+      "everyHours": 3, "players": 1, "minutes": 8,
+      "startText": "Bandyci na trakcie! Ludzie Lobarta wołają o pomoc!",
+      "wonText": "Napad odparty. Farma Lobarta jest bezpieczna.",
+      "lostText": "Bandyci splądrowali spichlerz Lobarta. Na farmie będzie teraz mniej towaru i drożej.",
+      "gold": 60, "experience": 120, "reputation": 8,
+      "shortageHours": 2, "goodsLeft": 0.4, "prices": 1.5
+    }
+  },
+
+  // Guarded passages. "open" says who may go in, "angle" leads in. Going out is free, and without living guards nobody stops anybody.
+  "gates": {
+    "GATE_CITY_MAIN": {
+      "title": "Brama główna",
+      "guards": ["mil_309_stadtwache", "mil_310_stadtwache"],
+      "x": 8030,
+      "y": 335,
+      "z": -6400,
+      "angle": 0,
+      "reach": 560,
+      "back": { "x": 7930, "y": 333, "z": -7000, "angle": 180 },
+      "open": { "any": [{ "guild": ["GIL_MIL", "GIL_PAL", "GIL_KDF", "GIL_NOV"] }, { "reputation": { "FAC_KHORINIS": 15 } }, { "fact": "FACT_CITY_PASS" }, { "item": "ITWR_KDWLETTER" }, { "item": "ITMI_BALTRAMPAKET" }, { "wears": ["ITAR_BAU_L", "ITAR_BAU_M", "ITAR_BAUBABE_L", "ITAR_BAUBABE_M"] }] },
+      "stop": "Stój! Obcych nie wpuszczamy. Bez przepustki ani kroku dalej.",
+      "hint": "Wejdziesz z przepustką, w stroju farmera albo gdy miasto cię pozna. Pogadaj ze strażnikiem przy bramie."
+    },
+    "GATE_CITY_MARKET": {
+      "title": "Brama targowa",
+      "guards": ["mil_332_stadtwache", "mil_333_stadtwache"],
+      "x": 10788,
+      "y": 335,
+      "z": 6018,
+      "angle": 236,
+      "reach": 480,
+      "back": { "x": 11400, "y": 300, "z": 6420, "angle": 56 },
+      "open": { "any": [{ "guild": ["GIL_MIL", "GIL_PAL", "GIL_KDF", "GIL_NOV"] }, { "reputation": { "FAC_KHORINIS": 15 } }, { "fact": "FACT_CITY_PASS" }, { "item": "ITWR_KDWLETTER" }, { "item": "ITMI_BALTRAMPAKET" }, { "wears": ["ITAR_BAU_L", "ITAR_BAU_M", "ITAR_BAUBABE_L", "ITAR_BAUBABE_M"] }] },
+      "stop": "Zatrzymaj się! Na targ wchodzą swoi, chłopi z towarem i ludzie z przepustką.",
+      "hint": "Wejdziesz z przepustką, w stroju farmera albo gdy miasto cię pozna. Pogadaj ze strażnikiem przy bramie."
+    }
+  },
+
+  // Rounds of guards. Dialogues start them with the action "patrol", the pay waits at Andre.
+  "patrols": {
+    "PATROL_CITY": {
+      "title": "Obchód miasta",
+      "posts": [
+        { "name": "brama główna", "x": 7979, "y": 320, "z": -5373 },
+        { "name": "plac świątynny", "x": 9683, "y": 320, "z": -1628 },
+        { "name": "targ", "x": 9660, "y": 320, "z": 4037 },
+        { "name": "gospoda na dole", "x": 8442, "y": 178, "z": 1409 },
+        { "name": "koszary", "x": 4938, "y": 800, "z": 6967 }
+      ],
+      "reach": 600,
+      "pay": { "community": "FAC_KHORINIS", "gold": 45, "experience": 80 },
+      "reputation": 2
+    },
+    "PATROL_HARBOUR": {
+      "title": "Obchód portu",
+      "posts": [
+        { "name": "schody do portu", "x": 4810, "y": 182, "z": -1704 },
+        { "name": "biedna dzielnica", "x": 3139, "y": -68, "z": -4147 },
+        { "name": "dom Halvora", "x": 142, "y": -132, "z": -5115 },
+        { "name": "nabrzeże", "x": 489, "y": -127, "z": -753 },
+        { "name": "tawerna Kardifa", "x": 1345, "y": -136, "z": -790 },
+        { "name": "koszary", "x": 4938, "y": 800, "z": 6967 }
+      ],
+      "reach": 600,
+      "pay": { "community": "FAC_KHORINIS", "gold": 55, "experience": 100 },
+      "reputation": 2
+    },
+    "PATROL_ROAD": {
+      "title": "Patrol na trakcie",
+      "posts": [
+        { "name": "brama główna", "x": 7975, "y": 333, "z": -6612 },
+        { "name": "zakręt pod farmą", "x": 7899, "y": 539, "z": -9983 },
+        { "name": "kamienie na wzgórzu", "x": 7939, "y": 1047, "z": -14830 },
+        { "name": "farma Lobarta", "x": 12040, "y": 1387, "z": -16105 },
+        { "name": "koszary", "x": 4938, "y": 800, "z": 6967 }
+      ],
+      "reach": 700,
+      "pay": { "community": "FAC_KHORINIS", "gold": 80, "experience": 150 },
+      "reputation": 3
+    }
+  },
+
+  // Rewards shown on every notice board. Members of one brotherhood nearby share the kill.
+  "wanted": {
+    "WANTED_GOBLINS_ROAD": {
+      "title": "Gobliny przy trakcie",
+      "text": "Napadają na chłopów w drodze do miasta. Widziane przy kamieniach na wzgórzu, w pół drogi do farmy Lobarta.",
+      "pack": "PACK_GOBLINS_ROAD",
+      "count": 3,
+      "community": "FAC_KHORINIS",
+      "gold": 40,
+      "experience": 80,
+      "reputation": 2,
+      "hours": 12
+    },
+    "WANTED_SNAPPERS": {
+      "title": "Zębacze na wybrzeżu",
+      "text": "Dwa zębacze pod zachodnim murem, blisko morza. Rybacy boją się wypływać.",
+      "pack": "PACK_SNAPPERS_COAST",
+      "count": 2,
+      "community": "FAC_KHORINIS",
+      "gold": 100,
+      "experience": 160,
+      "reputation": 3,
+      "hours": 20
+    },
+    "WANTED_GOBLINS_WATERFALL": {
+      "title": "Gobliny z jaskini za wodospadem",
+      "text": "Czarne gobliny znoszą tam wszystko, co ukradną. Szukać pod wieżą Xardasa.",
+      "pack": "PACK_GOBLINS_WATERFALL",
+      "count": 4,
+      "community": "FAC_KHORINIS",
+      "gold": 110,
+      "experience": 180,
+      "reputation": 3,
+      "hours": 20
+    },
+    "WANTED_LURKERS": {
+      "title": "Topielce z jaskini nad jeziorem",
+      "text": "Pod wielką farmą zniknęło dwóch pasterzy.",
+      "pack": "PACK_LURKERS_CAVE",
+      "count": 3,
+      "community": "FAC_KHORINIS",
+      "gold": 150,
+      "experience": 250,
+      "reputation": 4,
+      "hours": 20
+    },
+    "WANTED_SHADOWBEAST": {
+      "title": "Cieniostwór z lasu pod miastem",
+      "text": "Śpi w jaskini w głębi lasu. Nie chodzić samemu.",
+      "pack": "PACK_SHADOWBEAST_CAVE",
+      "count": 1,
+      "community": "FAC_KHORINIS",
+      "gold": 220,
+      "experience": 350,
+      "reputation": 6,
+      "hours": 20
+    },
+    "WANTED_ZOMBIES": {
+      "title": "Umarli z jaskini w puszczy",
+      "text": "Klasztor prosi o odważnych, którzy odeślą ich z powrotem.",
+      "pack": "PACK_ZOMBIES_CAVE",
+      "count": 3,
+      "community": "FAC_KHORINIS",
+      "gold": 220,
+      "experience": 350,
+      "reputation": 6,
+      "hours": 20
+    },
+    "WANTED_TROLL": {
+      "title": "Troll ze skalnej jaskini",
+      "text": "Wysoko w górach. Miasto pokrywa koszty pogrzebu.",
+      "pack": "PACK_TROLL_CAVE",
+      "count": 1,
+      "community": "FAC_KHORINIS",
+      "gold": 400,
+      "experience": 600,
+      "reputation": 10,
+      "hours": 24
+    }
+  },
+
+  // What thieves find in pockets. With "dexterity" the chance is even.
+  "pockets": {
+    "vlk_416_matteo": { "dexterity": 35, "experience": 40, "loot": [{ "item": "ITMI_GOLD", "amount": 40 }, { "item": "ITMI_SILVERRING", "amount": 1, "chance": 0.2 }] },
+    "vlk_413_bosper": { "dexterity": 30, "experience": 35, "loot": [{ "item": "ITMI_GOLD", "amount": 30 }] },
+    "vlk_412_harad": { "dexterity": 30, "experience": 35, "loot": [{ "item": "ITMI_GOLD", "amount": 28 }] },
+    "vlk_417_constantino": {
+      "dexterity": 35,
+      "experience": 40,
+      "loot": [{ "item": "ITMI_GOLD", "amount": 25 }, { "item": "ITPO_HEALTH_01", "amount": 1, "chance": 0.5 }]
+    },
+    "vlk_407_hakon": { "dexterity": 25, "experience": 30, "loot": [{ "item": "ITMI_GOLD", "amount": 24 }] },
+    "vlk_408_jora": { "dexterity": 20, "experience": 25, "loot": [{ "item": "ITMI_GOLD", "amount": 22 }] },
+    "vlk_409_zuris": { "dexterity": 20, "experience": 25, "loot": [{ "item": "ITMI_GOLD", "amount": 16 }, { "item": "ITPO_MANA_01", "amount": 1, "chance": 0.5 }] },
+    "vlk_410_baltram": { "dexterity": 20, "experience": 25, "loot": [{ "item": "ITMI_GOLD", "amount": 20 }] },
+    "vlk_420_coragon": { "dexterity": 20, "experience": 25, "loot": [{ "item": "ITMI_GOLD", "amount": 18 }, { "item": "ITFO_BEER", "amount": 1, "chance": 0.6 }] },
+    "vlk_431_kardif": { "dexterity": 30, "experience": 30, "loot": [{ "item": "ITMI_GOLD", "amount": 26 }] },
+    "vlk_406_herold": { "dexterity": 10, "experience": 15, "loot": [{ "item": "ITMI_GOLD", "amount": 9 }] },
+    "vlk_418_gritta": { "dexterity": 10, "experience": 15, "loot": [{ "item": "ITMI_GOLD", "amount": 10 }] },
+    "vlk_414_hanna": { "dexterity": 15, "experience": 20, "loot": [{ "item": "ITMI_GOLD", "amount": 14 }] },
+    "vlk_492_rengaru": { "dexterity": 15, "experience": 20, "loot": [{ "item": "ITMI_GOLD", "amount": 12 }, { "item": "ITKE_LOCKPICK", "amount": 1, "chance": 0.5 }] },
+    "vlk_422_salandril": { "dexterity": 45, "experience": 60, "loot": [{ "item": "ITMI_GOLD", "amount": 60 }, { "item": "ITPO_MANA_02", "amount": 1, "chance": 0.5 }] },
+    "vlk_403_gerbrandt": { "dexterity": 50, "experience": 80, "loot": [{ "item": "ITMI_GOLD", "amount": 80 }, { "item": "ITMI_GOLDRING", "amount": 1, "chance": 0.2 }] },
+    "vlk_404_lutero": { "dexterity": 45, "experience": 60, "loot": [{ "item": "ITMI_GOLD", "amount": 55 }] },
+    "bau_954_maleth": { "dexterity": 10, "experience": 15, "loot": [{ "item": "ITMI_GOLD", "amount": 6 }] },
+    "bau_952_vino": { "dexterity": 10, "experience": 15, "loot": [{ "item": "ITMI_GOLD", "amount": 5 }, { "item": "ITFO_BOOZE", "amount": 1, "chance": 0.6 }] }
+  },
+
+  // Houses for sale. One owner each, the tax keeps them.
+  "houses": {
+    "HOUSE_HARBOUR": {
+      "name": "Chata w porcie",
+      "price": 900,
+      "days": 14,
+      "tax": 90,
+      "mostDays": 60,
+      "level": 2,
+      "bed": { "x": 3319, "y": -118, "z": -5628 },
+      "bedReach": 420
+    },
+    "HOUSE_CANAL": { "name": "Izba w kanałach", "price": 450, "days": 14, "tax": 40, "mostDays": 60, "bed": { "x": 6004, "y": -639, "z": 4916 }, "bedReach": 300 }
+  },
+
+  // What happens to everybody from time to time. /event starts one now.
+  "events": {
+    "EVENT_FAIR": {
+      "kind": "Fair",
+      "name": "Jarmark w Khorinis",
+      "community": "FAC_KHORINIS",
+      "everyHours": 8,
+      "players": 1,
+      "minutes": 30,
+      "prices": 0.8,
+      "startText": "Jarmark w Khorinis! Przez pół godziny wszystko na targu jest tańsze o jedną piątą.",
+      "endText": "Jarmark w Khorinis dobiegł końca. Ceny wracają do zwykłych."
+    },
+    "EVENT_HUNT": {
+      "kind": "Hunt",
+      "name": "Wielkie łowy",
+      "everyHours": 6,
+      "players": 2,
+      "minutes": 25,
+      "gold": 120,
+      "experience": 200,
+      "startText": "Wielkie łowy! Kto przez dwadzieścia pięć minut upoluje najwięcej, dostanie sto dwadzieścia sztuk złota.",
+      "endText": "Koniec łowów. Łowczy liczą zdobycz."
+    },
+    "EVENT_TOURNAMENT": {
+      "kind": "Tournament",
+      "name": "Turniej pod miastem",
+      "everyHours": 12,
+      "players": 2,
+      "minutes": 10,
+      "gold": 200,
+      "experience": 300,
+      "startText": "Turniej na wzgórzu pod miastem! Zapisy na tablicy ogłoszeń, start za dziesięć minut.",
+      "endText": "Turniej pod miastem dobiegł końca.",
+      "corners": [{ "x": 10600, "y": 935, "z": -8125, "angle": 180 }, { "x": 10600, "y": 935, "z": -8675, "angle": 0 }],
+      "ring": 1000
+    }
+  },
+
+  // Gods and shrines. "statues": models of the world used to pray. "perks" and "blessing" are bonuses from items.json.
+  "gods": {
+    "GOD_INNOS": {
+      "name": "Innos", "title": "Bóg ognia i światła", "style": "Innos",
+      "text": "Płomień oświetla drogę tym, którzy stoją po stronie prawa i porządku.",
+      "statues": ["INNOS_NW_MISC_01.ASC"], "blessing": "BONUS_BLESSING_INNOS",
+      "perks": [{ "faith": 10, "bonus": "BONUS_INNOS_LIGHT" }, { "faith": 35, "bonus": "BONUS_INNOS_WRATH" }, { "faith": 65, "bonus": "BONUS_INNOS_SHIELD" }, { "faith": 100, "bonus": "BONUS_INNOS_CHOSEN" }]
+    },
+    "GOD_ADANOS": {
+      "name": "Adanos", "title": "Bóg wody i równowagi", "style": "Adanos",
+      "text": "Woda zmywa winy i godzi zwaśnionych. Szukaj środka, a znajdziesz spokój.",
+      "statues": [], "blessing": "BONUS_BLESSING_ADANOS",
+      "perks": [{ "faith": 10, "bonus": "BONUS_ADANOS_CALM" }, { "faith": 35, "bonus": "BONUS_ADANOS_BALANCE" }, { "faith": 65, "bonus": "BONUS_ADANOS_SPRING" }, { "faith": 100, "bonus": "BONUS_ADANOS_CHOSEN" }]
+    },
+    "GOD_BELIAR": {
+      "name": "Beliar", "title": "Bóg ciemności i śmierci", "style": "Beliar",
+      "text": "Ciemność nie pyta o winy. Daje moc każdemu, kto odważy się o nią prosić.",
+      "statues": ["INNOS_BELIAR_ADDON_01.ASC"], "blessing": "BONUS_BLESSING_BELIAR",
+      "perks": [{ "faith": 10, "bonus": "BONUS_BELIAR_WHISPER" }, { "faith": 35, "bonus": "BONUS_BELIAR_BLOOD" }, { "faith": 65, "bonus": "BONUS_BELIAR_HARVEST" }, { "faith": 100, "bonus": "BONUS_BELIAR_CHOSEN" }]
+    }
+  }
+}

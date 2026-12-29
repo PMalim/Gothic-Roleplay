@@ -1,0 +1,45 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <G2OGamemode>GothicRoleplay</G2OGamemode>
+    <RootNamespace>GothicRoleplay</RootNamespace>
+    <!-- The SDK is the separate repository in plugin/. The server is made by scripts/deploy-gothic-roleplay.ps1. -->
+    <G2OSdkSource>$(MSBuildThisFileDirectory)..\..\..\..\plugin\src\</G2OSdkSource>
+    <G2OServerDirectory Condition="'$(G2OServerDirectory)' == ''">$(MSBuildThisFileDirectory)..\..\runtime\gothic-roleplay-server\</G2OServerDirectory>
+  </PropertyGroup>
+  <ItemGroup>
+    <!-- The G2O SDK: a library of the server (modules/csharp), not copied to the gamemode. The path: Directory.Build.targets. -->
+    <Reference Include="GothicOnline.Server" HintPath="$(G2OSdkPath)GothicOnline.Server.dll" Private="false" />
+  </ItemGroup>
+  <ItemGroup>
+    <!-- World content (trees, blocks, places): goes next to the DLL to gamemodes/GothicRoleplay/behaviors and seeds the database. -->
+    <None Update="behaviors/**/*.json" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Dapper" Version="2.1.66" />
+    <PackageReference Include="Npgsql" Version="10.0.3" />
+    <EmbeddedResource Include="Persistence/migrations/*.sql" />
+    <EmbeddedResource Include="Storage/old-codes.json" LogicalName="old-codes.json" />
+  </ItemGroup>
+  <ItemGroup>
+    <!-- The walkable grid of the farm (/navscan farm). A newer scan on the server stays. -->
+    <None Update="Nav/farm.nav" Link="nav/farm.nav" TargetPath="nav/farm.nav" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+  </ItemGroup>
+  <ItemGroup>
+    <!-- The waypoint net of the world; how to make it: docs/gothic-roleplay.md. -->
+    <EmbeddedResource Include="Nav/newworld.ways" LogicalName="newworld.ways" />
+  </ItemGroup>
+  <ItemGroup>
+    <!-- The web panel (docs/panel.md): the page and the tree editor are inside the DLL, the map of the world lies next to it. -->
+    <EmbeddedResource Include="Panel/Web/**/*" LogicalName="panel/$([System.String]::Copy('%(RecursiveDir)').Replace('\','/'))%(Filename)%(Extension)" />
+    <EmbeddedResource Include="Editor/web/*" Exclude="Editor/web/BT-CATALOG.JS;Editor/web/*.JPG;Editor/web/*.PNG" LogicalName="panel/trees/%(Filename)%(Extension)" />
+    <None Update="Panel/map/*" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+  </ItemGroup>
+  <ItemGroup>
+    <!-- Visible texts in Polish (docs/translation.md). -->
+    <None Include="../../server/gothic-roleplay/lang/pl.json" Link="lang/pl.json" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+  </ItemGroup>
+  <ItemGroup>
+    <!-- The logic checks (tests/GothicRoleplay.Checks) see internal types. -->
+    <InternalsVisibleTo Include="GothicRoleplay.Checks" />
+  </ItemGroup>
+</Project>

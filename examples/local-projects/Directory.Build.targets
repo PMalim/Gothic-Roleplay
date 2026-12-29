@@ -1,0 +1,49 @@
+<Project>
+  <!--
+    Gamemodes (projects that set G2OGamemode).
+
+    SDK reference: a gamemode references the compiled GothicOnline.Server.dll (with its XML docs and PDB) from
+    G2OSdkDirectory, by default the modules/csharp folder of the local server it runs on. The DLL is not copied
+    into the gamemode: the host provides one shared SDK contract. Inside GothicOnline.CSharp.sln, where the SDK
+    itself is developed, the same reference becomes a project reference, so SDK changes are checked against the
+    examples immediately. Override with -p:G2OSdkDirectory=<folder with GothicOnline.Server.dll>.
+
+    Dev loop: every Debug build copies the output to the local server, runtime/server-windows-x64/gamemodes/$(G2OGamemode)/.
+    With hotReload = true in bootstrap.nut the running server reloads it without a restart (Ctrl+Shift+B while
+    debugging). Release builds are untouched. Override the target server with -p:G2OServerDirectory=...,
+    disable with -p:G2OCopyToServer=false.
+  -->
+  <PropertyGroup>
+    <G2OServerDirectory Condition="'$(G2OServerDirectory)' == ''">$(MSBuildThisFileDirectory)runtime\server-windows-x64\</G2OServerDirectory>
+    <G2OSdkDirectory Condition="'$(G2OSdkDirectory)' == '' and Exists('$(G2OServerDirectory)modules\csharp\GothicOnline.Server.dll')">$(G2OServerDirectory)modules\csharp\</G2OSdkDirectory>
+    <G2OSdkDirectory Condition="'$(G2OSdkDirectory)' == ''">$(MSBuildThisFileDirectory)dist\modules\csharp\</G2OSdkDirectory>
+    <!-- Normalized (a -p: global property cannot be rewritten in place). -->
+    <G2OSdkPath>$([MSBuild]::EnsureTrailingSlash('$(G2OSdkDirectory)'))</G2OSdkPath>
+    <!-- SDK sources: this workspace's src, or another checkout chosen by the gamemode (GothicRoleplay: the published plugin). -->
+    <G2OSdkSource Condition="'$(G2OSdkSource)' == ''">$(MSBuildThisFileDirectory)src\</G2OSdkSource>
+    <G2OSdkProject Condition="'$(G2OGamemode)' != '' and '$(SolutionName)' == 'GothicOnline.CSharp'">true</G2OSdkProject>
+    <G2OCopyToServer Condition="'$(G2OCopyToServer)' == '' and '$(Configuration)' == 'Debug'">true</G2OCopyToServer>
+    <!-- A gamemode build must contain its NuGet dependencies (Dapper, MySqlConnector...), like a publish does. -->
+    <CopyLocalLockFileAssemblies Condition="'$(G2OGamemode)' != ''">true</CopyLocalLockFileAssemblies>
+  </PropertyGroup>
+
+  <ItemGroup Condition="'$(G2OSdkProject)' == 'true'">
+    <Reference Remove="GothicOnline.Server" />
+    <ProjectReference Include="$(G2OSdkSource)GothicOnline.Server\GothicOnline.Server.csproj" Private="false" />
+  </ItemGroup>
+
+  <Target Name="G2OCheckSdk" BeforeTargets="ResolveAssemblyReferences"
+          Condition="'$(G2OGamemode)' != '' and '$(G2OSdkProject)' != 'true' and !Exists('$(G2OSdkPath)GothicOnline.Server.dll')">
+    <Error Text="There is no SDK: $(G2OSdkPath)GothicOnline.Server.dll. Deploy the server first (scripts\deploy-*.ps1) or give the folder: -p:G2OSdkDirectory=..." />
+  </Target>
+
+  <Target Name="G2OCopyGamemodeToServer" AfterTargets="Build"
+          Condition="'$(G2OGamemode)' != '' and '$(G2OCopyToServer)' == 'true' and Exists('$(G2OServerDirectory)G2O_Server.x64.exe')">
+    <ItemGroup>
+      <G2OGamemodeFiles Include="$(OutDir)**\*" Exclude="$(OutDir)**\*.runtimeconfig.json" />
+    </ItemGroup>
+    <Copy SourceFiles="@(G2OGamemodeFiles)" DestinationFiles="@(G2OGamemodeFiles->'$(G2OServerDirectory)gamemodes\$(G2OGamemode)\%(RecursiveDir)%(Filename)%(Extension)')"
+          SkipUnchangedFiles="true" Retries="3" RetryDelayMilliseconds="200" />
+    <Message Importance="high" Text="$(G2OGamemode) -> $(G2OServerDirectory)gamemodes\$(G2OGamemode) (hot reload picks it up)" />
+  </Target>
+</Project>

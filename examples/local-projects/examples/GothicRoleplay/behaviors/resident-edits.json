@@ -1,0 +1,226 @@
+{
+  // Residents from the game changed in the panel. Other fields stay from khorinis.json.
+  "bau_952_vino": {
+    "name": "Vino",
+    "label": "Parobek",
+    "faction": "FAC_LOBART",
+    "profession": "BAU",
+    "health": 150,
+    "strength": 20,
+    "skill": 20,
+    "fight": "OneHandedSword",
+    "melee": "ITMW_1H_BAU_AXE",
+    "armor": "ITAR_BAU_L",
+    "behaviors": [
+      { "block": "NPC_AI_DEFEND" },
+      { "block": "NPC_AI_SHEATHE_WEAPON" },
+      { "block": "NPC_AI_CONVERSE" },
+      { "block": "NPC_AI_RESCUE" },
+      { "block": "NPC_AI_TALK", "with": {
+          "talkLines": ["Rzepa sama się nie wygrabi, {player}.", "Jak szukasz roboty, pogadaj z Lobartem.", "Od świtu macham tymi grabiami."],
+          "friendLines": ["Dobrze cię widzieć, {player}! Po robocie siądziemy przy ognisku.", "Swój człowiek. Uważaj na siebie w lesie."],
+          "coldLines": ["Nie mam czasu na takich jak ty.", "Idź swoją drogą."],
+          "refuseLines": ["Po tym, co zrobiłeś? Zejdź mi z oczu!", "Z tobą nie gadam."]
+        } },
+      { "block": "NPC_AI_SHUN", "with": {
+          "shunLines": ["To znowu ty! Wynoś się z naszego pola!", "Ani kroku bliżej, {player}!"]
+        } },
+      { "block": "NPC_AI_WARN" },
+      { "block": "NPC_AI_GREET", "with": {
+          "greetLines": ["Witaj, {player}.", "Dobry dzień na robotę."]
+        } },
+      { "name": "Cieszy się na posiłek", "when": { "uses": "CHAIR", "chance": 60 }, "do": [{ "say": ["Wreszcie coś na ząb.", "Co dziś dobrego, Hilda?"] }], "every": 1200 },
+      { "block": "NPC_AI_DAY", "with": {
+          "chat": ["Lobart znowu podniósł nam robotę.", "Rzepa w tym roku marna.", "W mieście pewnie śpią do południa."]
+        } }
+    ],
+    "day": [
+      { "from": "06:00", "to": "07:00", "x": 13974, "y": 1850, "z": -16600, "angle": 0, "do": [
+          { "item": "ITMI_RAKE", "seconds": [ 25, 45 ], "at": { "x": 13974, "y": 1850, "z": -16600, "angle": 35 } },
+          { "item": "ITMI_RAKE", "seconds": [ 25, 45 ], "at": { "x": 14170, "y": 1850, "z": -16990, "angle": 153 } },
+          { "item": "ITMI_RAKE", "seconds": [ 25, 45 ], "at": { "x": 14090, "y": 1875, "z": -17200, "angle": 201 } },
+          { "item": "ITMI_RAKE", "seconds": [ 25, 45 ], "at": { "x": 13890, "y": 1850, "z": -17110, "angle": 294 } },
+          { "item": "ITMI_RAKE", "seconds": [ 25, 45 ], "at": { "x": 13740, "y": 1840, "z": -17300, "angle": 218 } },
+          { "item": "ITMI_RAKE", "seconds": [ 25, 45 ], "at": { "x": 13420, "y": 1780, "z": -17390, "angle": 254 } },
+          { "say": [ "Ech, plecy mnie bolą.", "Jeszcze tylko ten rząd...", "Te chwasty rosną szybciej niż rzepa." ], "chance": 75 }
+        ] },
+      { "from": "07:00", "to": "07:30", "x": 14678, "y": 1642, "z": -13418, "angle": 0, "do": [{ "chat": true, "chance": 15 }, { "mob": "CHAIR", "seconds": [ 120, 300 ], "otherwise": "S_SIT" }] },
+      { "from": "07:30", "to": "12:30", "x": 13974, "y": 1850, "z": -16600, "angle": 0, "do": [
+          { "item": "ITMI_RAKE", "seconds": [ 25, 45 ], "at": { "x": 13974, "y": 1850, "z": -16600, "angle": 35 } },
+          { "item": "ITMI_RAKE", "seconds": [ 25, 45 ], "at": { "x": 14170, "y": 1850, "z": -16990, "angle": 153 } },
+          { "item": "ITMI_RAKE", "seconds": [ 25, 45 ], "at": { "x": 14090, "y": 1875, "z": -17200, "angle": 201 } },
+          { "item": "ITMI_RAKE", "seconds": [ 25, 45 ], "at": { "x": 13890, "y": 1850, "z": -17110, "angle": 294 } },
+          { "item": "ITMI_RAKE", "seconds": [ 25, 45 ], "at": { "x": 13740, "y": 1840, "z": -17300, "angle": 218 } },
+          { "item": "ITMI_RAKE", "seconds": [ 25, 45 ], "at": { "x": 13420, "y": 1780, "z": -17390, "angle": 254 } },
+          { "say": [ "Ech, plecy mnie bolą.", "Jeszcze tylko ten rząd...", "Te chwasty rosną szybciej niż rzepa." ], "chance": 75 }
+        ] },
+      { "from": "12:30", "to": "13:00", "x": 14678, "y": 1642, "z": -13418, "angle": 0, "do": [{ "chat": true, "chance": 15 }, { "mob": "CHAIR", "seconds": [ 120, 300 ], "otherwise": "S_SIT" }] },
+      { "from": "13:00", "to": "18:30", "x": 13974, "y": 1850, "z": -16600, "angle": 0, "do": [
+          { "item": "ITMI_RAKE", "seconds": [ 25, 45 ], "at": { "x": 13974, "y": 1850, "z": -16600, "angle": 35 } },
+          { "item": "ITMI_RAKE", "seconds": [ 25, 45 ], "at": { "x": 14170, "y": 1850, "z": -16990, "angle": 153 } },
+          { "item": "ITMI_RAKE", "seconds": [ 25, 45 ], "at": { "x": 14090, "y": 1875, "z": -17200, "angle": 201 } },
+          { "item": "ITMI_RAKE", "seconds": [ 25, 45 ], "at": { "x": 13890, "y": 1850, "z": -17110, "angle": 294 } },
+          { "item": "ITMI_RAKE", "seconds": [ 25, 45 ], "at": { "x": 13740, "y": 1840, "z": -17300, "angle": 218 } },
+          { "item": "ITMI_RAKE", "seconds": [ 25, 45 ], "at": { "x": 13420, "y": 1780, "z": -17390, "angle": 254 } },
+          { "say": [ "Ech, plecy mnie bolą.", "Jeszcze tylko ten rząd...", "Te chwasty rosną szybciej niż rzepa." ], "chance": 75 }
+        ] },
+      { "from": "18:30", "to": "19:00", "x": 14678, "y": 1642, "z": -13418, "angle": 0, "do": [{ "chat": true, "chance": 15 }, { "mob": "CHAIR", "seconds": [ 120, 300 ], "otherwise": "S_SIT" }] },
+      { "from": "19:00", "to": "22:00", "x": 13708, "y": 1754, "z": -15601, "angle": 270, "do": [
+          { "pose": "S_LGUARD", "seconds": [ 60, 120 ] },
+          { "animation": [ "T_DIALOGGESTURE_01", "T_DIALOGGESTURE_05", "T_YES", "T_DONTKNOW" ], "seconds": [ 3 ] },
+          { "chat": true, "chance": 40 },
+          { "pose": "S_SIT", "seconds": [ 180, 300 ], "at": { "x": 15958, "y": 1955, "z": -14328, "angle": 270 } },
+          { "chat": true, "chance": 40, "at": { "x": 15958, "y": 1955, "z": -14328, "angle": 270 } }
+        ] },
+      { "from": "22:00", "to": "06:00", "x": 14754, "y": 1844, "z": -16778, "angle": 0, "do": [{ "mob": "BEDHIGH", "seconds": [ 3600, 3600 ], "otherwise": "S_SLEEPGROUND" }] }
+    ]
+  },
+  "bau_954_maleth": {
+    "name": "Maleth",
+    "label": "Stajenny",
+    "faction": "FAC_LOBART",
+    "profession": "BAU",
+    "health": 160,
+    "strength": 22,
+    "skill": 25,
+    "fight": "OneHandedSword",
+    "melee": "ITMW_1H_BAU_MACE",
+    "armor": "ITAR_BAU_L",
+    "behaviors": [
+      { "block": "NPC_AI_DEFEND" },
+      { "block": "NPC_AI_SHEATHE_WEAPON" },
+      { "block": "NPC_AI_CONVERSE" },
+      { "block": "NPC_AI_RESCUE" },
+      { "block": "NPC_AI_TALK", "with": {
+          "talkLines": ["Obejście musi być czyste, tak każe Lobart.", "Nie wchodź z błotem do stodoły, {player}."],
+          "friendLines": ["Siadaj, {player}, dla swoich zawsze jest miejsce.", "Dobrze, że zaglądasz."],
+          "coldLines": ["Nie lubimy tu takich.", "Czego chcesz? Mam robotę."],
+          "refuseLines": ["Nie rozmawiam z bandytami.", "Zapomnij. Pamiętam, co nam zrobiłeś."]
+        } },
+      { "block": "NPC_AI_SHUN", "with": {
+          "shunLines": ["Wynocha z farmy!", "Masz czelność tu wracać, {player}?"]
+        } },
+      { "block": "NPC_AI_WARN" },
+      { "block": "NPC_AI_GREET", "with": {
+          "greetLines": ["Uważaj, świeżo zamiecione.", "Witaj na farmie, {player}."]
+        } },
+      { "name": "Cieszy się na posiłek", "when": { "uses": "CHAIR", "chance": 60 }, "do": [{ "say": ["Pachnie nieźle.", "Nogi mi odpadają."] }], "every": 1200 },
+      { "block": "NPC_AI_DAY", "with": {
+          "chat": ["Ktoś znowu zostawił otwartą stodołę.", "Słyszałem w nocy wilki.", "Hilda gotuje lepiej niż w mieście."]
+        } }
+    ],
+    "day": [
+      { "from": "06:00", "to": "07:00", "x": 13608, "y": 1754, "z": -15601, "angle": 0, "do": [
+          { "item": "ITMI_BROOM", "seconds": [ 25, 45 ], "at": { "x": 13608, "y": 1754, "z": -15601, "angle": 298 } },
+          { "item": "ITMI_BROOM", "seconds": [ 25, 45 ], "at": { "x": 14233, "y": 1699, "z": -15275, "angle": 62 } },
+          { "item": "ITMI_BROOM", "seconds": [ 25, 45 ], "at": { "x": 14491, "y": 1646, "z": -14570, "angle": 20 } },
+          { "item": "ITMI_BROOM", "seconds": [ 25, 45 ], "at": { "x": 14926, "y": 1789, "z": -15914, "angle": 162 } },
+          { "item": "ITMI_BROOM", "seconds": [ 25, 45 ], "at": { "x": 15094, "y": 1844, "z": -16217, "angle": 151 } },
+          { "item": "ITMI_BROOM", "seconds": [ 25, 45 ], "at": { "x": 15240, "y": 1844, "z": -16482, "angle": 151 } },
+          { "say": [ "Zamiatam, zamiatam, a i tak zaraz naniosą błota.", "Lobart lubi porządek.", "Skąd się bierze tyle słomy?" ], "chance": 75 }
+        ] },
+      { "from": "07:00", "to": "07:30", "x": 14678, "y": 1642, "z": -13418, "angle": 180, "do": [{ "chat": true, "chance": 15 }, { "mob": "CHAIR", "seconds": [ 120, 300 ], "otherwise": "S_SIT" }] },
+      { "from": "07:30", "to": "12:30", "x": 13608, "y": 1754, "z": -15601, "angle": 0, "do": [
+          { "item": "ITMI_BROOM", "seconds": [ 25, 45 ], "at": { "x": 13608, "y": 1754, "z": -15601, "angle": 298 } },
+          { "item": "ITMI_BROOM", "seconds": [ 25, 45 ], "at": { "x": 14233, "y": 1699, "z": -15275, "angle": 62 } },
+          { "item": "ITMI_BROOM", "seconds": [ 25, 45 ], "at": { "x": 14491, "y": 1646, "z": -14570, "angle": 20 } },
+          { "item": "ITMI_BROOM", "seconds": [ 25, 45 ], "at": { "x": 14926, "y": 1789, "z": -15914, "angle": 162 } },
+          { "item": "ITMI_BROOM", "seconds": [ 25, 45 ], "at": { "x": 15094, "y": 1844, "z": -16217, "angle": 151 } },
+          { "item": "ITMI_BROOM", "seconds": [ 25, 45 ], "at": { "x": 15240, "y": 1844, "z": -16482, "angle": 151 } },
+          { "say": [ "Zamiatam, zamiatam, a i tak zaraz naniosą błota.", "Lobart lubi porządek.", "Skąd się bierze tyle słomy?" ], "chance": 75 }
+        ] },
+      { "from": "12:30", "to": "13:00", "x": 14678, "y": 1642, "z": -13418, "angle": 180, "do": [{ "chat": true, "chance": 15 }, { "mob": "CHAIR", "seconds": [ 120, 300 ], "otherwise": "S_SIT" }] },
+      { "from": "13:00", "to": "18:30", "x": 13608, "y": 1754, "z": -15601, "angle": 0, "do": [
+          { "item": "ITMI_BROOM", "seconds": [ 25, 45 ], "at": { "x": 13608, "y": 1754, "z": -15601, "angle": 298 } },
+          { "item": "ITMI_BROOM", "seconds": [ 25, 45 ], "at": { "x": 14233, "y": 1699, "z": -15275, "angle": 62 } },
+          { "item": "ITMI_BROOM", "seconds": [ 25, 45 ], "at": { "x": 14491, "y": 1646, "z": -14570, "angle": 20 } },
+          { "item": "ITMI_BROOM", "seconds": [ 25, 45 ], "at": { "x": 14926, "y": 1789, "z": -15914, "angle": 162 } },
+          { "item": "ITMI_BROOM", "seconds": [ 25, 45 ], "at": { "x": 15094, "y": 1844, "z": -16217, "angle": 151 } },
+          { "item": "ITMI_BROOM", "seconds": [ 25, 45 ], "at": { "x": 15240, "y": 1844, "z": -16482, "angle": 151 } },
+          { "say": [ "Zamiatam, zamiatam, a i tak zaraz naniosą błota.", "Lobart lubi porządek.", "Skąd się bierze tyle słomy?" ], "chance": 75 }
+        ] },
+      { "from": "18:30", "to": "19:00", "x": 14678, "y": 1642, "z": -13418, "angle": 180, "do": [{ "chat": true, "chance": 15 }, { "mob": "CHAIR", "seconds": [ 120, 300 ], "otherwise": "S_SIT" }] },
+      { "from": "19:00", "to": "22:00", "x": 13530, "y": 1754, "z": -15503, "angle": 141, "do": [
+          { "pose": "S_LGUARD", "seconds": [ 60, 120 ] },
+          { "animation": [ "T_DIALOGGESTURE_01", "T_DIALOGGESTURE_05", "T_YES", "T_DONTKNOW" ], "seconds": [ 3 ] },
+          { "chat": true, "chance": 40 },
+          { "pose": "S_SIT", "seconds": [ 180, 300 ], "at": { "x": 15780, "y": 1955, "z": -14230, "angle": 141 } },
+          { "chat": true, "chance": 40, "at": { "x": 15780, "y": 1955, "z": -14230, "angle": 141 } }
+        ] },
+      { "from": "22:00", "to": "06:00", "x": 14522, "y": 1844, "z": -16502, "angle": 0, "do": [{ "mob": "BEDHIGH", "seconds": [ 3600, 3600 ], "otherwise": "S_SLEEPGROUND" }] }
+    ]
+  },
+  "bau_951_hilda": {
+    "name": "Hilda",
+    "label": "Kucharka",
+    "faction": "FAC_LOBART",
+    "profession": "BAU",
+    "health": 120,
+    "strength": 14,
+    "skill": 15,
+    "fight": "OneHandedSword",
+    "melee": "ITMW_1H_VLK_DAGGER",
+    "armor": "ITAR_BAUBABE_L",
+    "behaviors": [
+      { "block": "NPC_AI_DEFEND" },
+      { "block": "NPC_AI_SHEATHE_WEAPON" },
+      { "block": "NPC_AI_CONVERSE" },
+      { "block": "NPC_AI_RESCUE" },
+      { "block": "NPC_AI_TALK", "with": {
+          "talkLines": ["Posiłek o siódmej, wpół do pierwszej i wpół do siódmej.", "Nie zaglądaj mi do garnków, {player}."],
+          "friendLines": ["Głodny, {player}? Zawsze coś dla ciebie zostawię.", "Siadaj, zaraz będzie gorące."],
+          "coldLines": ["Dla obcych nie gotuję.", "Porozmawiaj z Lobartem, nie ze mną."],
+          "refuseLines": ["Podniosłeś rękę na naszych. Nie mam ci nic do powiedzenia.", "Precz z mojej kuchni!"]
+        } },
+      { "block": "NPC_AI_SHUN", "with": {
+          "shunLines": ["Wynoś się, bo zawołam chłopów!", "Nie zbliżaj się do mnie!"]
+        } },
+      { "block": "NPC_AI_WARN" },
+      { "block": "NPC_AI_GREET", "with": {
+          "greetLines": ["Dzień dobry, {player}!", "Tylko wytrzyj buty."]
+        } },
+      { "name": "Cieszy się na posiłek", "when": { "uses": "THRONE", "chance": 60 }, "do": [{ "say": ["Do stołu, póki ciepłe!", "Jedzcie, jedzcie."] }], "every": 1200 },
+      { "block": "NPC_AI_DAY", "with": {
+          "chat": ["Jutro zrobię gulasz.", "Ziół za stodołą w tym roku nie brakuje."]
+        } }
+    ],
+    "day": [
+      { "from": "05:00", "to": "07:00", "x": 14678, "y": 1642, "z": -13418, "angle": 0, "do": [
+          { "mob": "STOVE", "seconds": [ 40, 70 ], "otherwise": "S_WASH" },
+          { "say": [ "Jeszcze trochę soli...", "Zupa sama się nie ugotuje.", "Kto znowu podjadał mięso?", "Niedługo będzie gotowe!" ], "chance": 35 },
+          { "animation": [ "T_PLUNDER" ], "seconds": [ 4 ], "at": { "x": 14121, "y": 1642, "z": -13403, "angle": 333 } },
+          { "animation": [ "T_PLUNDER" ], "seconds": [ 4 ], "at": { "x": 14547, "y": 1642, "z": -14239, "angle": 153 } }
+        ] },
+      { "from": "07:00", "to": "07:30", "x": 14641, "y": 1648, "z": -13777, "angle": 0, "do": [{ "chat": true, "chance": 15 }, { "mob": "THRONE", "seconds": [ 120, 300 ], "otherwise": "S_SIT" }] },
+      { "from": "07:30", "to": "12:30", "x": 14678, "y": 1642, "z": -13418, "angle": 0, "do": [
+          { "mob": "STOVE", "seconds": [ 40, 70 ], "otherwise": "S_WASH" },
+          { "say": [ "Jeszcze trochę soli...", "Zupa sama się nie ugotuje.", "Kto znowu podjadał mięso?", "Niedługo będzie gotowe!" ], "chance": 35 },
+          { "animation": [ "T_PLUNDER" ], "seconds": [ 4 ], "at": { "x": 14121, "y": 1642, "z": -13403, "angle": 333 } },
+          { "animation": [ "T_PLUNDER" ], "seconds": [ 4 ], "at": { "x": 14547, "y": 1642, "z": -14239, "angle": 153 } }
+        ] },
+      { "from": "12:30", "to": "13:00", "x": 14641, "y": 1648, "z": -13777, "angle": 0, "do": [{ "chat": true, "chance": 15 }, { "mob": "THRONE", "seconds": [ 120, 300 ], "otherwise": "S_SIT" }] },
+      { "from": "13:00", "to": "15:30", "x": 15796, "y": 1885, "z": -16580, "angle": 0, "do": [
+          { "animation": [ "T_PLUNDER" ], "seconds": [ 4 ], "at": { "x": 15796, "y": 1885, "z": -16580, "angle": 36 } },
+          { "animation": [ "T_PLUNDER" ], "seconds": [ 4 ], "at": { "x": 15636, "y": 1885, "z": -16874, "angle": 209 } },
+          { "animation": [ "T_PLUNDER" ], "seconds": [ 4 ], "at": { "x": 15469, "y": 1885, "z": -17036, "angle": 226 } },
+          { "say": [ "To się nada do zupy.", "Ładnie obrodziło w tym roku." ], "chance": 50 },
+          { "wait": [ 3, 7 ] }
+        ] },
+      { "from": "15:30", "to": "18:30", "x": 14678, "y": 1642, "z": -13418, "angle": 0, "do": [
+          { "mob": "STOVE", "seconds": [ 40, 70 ], "otherwise": "S_WASH" },
+          { "say": [ "Jeszcze trochę soli...", "Zupa sama się nie ugotuje.", "Kto znowu podjadał mięso?", "Niedługo będzie gotowe!" ], "chance": 35 },
+          { "animation": [ "T_PLUNDER" ], "seconds": [ 4 ], "at": { "x": 14121, "y": 1642, "z": -13403, "angle": 333 } },
+          { "animation": [ "T_PLUNDER" ], "seconds": [ 4 ], "at": { "x": 14547, "y": 1642, "z": -14239, "angle": 153 } }
+        ] },
+      { "from": "18:30", "to": "19:00", "x": 14641, "y": 1648, "z": -13777, "angle": 0, "do": [{ "chat": true, "chance": 15 }, { "mob": "THRONE", "seconds": [ 120, 300 ], "otherwise": "S_SIT" }] },
+      { "from": "19:00", "to": "21:30", "x": 13530, "y": 1754, "z": -15703, "angle": 37, "do": [
+          { "pose": "S_LGUARD", "seconds": [ 60, 120 ] },
+          { "animation": [ "T_DIALOGGESTURE_01", "T_DIALOGGESTURE_05", "T_YES", "T_DONTKNOW" ], "seconds": [ 3 ] },
+          { "chat": true, "chance": 40 },
+          { "pose": "S_SIT", "seconds": [ 180, 300 ], "at": { "x": 15780, "y": 1955, "z": -14430, "angle": 37 } },
+          { "chat": true, "chance": 40, "at": { "x": 15780, "y": 1955, "z": -14430, "angle": 37 } }
+        ] },
+      { "from": "21:30", "to": "05:00", "x": 14222, "y": 1648, "z": -13778, "angle": 0, "do": [{ "mob": "BEDHIGH", "seconds": [ 3600, 3600 ], "otherwise": "S_SLEEPGROUND" }] }
+    ]
+  }
+}

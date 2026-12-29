@@ -1,0 +1,17 @@
+{
+  // Does not stand in the world. Placed with the mob tool under F4 (life.json, "packs") or with the command /spawn molerat.
+  "$schema": "../npc.schema.json",
+  "name": "Kretoszczur",
+  "label": "Kretoszczur",
+  "faction": "FAC_PREDATORS",
+  "beast": "MOLERAT",
+  "placed": false,
+  "health": 50,
+  "strength": 14,
+  "skill": 0,
+  "fight": "Fists",
+  "attackRange": 160,
+  "sightRadius": 2200,
+  "behaviors": [{ "block": "NPC_AI_MOB_TERRITORIAL" }],
+  "day": [{ "from": "00:00", "to": "24:00", "x": 9000, "y": 1475, "z": -23000, "angle": 0 }]
+}

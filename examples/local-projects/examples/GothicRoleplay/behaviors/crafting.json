@@ -1,0 +1,208 @@
+{
+  // Crafting: stations and recipes. Fields: docs/crafting.md. Saving the file works at once, without a restart.
+  // A recipe is taught by an item with the effect "recipe" (at the bottom). Without it the player makes nothing at a station.
+
+  // "loop" is the work; its time is the "seconds" of the recipe.
+  "animations": {
+    "ANI_ANVIL": {
+      "hand": "Right",
+      "start": [{ "ani": "T_BSANVIL_STAND_2_S0", "ms": 120 }, { "ani": "T_BSANVIL_S0_2_S1", "ms": 240 }],
+      "loop": { "ani": "S_BSANVIL_S1", "ms": 5000 },
+      "end": [{ "ani": "T_BSANVIL_S1_2_S0", "ms": 240 }, { "ani": "T_BSANVIL_S0_2_STAND", "ms": 120 }]
+    },
+    "ANI_FORGE": {
+      "hand": "Right",
+      "start": [{ "ani": "T_BSFIRE_STAND_2_S0", "ms": 120 }, { "ani": "T_BSFIRE_S0_2_S1", "ms": 1360 }],
+      "loop": { "ani": "S_BSFIRE_S1", "ms": 5000 },
+      "end": [{ "ani": "T_BSFIRE_S1_2_S0", "ms": 1360 }, { "ani": "T_BSFIRE_S0_2_STAND", "ms": 120 }]
+    },
+    "ANI_GRINDSTONE": {
+      "hand": "Right",
+      "start": [{ "ani": "T_BSSHARP_STAND_2_S0", "ms": 120 }, { "ani": "T_BSSHARP_S0_2_S1", "ms": 440 }],
+      "loop": { "ani": "S_BSSHARP_S1", "ms": 5000 },
+      "end": [{ "ani": "T_BSSHARP_S1_2_S0", "ms": 440 }, { "ani": "T_BSSHARP_S0_2_STAND", "ms": 120 }]
+    },
+    "ANI_ALCHEMY": {
+      "hand": "Left",
+      "start": [{ "ani": "T_LAB_STAND_2_S0", "ms": 240 }, { "ani": "T_LAB_S0_2_S1", "ms": 1440 }],
+      "loop": { "ani": "S_LAB_S1", "ms": 5000 },
+      "end": [{ "ani": "T_LAB_S1_2_S0", "ms": 1440 }, { "ani": "T_LAB_S0_2_STAND", "ms": 240 }]
+    },
+    "ANI_STOVE": {
+      "hand": "Right",
+      "start": [{ "ani": "T_STOVE_STAND_2_S0", "ms": 240 }, { "ani": "T_STOVE_S0_2_S1", "ms": 840 }],
+      "loop": { "ani": "S_STOVE_S1", "ms": 5000 },
+      "end": [{ "ani": "T_STOVE_S1_2_S0", "ms": 840 }, { "ani": "T_STOVE_S0_2_STAND", "ms": 240 }]
+    },
+    "ANI_PAN": {
+      "hand": "Right",
+      "start": [{ "ani": "T_PAN_STAND_2_S0", "ms": 240 }, { "ani": "T_PAN_S0_2_S1", "ms": 840 }],
+      "loop": { "ani": "S_PAN_S1", "ms": 5000 },
+      "end": [{ "ani": "T_PAN_S1_2_S0", "ms": 840 }, { "ani": "T_PAN_S0_2_STAND", "ms": 240 }]
+    },
+    "ANI_CAULDRON": {
+      "hand": "Right",
+      "start": [{ "ani": "T_CAULDRON_STAND_2_S0", "ms": 1200 }],
+      "loop": { "ani": "S_CAULDRON_S1", "ms": 5000 },
+      "end": [{ "ani": "T_CAULDRON_S0_2_STAND", "ms": 1200 }]
+    },
+    // The full transition of the game to grinding takes 13 seconds, so the work starts right from the loop.
+    "ANI_MORTAR": {
+      "hand": "Right",
+      "start": [{ "ani": "T_HERB_STAND_2_S0", "ms": 600 }],
+      "loop": { "ani": "S_HERB_S1", "ms": 5000 },
+      "end": [{ "ani": "T_HERB_S0_2_STAND", "ms": 600 }]
+    },
+    "ANI_SAW": {
+      "hand": "None",
+      "start": [{ "ani": "T_BAUMSAEGE_STAND_2_S0", "ms": 240 }, { "ani": "T_BAUMSAEGE_S0_2_S1", "ms": 600 }],
+      "loop": { "ani": "S_BAUMSAEGE_S1", "ms": 5000 },
+      "end": [{ "ani": "T_BAUMSAEGE_S1_2_S0", "ms": 600 }, { "ani": "T_BAUMSAEGE_S0_2_STAND", "ms": 240 }]
+    },
+    "ANI_READ": {
+      "hand": "Left",
+      "start": [{ "ani": "T_MAP_STAND_2_S0", "ms": 960 }],
+      "loop": { "ani": "S_MAP_S0", "ms": 3000 },
+      "end": [{ "ani": "T_MAP_S0_2_STAND", "ms": 960 }]
+    }
+  },
+
+  // "schemes": the beginning of a model name from the game (BSANVIL_OC.MDS → BSANVIL). Stations beyond this list are handled by the game.
+  "stations": {
+    "STATION_ANVIL": { "name": "Kowadło", "schemes": ["BSANVIL"], "animation": "ANI_ANVIL", "tool": "ITMI_HAMMER" },
+    "STATION_FORGE": { "name": "Palenisko kowalskie", "schemes": ["BSFIRE"], "animation": "ANI_FORGE", "tool": "ITMISWORDRAWHOT" },
+    "STATION_GRINDSTONE": { "name": "Kamień szlifierski", "schemes": ["BSSHARP"], "animation": "ANI_GRINDSTONE", "tool": "ITMISWORDBLADE" },
+    "STATION_ALCHEMY": { "name": "Stół alchemiczny", "schemes": ["LAB"], "animation": "ANI_ALCHEMY", "tool": "ITMI_FLASK" },
+    "STATION_MORTAR": { "name": "Moździerz", "schemes": ["HERB"], "animation": "ANI_MORTAR", "tool": "ITMI_STOMPER" },
+    "STATION_KITCHEN": { "name": "Kuchnia", "schemes": ["STOVE", "PAN", "BARBQ"], "animation": "ANI_STOVE", "tool": "ITMI_SCOOP" },
+    "STATION_CAULDRON": { "name": "Kocioł", "schemes": ["CAULDRON"], "animation": "ANI_CAULDRON", "tool": "ITMI_SCOOP" },
+    // The game has no such station. It stands where life.json has a place with it.
+    "STATION_CAMPFIRE": { "name": "Ognisko", "animation": "ANI_PAN", "tool": "ITMI_PAN" },
+    "STATION_SAW": { "name": "Tartak", "schemes": ["BAUMSAEGE"], "animation": "ANI_SAW" }
+  },
+
+  "recipes": {
+    // Smithing: first hot steel from the hearth, then the anvil, and a better weapon also needs the grindstone
+    "RECIPE_HOT_STEEL": { "name": "Rozgrzana stal", "station": "STATION_FORGE", "item": "ITMISWORDRAWHOT", "needs": { "ITMISWORDRAW": 1, "ITMI_COAL": 1 }, "seconds": 5 },
+    "RECIPE_DAGGER": { "name": "Sztylet", "station": "STATION_ANVIL", "item": "ITMW_1H_VLK_DAGGER", "needs": { "ITMISWORDRAWHOT": 1 }, "seconds": 6 },
+    "RECIPE_SHORT_SWORD": { "name": "Krótki miecz", "station": "STATION_ANVIL", "item": "ITMW_SHORTSWORD3", "needs": { "ITMISWORDRAWHOT": 2 }, "seconds": 10, "requires": { "Strength": 10 } },
+    "RECIPE_SWORD": { "name": "Miecz", "station": "STATION_ANVIL", "item": "ITMW_1H_COMMON_01", "needs": { "ITMISWORDRAWHOT": 3, "ITMI_PITCH": 1 }, "seconds": 14, "requires": { "Strength": 20 } },
+    "RECIPE_BLADE": { "name": "Ostrze", "station": "STATION_ANVIL", "item": "ITMISWORDBLADE", "needs": { "ITMISWORDRAWHOT": 2 }, "seconds": 8 },
+    "RECIPE_GOOD_SWORD": { "name": "Dobry krótki miecz", "station": "STATION_GRINDSTONE", "item": "ITMW_SHORTSWORD5", "needs": { "ITMISWORDBLADE": 1, "ITMI_QUARTZ": 1, "ITMI_PITCH": 1 }, "seconds": 12, "requires": { "Strength": 20 } },
+
+    // Alchemy
+    "RECIPE_HEALING_01": { "name": "Esencja lecznicza", "station": "STATION_ALCHEMY", "item": "ITPO_HEALTH_01", "needs": { "ITMI_FLASK": 1, "ITPL_HEALTH_HERB_01": 2 }, "seconds": 6 },
+    "RECIPE_HEALING_02": { "name": "Ekstrakt leczniczy", "station": "STATION_ALCHEMY", "item": "ITPO_HEALTH_02", "needs": { "ITMI_FLASK": 1, "ITPL_HEALTH_HERB_02": 2 }, "seconds": 8 },
+    "RECIPE_HEALING_FULL": { "name": "Pełnia życia", "station": "STATION_ALCHEMY", "item": "ITPO_HEALTH_ADDON_04", "needs": { "ITMI_FLASK": 1, "ITPO_HEALTH_03": 3 }, "seconds": 12 },
+    "RECIPE_MANA_01": { "name": "Esencja many", "station": "STATION_ALCHEMY", "item": "ITPO_MANA_01", "needs": { "ITMI_FLASK": 1, "ITPL_MANA_HERB_01": 2 }, "seconds": 6 },
+    "RECIPE_MANA_FULL": { "name": "Pełnia many", "station": "STATION_ALCHEMY", "item": "ITPO_MANA_ADDON_04", "needs": { "ITMI_FLASK": 1, "ITPO_MANA_03": 3 }, "seconds": 12 },
+    "RECIPE_SPEED": { "name": "Mikstura szybkości", "station": "STATION_ALCHEMY", "item": "ITPO_SPEED", "needs": { "ITMI_FLASK": 1, "ITPL_SPEED_HERB_01": 1, "ITPL_TEMP_HERB": 1 }, "seconds": 10 },
+    "RECIPE_JOINT": { "name": "Zielony nowicjusz", "station": "STATION_MORTAR", "item": "ITMI_ADDON_JOINT_01", "needs": { "ITPL_SWAMPHERB": 2 }, "seconds": 6 },
+
+    // Kitchen
+    "RECIPE_FRIED_MEAT": { "name": "Smażone mięso", "station": "STATION_KITCHEN", "item": "ITFOMUTTON", "needs": { "ITFOMUTTONRAW": 1 }, "seconds": 4 },
+    // Taught by Maleth with his mission (dialogues.json, DIA_MALETH_SUPPER_YES).
+    "RECIPE_ROASTED_MEAT": { "name": "Mięso z ogniska", "station": "STATION_CAMPFIRE", "item": "ITFOMUTTON", "needs": { "ITFOMUTTONRAW": 1 }, "seconds": 5 },
+    "RECIPE_STEW": { "name": "Gulasz", "station": "STATION_CAULDRON", "item": "ITFO_STEW", "needs": { "ITFOMUTTONRAW": 1, "ITPL_BEET": 1, "ITFO_WATER": 1 }, "seconds": 8 },
+    "RECIPE_FISH_SOUP": { "name": "Zupa rybna", "station": "STATION_CAULDRON", "item": "ITFO_FISHSOUP", "needs": { "ITFO_FISH": 1, "ITFO_WATER": 1 }, "seconds": 8 },
+
+    // Hunting
+    "RECIPE_ARROWS": { "name": "Strzały", "station": "STATION_SAW", "item": "ITRW_ARROW", "amount": 20, "needs": { "ITAT_GOBLINBONE": 1, "ITAT_WING": 1 }, "seconds": 8 },
+    // Taught only by masters (dialogues.json, DIA_HARAD_TEACH_..., DIA_BOSPER_TEACH_..., DIA_CONSTANTINO_TEACH_...).
+    "RECIPE_LONG_SWORD": {
+      "name": "Długi miecz",
+      "station": "STATION_GRINDSTONE",
+      "item": "ITMW_SCHWERT2",
+      "needs": { "ITMISWORDBLADE": 2, "ITMI_QUARTZ": 1, "ITMI_PITCH": 1 },
+      "seconds": 14,
+      "requires": { "Strength": 30 }
+    },
+    "RECIPE_RAPIER": {
+      "name": "Rapier mistrza",
+      "station": "STATION_GRINDSTONE",
+      "item": "ITMW_MEISTERDEGEN",
+      "needs": { "ITMISWORDBLADE": 2, "ITMI_NUGGET": 1, "ITMI_QUARTZ": 2 },
+      "seconds": 18,
+      "requires": { "Dexterity": 35 }
+    },
+    "RECIPE_ORE_SWORD": {
+      "name": "Miecz z domieszką rudy",
+      "station": "STATION_GRINDSTONE",
+      "item": "ITMW_SCHWERT4",
+      "needs": { "ITMISWORDBLADE": 3, "ITMI_NUGGET": 2, "ITMI_PITCH": 2 },
+      "seconds": 22,
+      "requires": { "Strength": 50 }
+    },
+    "RECIPE_LOCKPICKS": { "name": "Wytrychy", "station": "STATION_ANVIL", "item": "ITKE_LOCKPICK", "amount": 5, "needs": { "ITMISWORDRAWHOT": 1 }, "seconds": 6 },
+    "RECIPE_SHORT_BOW": {
+      "name": "Krótki łuk",
+      "station": "STATION_SAW",
+      "item": "ITRW_BOW_L_01",
+      "needs": { "ITMW_1H_BAU_MACE": 2, "ITAT_SHEEPFUR": 1, "ITMI_PITCH": 1 },
+      "seconds": 10
+    },
+    "RECIPE_HUNTING_BOW": {
+      "name": "Łuk myśliwski",
+      "station": "STATION_SAW",
+      "item": "ITRW_BOW_L_03",
+      "needs": { "ITMW_1H_BAU_MACE": 3, "ITAT_WOLFFUR": 3, "ITMI_PITCH": 2 },
+      "seconds": 14,
+      "requires": { "Dexterity": 20 }
+    },
+    "RECIPE_LONG_BOW": {
+      "name": "Długi łuk",
+      "station": "STATION_SAW",
+      "item": "ITRW_BOW_M_03",
+      "needs": { "ITMW_1H_BAU_MACE": 4, "ITAT_SHADOWFUR": 1, "ITMI_PITCH": 3 },
+      "seconds": 20,
+      "requires": { "Dexterity": 40 }
+    },
+    "RECIPE_HEALING_03": {
+      "name": "Eliksir leczniczy",
+      "station": "STATION_ALCHEMY",
+      "item": "ITPO_HEALTH_03",
+      "needs": { "ITMI_FLASK": 1, "ITPL_HEALTH_HERB_03": 2 },
+      "seconds": 10
+    },
+    "RECIPE_MANA_02": {
+      "name": "Ekstrakt many",
+      "station": "STATION_ALCHEMY",
+      "item": "ITPO_MANA_02",
+      "needs": { "ITMI_FLASK": 1, "ITPL_MANA_HERB_02": 2 },
+      "seconds": 8
+    },
+    "RECIPE_MANA_03": {
+      "name": "Eliksir many",
+      "station": "STATION_ALCHEMY",
+      "item": "ITPO_MANA_03",
+      "needs": { "ITMI_FLASK": 1, "ITPL_MANA_HERB_03": 2 },
+      "seconds": 10
+    },
+    "RECIPE_DEXTERITY": {
+      "name": "Eliksir zręczności",
+      "station": "STATION_ALCHEMY",
+      "item": "ITPO_PERM_DEX",
+      "needs": { "ITMI_FLASK": 1, "ITPL_DEX_HERB_01": 1, "ITPL_PERM_HERB": 1 },
+      "seconds": 16
+    }
+  },
+
+  // Recipes as items. The instance has to exist in the game, so these are letters of the original with our name ("name").
+  "items": {
+    "ITWR_ADDON_HINWEIS_01": { "name": "Podstawy kowalstwa", "animation": "ANI_READ", "effects": [{ "type": "recipe", "recipes": ["RECIPE_HOT_STEEL", "RECIPE_DAGGER"] }] },
+    "ITWR_ADDON_HINWEIS_02": { "name": "Plan: Krótki miecz", "animation": "ANI_READ", "effects": [{ "type": "recipe", "recipes": ["RECIPE_SHORT_SWORD"] }] },
+    "ITWR_ADDON_PIRATES_01": { "name": "Plan: Miecz", "animation": "ANI_READ", "effects": [{ "type": "recipe", "recipes": ["RECIPE_SWORD"] }] },
+    "ITWR_ADDON_WILLIAM_01": { "name": "Plan: Dobry krótki miecz", "animation": "ANI_READ", "effects": [{ "type": "recipe", "recipes": ["RECIPE_BLADE", "RECIPE_GOOD_SWORD"] }] },
+
+    "ITWR_ADDON_MCELIXIER_01": { "name": "Receptura: Esencja lecznicza", "animation": "ANI_READ", "effects": [{ "type": "recipe", "recipes": ["RECIPE_HEALING_01"] }] },
+    "ITWR_VINOSKELLERGEISTER_MIS": { "name": "Receptura: Ekstrakt leczniczy", "animation": "ANI_READ", "effects": [{ "type": "recipe", "recipes": ["RECIPE_HEALING_02"] }] },
+    "ITWR_ADDON_HEALTH_04": { "name": "Receptura: Pełnia życia", "animation": "ANI_READ", "effects": [{ "type": "recipe", "recipes": ["RECIPE_HEALING_FULL"] }] },
+    "ITWR_MANAREZEPT": { "name": "Receptura: Esencja many", "animation": "ANI_READ", "effects": [{ "type": "recipe", "recipes": ["RECIPE_MANA_01"] }] },
+    "ITWR_ADDON_MANA_04": { "name": "Receptura: Pełnia many", "animation": "ANI_READ", "effects": [{ "type": "recipe", "recipes": ["RECIPE_MANA_FULL"] }] },
+    "ITWR_ADDON_FRANCISABRECHNUNG_MIS": { "name": "Receptura: Mikstura szybkości", "animation": "ANI_READ", "effects": [{ "type": "recipe", "recipes": ["RECIPE_SPEED"] }] },
+    "ITWR_ADDON_JOINT_01": { "name": "Przepis: Zielony nowicjusz", "animation": "ANI_READ", "effects": [{ "type": "recipe", "recipes": ["RECIPE_JOINT"] }] },
+
+    "ITWR_USELAMPIDIOT_MIS": { "name": "Przepisy kucharskie", "animation": "ANI_READ", "effects": [{ "type": "recipe", "recipes": ["RECIPE_FRIED_MEAT", "RECIPE_STEW", "RECIPE_FISH_SOUP"] }] },
+    "ITWR_FORGEDSHIPLETTER_MIS": { "name": "Wyrób strzał", "animation": "ANI_READ", "effects": [{ "type": "recipe", "recipes": ["RECIPE_ARROWS"] }] }
+  }
+}

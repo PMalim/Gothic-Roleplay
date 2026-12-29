@@ -1,0 +1,23 @@
+{
+  // Does not stand in the world. Summoned by the command /spawn stonewolf.
+  "$schema": "../npc.schema.json",
+  "name": "Kamienny wilk",
+  "label": "Kamienny wilk",
+  "faction": "FAC_MONSTERS",
+  "beast": "LAB_STONEWOLF",
+  "placed": false,
+  "health": 180,
+  "strength": 30,
+  "skill": 0,
+  "fight": "Fists",
+  "attackRange": 170,
+  "sightRadius": 2200,
+  "behaviors": [
+    { "name": "odgryza się", "tree": "TREE_WOLF_RETALIATE" },
+    { "name": "atakuje intruza", "tree": "TREE_WOLF_DEFEND", "with": { "territory": 1200, "leash": 4500 } },
+    { "name": "pilnuje kuchni", "tree": "TREE_STONEWOLF_GUARD" }
+  ],
+  "day": [
+    { "from": "00:00", "to": "24:00", "x": 14340, "y": 1642, "z": -13430, "angle": 0 }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  // Does not stand in the world. Summoned by the command /spawn skolo.
+  "$schema": "../npc.schema.json",
+  "name": "Skolopendromorf",
+  "label": "Skolopendromorf",
+  "faction": "FAC_MONSTERS",
+  "beast": "LAB_SKOLO",
+  "placed": false,
+  "health": 120,
+  "strength": 22,
+  "skill": 0,
+  "fight": "Fists",
+  "attackRange": 215,
+  "sightRadius": 2200,
+  "behaviors": [
+    { "name": "odgryza się", "tree": "TREE_SKOLO_RETALIATE" },
+    { "name": "atakuje intruza", "tree": "TREE_SKOLO_DEFEND", "with": { "territory": 1200, "leash": 4500 } },
+    { "name": "pilnuje legowiska", "tree": "TREE_WEREWOLF_GUARD" }
+  ],
+  "day": [
+    { "from": "00:00", "to": "24:00", "x": 14340, "y": 1642, "z": -13430, "angle": 0 }
+  ]
+}

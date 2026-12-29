@@ -1,0 +1,280 @@
+{
+  // Animals: sheep (a flock, flight) and wolves (territory, hunting out of hunger, feeding on prey).
+  // Animations checked with the lists of models in data.xml: WOLF.MDS has T_STAND_2_EAT / S_EAT, T_STAND_2_SLEEP / S_SLEEP, T_WARN, R_HOWL;
+  // SHEEP.MDS only T_EAT and R_ROAM* (no sleep), and both move with animations of the fist mode (S_FISTRUNL / S_FISTWALKL).
+  "trees": {
+
+    "TREE_HORSE_REST": { "type": "Wait", "seconds": 2 },
+
+    "TREE_STONEWOLF_GUARD": {
+      "type": "Sequence",
+      "children": [
+        { "type": "MoveTo", "target": "home", "walk": true, "distance": 75, "timeout": 45 },
+        { "type": "Wait", "seconds": 3 }
+      ]
+    },
+
+    "TREE_WEREWOLF_GUARD": {
+      "type": "Sequence",
+      "children": [
+        { "type": "MoveTo", "target": "home", "walk": true, "distance": 75, "timeout": 45 },
+        { "type": "Wait", "seconds": [3, 5] },
+        { "type": "Succeeder", "child": { "type": "Cooldown", "seconds": 22,
+          "child": { "type": "Gesture", "name": "zjada resztki przy kuchni", "anim": ["T_EAT"], "seconds": 3.12 }
+        } }
+      ]
+    },
+
+    // The Ripper. Every strike goes through npcAttackMelee. When the victim leaves the reach, the series breaks off.
+    "TREE_WEREWOLF_MELEE": {
+      "type": "Sequence", "abort": "Self",
+      "children": [
+        { "type": "Compare", "key": "$target", "op": "exists" },
+        { "type": "DrawWeapon" },
+        { "type": "Selector", "children": [
+          { "type": "Sequence", "children": [
+            { "type": "InRange", "target": "$target" },
+            { "type": "Face", "target": "$target" },
+            { "type": "Attack", "target": "$target", "swing": "Forward" },
+            { "type": "Succeeder", "child": { "type": "Chance", "p": 0.45,
+              "child": { "type": "Sequence", "children": [
+                { "type": "Wait", "seconds": 0.18 },
+                { "type": "InRange", "target": "$target" },
+                { "type": "Face", "target": "$target" },
+                { "type": "Attack", "target": "$target", "swing": "Forward" }
+              ] }
+            } },
+            { "type": "Wait", "seconds": [0.3, 0.47] },
+            { "type": "Succeeder", "child": { "type": "Chance", "p": 0.42,
+              "child": { "type": "Cooldown", "seconds": 4,
+                "child": { "type": "Gesture", "name": "unik", "anim": ["T_FISTJUMPB", "T_LAB_DODGEL", "T_LAB_DODGER"], "seconds": 1.08 }
+              }
+            } }
+          ] },
+          { "type": "Sequence", "name": "krótkie podejście", "children": [
+            { "type": "InRange", "target": "$target", "distance": 285 },
+            { "type": "Chase", "target": "$target", "distance": 155 }
+          ] },
+          { "type": "Sequence", "name": "skok z rozbiegu i przewrót", "children": [
+            { "type": "Chase", "target": "$target", "distance": 395 },
+            { "type": "InRange", "target": "$target", "distance": 465 },
+            { "type": "Attack", "target": "$target", "swing": "Run", "timeout": 3 },
+            { "type": "Wait", "seconds": 0.23 }
+          ] }
+        ] }
+      ]
+    },
+
+    "TREE_WEREWOLF_RETALIATE": {
+      // Attacked: strikes back no matter how far from the den.
+      "type": "Sequence", "abort": "Self",
+      "children": [
+        { "type": "Compare", "name": "zaatakowany", "key": "attacker", "op": "exists" },
+        { "type": "Use", "tree": "TREE_WEREWOLF_MELEE", "with": { "target": "attacker" } }
+      ]
+    },
+
+    "TREE_WEREWOLF_DEFEND": {
+      // A stranger entered the territory ($territory cm from the wolf) and the wolf is no further than $leash from its den.
+      "type": "Sequence", "abort": "Self",
+      "children": [
+        { "type": "Compare", "name": "wróg", "key": "enemy", "op": "exists" },
+        { "type": "Compare", "name": "na terytorium", "key": "enemy.distance", "op": "<=", "value": "$territory" },
+        { "type": "InRange", "name": "blisko legowiska", "target": "home", "distance": "$leash" },
+        { "type": "Succeeder", "child": { "type": "Cooldown", "seconds": 15, "child": { "type": "Gesture", "anim": ["T_WARN"], "seconds": 2.05 } } },
+        { "type": "Use", "tree": "TREE_WEREWOLF_MELEE", "with": { "target": "enemy" } }
+      ]
+    },
+
+    "TREE_SHEEP_FLEE": {
+      "type": "Sequence", "abort": "Self",
+      "children": [
+        { "type": "Compare", "name": "zagrożenie", "key": "threat", "op": "exists" },
+        { "type": "Compare", "name": "blisko", "key": "threat.distance", "op": "<=", "value": 1300 },
+        { "type": "Flee", "from": "threat", "distance": 2200, "timeout": 8 }
+      ]
+    },
+
+    // The player who took it along (docs/zwierzeta.md). It runs only when it stays behind.
+    "TREE_SHEEP_FOLLOW": {
+      "type": "Sequence", "abort": "Self",
+      "children": [
+        { "type": "Compare", "name": "ktoś ją prowadzi", "key": "herder", "op": "exists" },
+        { "type": "Selector", "children": [
+          { "type": "Sequence", "name": "stoi przy nim", "children": [
+            { "type": "InRange", "target": "herder", "distance": 280 },
+            { "type": "Wait", "seconds": 0.7 }
+          ] },
+          { "type": "Sequence", "name": "idzie", "children": [
+            { "type": "InRange", "target": "herder", "distance": 550 },
+            { "type": "Chase", "target": "herder", "distance": 200, "walk": true, "timeout": 5 }
+          ] },
+          { "type": "Chase", "name": "dogania", "target": "herder", "distance": 220, "timeout": 12 },
+          { "type": "Wait", "seconds": 1 }
+        ] }
+      ]
+    },
+
+    "TREE_SHEEP_LIFE": {
+      "type": "UtilitySelector", "interval": 4, "margin": 0.1,
+      "children": [
+        // The model of a sheep (SHEEP.MDS) has no animation of sleep nor a loop of eating, only T_EAT; a sleeping sheep just stands.
+        { "type": "Option", "name": "śpi", "weight": 1.0, "considerations": ["has:asleep"],
+          "child": { "type": "Satisfy", "need": "fatigue", "rate": 0.004, "until": -1, "child": { "type": "Wait", "seconds": [120, 240] } } },
+        { "type": "Option", "name": "pasie się", "weight": 0.9,
+          "considerations": [{ "source": "need:hunger", "curve": "linear", "slope": 0.8, "offset": 0.2 }],
+          "child": {
+            "type": "Sequence",
+            "children": [
+              { "type": "Wander", "around": "home", "radius": 600, "walk": true, "timeout": 15 },
+              { "type": "Satisfy", "need": "hunger", "rate": 0.02, "until": 0.05,
+                "child": { "type": "Repeat", "count": 5, "child": { "type": "Gesture", "anim": ["T_EAT"], "seconds": 4 } } }
+            ]
+          } },
+        { "type": "Option", "name": "trzyma się stada", "weight": 0.6, "considerations": ["const:0.7"],
+          "child": {
+            "type": "Selector",
+            "children": [
+              {
+                "type": "Sequence", "name": "do stada",
+                "children": [
+                  { "type": "Compare", "name": "daleko od stada", "key": "friend.distance", "op": ">", "value": 700 },
+                  { "type": "MoveTo", "target": "friend", "walk": true, "distance": 300, "route": false, "timeout": 20 }
+                ]
+              },
+              {
+                "type": "Sequence", "name": "stoi",
+                "children": [
+                  { "type": "Wander", "around": "here", "radius": 250, "walk": true, "timeout": 10 },
+                  { "type": "Wait", "seconds": [4, 10] }
+                ]
+              }
+            ]
+          } },
+        { "type": "Option", "name": "stoi", "weight": 0.25, "child": { "type": "Wait", "seconds": [4, 9] } }
+      ]
+    },
+
+    // Both wolves deal damage through npcAttackMelee. The engine picks the move from the MDS.
+    // In a leap the muzzle covers about 90 cm to the frame of the bite.
+    "TREE_WOLF_MELEE": {
+      "type": "Sequence", "abort": "Self",
+      "children": [
+        { "type": "Compare", "key": "$target", "op": "exists" },
+        { "type": "DrawWeapon" },
+        {
+          "type": "Selector",
+          "children": [
+            {
+              "type": "Sequence", "name": "ugryzienie",
+              "children": [
+                { "type": "InRange", "target": "$target" },
+                { "type": "Face", "target": "$target" },
+                { "type": "Attack", "target": "$target", "swing": "Forward" },
+                // Separate the end of the attack from the jump back and leave time to land before the chase.
+                { "type": "Succeeder", "child": { "type": "Chance", "p": 0.4,
+                  "child": { "type": "Sequence", "children": [
+                    { "type": "Wait", "seconds": 0.18 },
+                    { "type": "Gesture", "anim": ["T_FISTJUMPB"], "seconds": 0.96 }
+                  ] } } }
+              ]
+            },
+            {
+              "type": "Sequence", "name": "atak z wyskoku",
+              "children": [
+                { "type": "InRange", "target": "$target", "distance": 255 },
+                { "type": "Face", "target": "$target" },
+                { "type": "Attack", "target": "$target", "swing": "Run" }
+              ]
+            },
+            { "type": "Chase", "target": "$target", "distance": 225 }
+          ]
+        }
+      ]
+    },
+
+    "TREE_WOLF_RETALIATE": {
+      // Attacked: strikes back no matter how far from the den.
+      "type": "Sequence", "abort": "Self",
+      "children": [
+        { "type": "Compare", "name": "zaatakowany", "key": "attacker", "op": "exists" },
+        { "type": "Use", "tree": "TREE_WOLF_MELEE", "with": { "target": "attacker" } }
+      ]
+    },
+
+    "TREE_WOLF_DEFEND": {
+      // A stranger entered the territory ($territory cm from the wolf) and the wolf is no further than $leash from its den.
+      "type": "Sequence", "abort": "Self",
+      "children": [
+        { "type": "Compare", "name": "wróg", "key": "enemy", "op": "exists" },
+        { "type": "Compare", "name": "na terytorium", "key": "enemy.distance", "op": "<=", "value": "$territory" },
+        { "type": "InRange", "name": "blisko legowiska", "target": "home", "distance": "$leash" },
+        { "type": "Succeeder", "child": { "type": "Cooldown", "seconds": 15, "child": { "type": "Gesture", "anim": ["T_WARN"], "seconds": 2.4 } } },
+        { "type": "Use", "tree": "TREE_WOLF_MELEE", "with": { "target": "enemy" } }
+      ]
+    },
+
+    "TREE_WOLF_HUNT": {
+      "type": "Sequence", "abort": "Self",
+      "children": [
+        { "type": "Compare", "name": "ofiara", "key": "prey", "op": "exists" },
+        { "type": "Compare", "name": "głodny", "key": "need.hunger", "op": ">=", "value": 0.5 },
+        { "type": "Use", "tree": "TREE_WOLF_MELEE", "with": { "target": "prey" } }
+      ]
+    },
+
+    "TREE_WOLF_FEED": {
+      "type": "Sequence",
+      "children": [
+        { "type": "Compare", "name": "upolował", "key": "kill", "op": "exists" },
+        { "type": "MoveTo", "target": "bb:kill", "distance": 120, "route": false, "timeout": 20 },
+        { "type": "Satisfy", "need": "hunger", "rate": 0.03, "until": 0,
+          "child": { "type": "Animate", "enter": "T_STAND_2_EAT", "loop": "S_EAT", "exit": "T_EAT_2_STAND", "seconds": [15, 30] } },
+        { "type": "SetValue", "key": "kill", "value": null }
+      ]
+    },
+
+    "TREE_WOLF_LIFE": {
+      "type": "UtilitySelector", "interval": 4, "margin": 0.1,
+      "children": [
+        { "type": "Option", "name": "śpi w legowisku", "weight": 1.0, "considerations": ["has:asleep"],
+          "child": {
+            "type": "Sequence",
+            "children": [
+              { "type": "MoveTo", "target": "home", "walk": true, "distance": 300, "timeout": 90 },
+              { "type": "Satisfy", "need": "fatigue", "rate": 0.003, "until": -1,
+                "child": { "type": "Animate", "enter": "T_STAND_2_SLEEP", "loop": "S_SLEEP", "exit": "T_SLEEP_2_STAND", "seconds": [120, 300] } }
+            ]
+          } },
+        { "type": "Option", "name": "szuka ofiary", "weight": 0.9,
+          "considerations": [{ "source": "need:hunger", "curve": "step", "threshold": 0.55 }],
+          "child": {
+            "type": "Sequence",
+            "children": [
+              { "type": "MoveTo", "target": "at:PLACE_PASTURE", "walk": true, "distance": 900, "timeout": 120 },
+              { "type": "Wander", "around": "at:PLACE_PASTURE", "radius": 900, "walk": true, "timeout": 20 },
+              { "type": "Wait", "seconds": [2, 5] }
+            ]
+          } },
+        { "type": "Option", "name": "krąży", "weight": 0.5,
+          "considerations": ["const:0.9"],
+          "child": {
+            "type": "Sequence",
+            "children": [
+              { "type": "Wander", "around": "home", "radius": 1500, "walk": true, "timeout": 20 },
+              { "type": "Wait", "seconds": [3, 8] },
+              { "type": "Succeeder", "child": { "type": "Chance", "p": 0.25, "child": { "type": "Gesture", "anim": ["R_HOWL", "R_GROWL", "R_SCRATCH", "T_LOOK"], "seconds": 2.5 } } }
+            ]
+          } },
+        { "type": "Option", "name": "odpoczywa", "weight": 0.35,
+          "child": {
+            "type": "Sequence",
+            "children": [
+              { "type": "MoveTo", "target": "home", "walk": true, "distance": 500, "timeout": 60 },
+              { "type": "Wait", "seconds": [6, 14] }
+            ]
+          } }
+      ]
+    }
+  }
+}

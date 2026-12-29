@@ -1,0 +1,20 @@
+{
+  // Does not stand in the world. Comes with a raid (life.json, "raids").
+  "$schema": "../npc.schema.json",
+  "name": "Zbir",
+  "label": "Bandyta",
+  "faction": "FAC_BANDITS",
+  "profession": "BDT",
+  "placed": false,
+  "behaviors": [{ "block": "NPC_AI_DEFEND" }, { "block": "NPC_AI_DAY" }],
+  "look": { "like": "BDT_1001_BANDIT_L" },
+  "armor": "ITAR_LEATHER_L",
+  "melee": "ITMW_1H_VLK_AXE",
+  "health": 120,
+  "strength": 25,
+  "skill": 20,
+  "sightRadius": 3000,
+  "day": [
+    { "from": "00:00", "to": "24:00", "x": 12075, "y": 1390, "z": -16184, "angle": 90, "do": [{ "pose": "S_HGUARD", "seconds": [60, 180] }] }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  // An example of an own character: look, day and goods. Her conversations are in dialogues.json (ids starting with DIA_MIRKA_) and her mission in missions.json.
+  // Copy the file under another name or use /create <id> <name> in the game. Fields: docs/dialogi-i-npc.md.
+  "$schema": "../npc.schema.json",
+  "name": "Mirka",
+  "label": "Zielarka",
+  "faction": "FAC_LOBART",
+  "profession": "BAU",
+  "behaviors": [
+    { "block": "NPC_AI_DEFEND" }, { "block": "NPC_AI_SHEATHE_WEAPON" }, { "block": "NPC_AI_CONVERSE" }, { "block": "NPC_AI_RESCUE" },
+    { "block": "NPC_AI_TALK" }, { "block": "NPC_AI_SHUN" }, { "block": "NPC_AI_WARN" }, { "block": "NPC_AI_GREET" }, { "block": "NPC_AI_DAY" }
+  ],
+  "look": { "like": "VLK_479_LUCY" },
+  "armor": "ITAR_BAUBABE_L",
+  "health": 160,
+  "strength": 20,
+  "skill": 10,
+
+  "day": [
+    { "from": "06:00", "to": "20:00", "x": 15240, "y": 1844, "z": -16482, "angle": 130, "do": [{ "pose": "S_LGUARD", "seconds": [ 40, 120 ] }] },
+    { "from": "20:00", "to": "23:30", "x": 15858, "y": 1955, "z": -14328, "angle": 200, "do": [{ "chat": true, "chance": 20 }, { "pose": "S_SIT", "seconds": [ 60, 180 ] }] },
+    { "from": "23:30", "to": "06:00", "x": 15771, "y": 1959, "z": -14198, "angle": 170, "do": [{ "mob": "BEDHIGH", "seconds": [ 3600, 3600 ], "otherwise": "S_SLEEPGROUND" }] }
+  ]
+}

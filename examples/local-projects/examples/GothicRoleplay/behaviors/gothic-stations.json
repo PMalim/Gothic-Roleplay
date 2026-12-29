@@ -1,0 +1,4435 @@
+{
+  "Stations": [
+    {
+      "Scheme": "INNOS",
+      "X": 29655,
+      "Y": 5924,
+      "Z": -14565,
+      "Model": "INNOS_BELIAR_ADDON_01.ASC"
+    },
+    {
+      "Scheme": "BOOK",
+      "X": 29734,
+      "Y": 6030,
+      "Z": -15048,
+      "Model": "BOOK_NW_CITY_CUPBOARD_01.ASC"
+    },
+    {
+      "Scheme": "BOOK",
+      "X": 29708,
+      "Y": 6034,
+      "Z": -15999,
+      "Model": "BOOK_NW_CITY_CUPBOARD_01.ASC"
+    },
+    {
+      "Scheme": "BOOK",
+      "X": 30429,
+      "Y": 6032,
+      "Z": -15730,
+      "Model": "BOOK_NW_CITY_CUPBOARD_01.ASC"
+    },
+    {
+      "Scheme": "BOOK",
+      "X": 29475,
+      "Y": 5279,
+      "Z": -15934,
+      "Model": "BOOK_NW_CITY_CUPBOARD_01.ASC"
+    },
+    {
+      "Scheme": "BOOK",
+      "X": 29307,
+      "Y": 5282,
+      "Z": -15363,
+      "Model": "BOOK_NW_CITY_CUPBOARD_01.ASC"
+    },
+    {
+      "Scheme": "RMAKER",
+      "X": 30540,
+      "Y": 5149,
+      "Z": -15813,
+      "Model": "RMAKER_1.MDS"
+    },
+    {
+      "Scheme": "LAB",
+      "X": 30593,
+      "Y": 5151,
+      "Z": -15496,
+      "Model": "LAB_PSI.ASC"
+    },
+    {
+      "Scheme": "STOVE",
+      "X": 29817,
+      "Y": 5148,
+      "Z": -14369,
+      "Model": "STOVE_NW_CITY_01.ASC"
+    },
+    {
+      "Scheme": "THRONE",
+      "X": 30128,
+      "Y": 5148,
+      "Z": -14812,
+      "Model": "THRONE_NW_CITY_01.ASC"
+    },
+    {
+      "Scheme": "CHAIR",
+      "X": 17700,
+      "Y": 3159,
+      "Z": -21339,
+      "Model": "CHAIR_NW_NORMAL_01.ASC"
+    },
+    {
+      "Scheme": "BOOK",
+      "X": 30101,
+      "Y": 6029,
+      "Z": -16010,
+      "Model": "BOOK_NW_CITY_CUPBOARD_01.ASC"
+    },
+    {
+      "Scheme": "BOOK",
+      "X": 29417,
+      "Y": 6031,
+      "Z": -15698,
+      "Model": "BOOK_NW_CITY_CUPBOARD_01.ASC"
+    },
+    {
+      "Scheme": "TOUCHPLATE",
+      "X": 82110,
+      "Y": 3675,
+      "Z": 29394,
+      "Model": "TOUCHPLATE_STONE.MDS"
+    },
+    {
+      "Scheme": "TOUCHPLATE",
+      "X": 82508,
+      "Y": 3463,
+      "Z": 23366,
+      "Model": "TOUCHPLATE_STONE.MDS"
+    },
+    {
+      "Scheme": "BARBQ",
+      "X": 83546,
+      "Y": 3488,
+      "Z": 28626,
+      "Model": "BARBQ_SCAV.MDS"
+    },
+    {
+      "Scheme": "RMAKER",
+      "X": 83889,
+      "Y": 3494,
+      "Z": 29012,
+      "Model": "RMAKER_1.MDS"
+    },
+    {
+      "Scheme": "LAB",
+      "X": 84002,
+      "Y": 3496,
+      "Z": 28771,
+      "Model": "LAB_PSI.ASC"
+    },
+    {
+      "Scheme": "INNOS",
+      "X": 70254,
+      "Y": 4359,
+      "Z": 22198,
+      "Model": "INNOS_NW_MISC_01.ASC"
+    },
+    {
+      "Scheme": "INNOS",
+      "X": 59333,
+      "Y": 3143,
+      "Z": 12065,
+      "Model": "INNOS_NW_MISC_01.ASC"
+    },
+    {
+      "Scheme": "INNOS",
+      "X": 59721,
+      "Y": 6836,
+      "Z": 40534,
+      "Model": "INNOS_NW_MISC_01.ASC"
+    },
+    {
+      "Scheme": "PAN",
+      "X": 80786,
+      "Y": 5008,
+      "Z": 26693,
+      "Model": "PAN_OC.MDS"
+    },
+    {
+      "Scheme": "BOOK",
+      "X": -10512,
+      "Y": 703,
+      "Z": -18938,
+      "Model": "BOOK_NW_CITY_CUPBOARD_01.ASC"
+    },
+    {
+      "Scheme": "THRONE",
+      "X": -9936,
+      "Y": 724,
+      "Z": -19640,
+      "Model": "THRONE_NW_CITY_01.ASC"
+    },
+    {
+      "Scheme": "CHAIR",
+      "X": -9620,
+      "Y": 194,
+      "Z": -18131,
+      "Model": "CHAIR_NW_NORMAL_01.ASC"
+    },
+    {
+      "Scheme": "CHAIR",
+      "X": -9487,
+      "Y": 193,
+      "Z": -17919,
+      "Model": "CHAIR_NW_NORMAL_01.ASC"
+    },
+    {
+      "Scheme": "CHAIR",
+      "X": -10055,
+      "Y": 194,
+      "Z": -17818,
+      "Model": "CHAIR_NW_NORMAL_01.ASC"
+    },
+    {
+      "Scheme": "CHAIR",
+      "X": -10335,
+      "Y": 194,
+      "Z": -17832,
+      "Model": "CHAIR_NW_NORMAL_01.ASC"
+    },
+    {
+      "Scheme": "CHAIR",
+      "X": -10521,
+      "Y": 195,
+      "Z": -17800,
+      "Model": "CHAIR_NW_NORMAL_01.ASC"
+    },
+    {
+      "Scheme": "CHAIR",
+      "X": -10801,
+      "Y": 199,
+      "Z": -17820,
+      "Model": "CHAIR_NW_NORMAL_01.ASC"
+    },
+    {
+      "Scheme": "CHAIR",
+      "X": -10207,
+      "Y": 194,
+      "Z": -18202,
+      "Model": "CHAIR_NW_NORMAL_01.ASC"
+    },
+    {
+      "Scheme": "CHAIR",
+      "X": -10517,
+      "Y": 194,
+      "Z": -18181,
+      "Model": "CHAIR_NW_NORMAL_01.ASC"
+    },
+    {
+      "Scheme": "STOVE",
+      "X": -10761,
+      "Y": 194,
+      "Z": -18241,
+      "Model": "STOVE_NW_CITY_01.ASC"
+    },
+    {
+      "Scheme": "CAULDRON",
+      "X": -10864,
+      "Y": 195,
+      "Z": -18102,
+      "Model": "CAULDRON_OC.ASC"
+    },
+    {
+      "Scheme": "BSSHARP",
+      "X": -10323,
+      "Y": -113,
+      "Z": -15201,
+      "Model": "BSSHARP_OC.MDS"
+    },
+    {
+      "Scheme": "BSFIRE",
+      "X": -10173,
+      "Y": -113,
+      "Z": -15619,
+      "Model": "BSFIRE_OC.MDS"
+    },
+    {
+      "Scheme": "BSCOOL",
+      "X": -9862,
+      "Y": -115,
+      "Z": -15591,
+      "Model": "BSCOOL_OC.MDS"
+    },
+    {
+      "Scheme": "BSANVIL",
+      "X": -9795,
+      "Y": -114,
+      "Z": -15165,
+      "Model": "BSANVIL_OC.MDS"
+    },
+    {
+      "Scheme": "BENCH",
+      "X": -10180,
+      "Y": 1034,
+      "Z": -19312,
+      "Model": "BENCH_3_OC.ASC"
+    },
+    {
+      "Scheme": "BENCH",
+      "X": -9649,
+      "Y": 462,
+      "Z": -12337,
+      "Model": "BENCH_3_OC.ASC"
+    },
+    {
+      "Scheme": "BENCH",
+      "X": -10235,
+      "Y": 462,
+      "Z": -12336,
+      "Model": "BENCH_3_OC.ASC"
+    },
+    {
+      "Scheme": "BENCH",
+      "X": -9212,
+      "Y": -114,
+      "Z": -13134,
+      "Model": "BENCH_3_OC.ASC"
+    },
+    {
+      "Scheme": "BENCH",
+      "X": -9107,
+      "Y": -114,
+      "Z": -15367,
+      "Model": "BENCH_3_OC.ASC"
+    },
+    {
+      "Scheme": "BENCH",
+      "X": -10776,
+      "Y": 390,
+      "Z": -16899,
+      "Model": "BENCH_3_OC.ASC"
+    },
+    {
+      "Scheme": "BENCH",
+      "X": -9426,
+      "Y": 392,
+      "Z": -16952,
+      "Model": "BENCH_3_OC.ASC"
+    },
+    {
+      "Scheme": "BENCH",
+      "X": -10852,
+      "Y": 401,
+      "Z": -16352,
+      "Model": "BENCH_3_OC.ASC"
+    },
+    {
+      "Scheme": "BENCH",
+      "X": -9288,
+      "Y": 390,
+      "Z": -16406,
+      "Model": "BENCH_3_OC.ASC"
+    },
+    {
+      "Scheme": "BOOK",
+      "X": -9651,
+      "Y": 19,
+      "Z": -17464,
+      "Model": "BOOK_NW_CITY_CUPBOARD_01.ASC"
+    },
+    {
+      "Scheme": "LAB",
+      "X": -9473,
+      "Y": -116,
+      "Z": -17488,
+      "Model": "LAB_PSI.ASC"
+    },
+    {
+      "Scheme": "RMAKER",
+      "X": -9266,
+      "Y": -115,
+      "Z": -17456,
+      "Model": "RMAKER_1.MDS"
+    },
+    {
+      "Scheme": "PAN",
+      "X": 37217,
+      "Y": 2938,
+      "Z": -24672,
+      "Model": "PAN_OC.MDS"
+    },
+    {
+      "Scheme": "BOOK",
+      "X": 47351,
+      "Y": 4367,
+      "Z": 18261,
+      "Model": "BOOK_NW_CITY_CUPBOARD_01.ASC"
+    },
+    {
+      "Scheme": "BOOK",
+      "X": 47905,
+      "Y": 4369,
+      "Z": 17284,
+      "Model": "BOOK_NW_CITY_CUPBOARD_01.ASC"
+    },
+    {
+      "Scheme": "THRONE",
+      "X": 48161,
+      "Y": 4991,
+      "Z": 21824,
+      "Model": "THRONE_NW_CITY_01.ASC"
+    },
+    {
+      "Scheme": "BENCH",
+      "X": 49306,
+      "Y": 4993,
+      "Z": 19740,
+      "Model": "BENCH_NW_CITY_01.ASC"
+    },
+    {
+      "Scheme": "BENCH",
+      "X": 49409,
+      "Y": 4993,
+      "Z": 19569,
+      "Model": "BENCH_NW_CITY_01.ASC"
+    },
+    {
+      "Scheme": "BENCH",
+      "X": 48957,
+      "Y": 4993,
+      "Z": 20294,
+      "Model": "BENCH_NW_CITY_01.ASC"
+    },
+    {
+      "Scheme": "BENCH",
+      "X": 49060,
+      "Y": 4993,
+      "Z": 20123,
+      "Model": "BENCH_NW_CITY_01.ASC"
+    },
+    {
+      "Scheme": "BENCH",
+      "X": 49489,
+      "Y": 4993,
+      "Z": 19851,
+      "Model": "BENCH_NW_CITY_01.ASC"
+    },
+    {
+      "Scheme": "BENCH",
+      "X": 49592,
+      "Y": 4993,
+      "Z": 19680,
+      "Model": "BENCH_NW_CITY_01.ASC"
+    },
+    {
+      "Scheme": "BENCH",
+      "X": 49695,
+      "Y": 4990,
+      "Z": 19972,
+      "Model": "BENCH_NW_CITY_01.ASC"
+    },
+    {
+      "Scheme": "BENCH",
+      "X": 49798,
+      "Y": 4990,
+      "Z": 19801,
+      "Model": "BENCH_NW_CITY_01.ASC"
+    },
+    {
+      "Scheme": "BENCH",
+      "X": 49904,
+      "Y": 4994,
+      "Z": 20095,
+      "Model": "BENCH_NW_CITY_01.ASC"
+    },
+    {
+      "Scheme": "BENCH",
+      "X": 50007,
+      "Y": 4994,
+      "Z": 19924,
+      "Model": "BENCH_NW_CITY_01.ASC"
+    },
+    {
+      "Scheme": "BENCH",
+      "X": 49150,
+      "Y": 4992,
+      "Z": 20411,
+      "Model": "BENCH_NW_CITY_01.ASC"
+    },
+    {
+      "Scheme": "BENCH",
+      "X": 49253,
+      "Y": 4992,
+      "Z": 20240,
+      "Model": "BENCH_NW_CITY_01.ASC"
+    },
+    {
+      "Scheme": "BENCH",
+      "X": 49355,
+      "Y": 4989,
+      "Z": 20536,
+      "Model": "BENCH_NW_CITY_01.ASC"
+    },
+    {
+      "Scheme": "BENCH",
+      "X": 49457,
+      "Y": 4989,
+      "Z": 20365,
+      "Model": "BENCH_NW_CITY_01.ASC"
+    },
+    {
+      "Scheme": "BENCH",
+      "X": 49568,
+      "Y": 4993,
+      "Z": 20662,
+      "Model": "BENCH_NW_CITY_01.ASC"
+    },
+    {
+      "Scheme": "BENCH",
+      "X": 49671,
+      "Y": 4993,
+      "Z": 20491,
+      "Model": "BENCH_NW_CITY_01.ASC"
+    },
+    {
+      "Scheme": "LAB",
+      "X": 50521,
+      "Y": 4243,
+      "Z": 18896,
+      "Model": "LAB_PSI.ASC"
+    },
+    {
+      "Scheme": "THRONE",
+      "X": 49948,
+      "Y": 4242,
+      "Z": 17583,
+      "Model": "THRONE_NW_CITY_01.ASC"
+    },
+    {
+      "Scheme": "THRONE",
+      "X": 49751,
+      "Y": 4242,
+      "Z": 17892,
+      "Model": "THRONE_NW_CITY_01.ASC"
+    },
+    {
+      "Scheme": "CHAIR",
+      "X": 50750,
+      "Y": 4243,
+      "Z": 18275,
+      "Model": "CHAIR_NW_NORMAL_01.ASC"
+    },
+    {
+      "Scheme": "BOOK",
+      "X": 45387,
+      "Y": 4992,
+      "Z": 20529,
+      "Model": "BOOK_BLUE.ASC"
+    },
+    {
+      "Scheme": "BOOK",
+      "X": 46099,
+      "Y": 4991,
+      "Z": 20717,
+      "Model": "BOOK_BLUE.ASC"
+    },
+    {
+      "Scheme": "BOOK",
+      "X": 46722,
+      "Y": 5125,
+      "Z": 19671,
+      "Model": "BOOK_NW_CITY_CUPBOARD_01.ASC"
+    },
+    {
+      "Scheme": "RMAKER",
+      "X": 46272,
+      "Y": 4985,
+      "Z": 19627,
+      "Model": "RMAKER_1.MDS"
+    },
+    {
+      "Scheme": "HERB",
+      "X": 48033,
+      "Y": 4987,
+      "Z": 16766,
+      "Model": "HERB_NW_MISC_01.ASC"
+    },
+    {
+      "Scheme": "HERB",
+      "X": 47394,
+      "Y": 4992,
+      "Z": 17491,
+      "Model": "HERB_NW_MISC_01.ASC"
+    },
+    {
+      "Scheme": "HERB",
+      "X": 47742,
+      "Y": 4990,
+      "Z": 17076,
+      "Model": "HERB_NW_MISC_01.ASC"
+    },
+    {
+      "Scheme": "INNOS",
+      "X": 46964,
+      "Y": 4991,
+      "Z": 21618,
+      "Model": "INNOS_NW_MISC_01.ASC"
+    },
+    {
+      "Scheme": "INNOS",
+      "X": 45754,
+      "Y": 4242,
+      "Z": 19983,
+      "Model": "INNOS_NW_MISC_01.ASC"
+    },
+    {
+      "Scheme": "LAB",
+      "X": 47688,
+      "Y": 4242,
+      "Z": 17494,
+      "Model": "LAB_PSI.ASC"
+    },
+    {
+      "Scheme": "LAB",
+      "X": 47408,
+      "Y": 4241,
+      "Z": 17971,
+      "Model": "LAB_PSI.ASC"
+    },
+    {
+      "Scheme": "THRONE",
+      "X": 50728,
+      "Y": 5039,
+      "Z": 20864,
+      "Model": "THRONE_BIG.ASC"
+    },
+    {
+      "Scheme": "THRONE",
+      "X": 50794,
+      "Y": 5042,
+      "Z": 21152,
+      "Model": "THRONE_BIG.ASC"
+    },
+    {
+      "Scheme": "THRONE",
+      "X": 51008,
+      "Y": 5043,
+      "Z": 20794,
+      "Model": "THRONE_BIG.ASC"
+    },
+    {
+      "Scheme": "INNOS",
+      "X": 38684,
+      "Y": 3196,
+      "Z": 2291,
+      "Model": "INNOS_NW_MISC_01.ASC"
+    },
+    {
+      "Scheme": "BOOK",
+      "X": 49453,
+      "Y": 4375,
+      "Z": 22587,
+      "Model": "BOOK_NW_CITY_CUPBOARD_01.ASC"
+    },
+    {
+      "Scheme": "BOOK",
+      "X": 50071,
+      "Y": 4376,
+      "Z": 21579,
+      "Model": "BOOK_NW_CITY_CUPBOARD_01.ASC"
+    },
+    {
+      "Scheme": "BOOK",
+      "X": 49101,
+      "Y": 4376,
+      "Z": 20999,
+      "Model": "BOOK_NW_CITY_CUPBOARD_01.ASC"
+    },
+    {
+      "Scheme": "BOOK",
+      "X": 48482,
+      "Y": 4375,
+      "Z": 22020,
+      "Model": "BOOK_NW_CITY_CUPBOARD_01.ASC"
+    },
+    {
+      "Scheme": "LAB",
+      "X": 48117,
+      "Y": 4241,
+      "Z": 21780,
+      "Model": "LAB_PSI.ASC"
+    },
+    {
+      "Scheme": "LAB",
+      "X": 49546,
+      "Y": 4241,
+      "Z": 21304,
+      "Model": "LAB_PSI.ASC"
+    },
+    {
+      "Scheme": "BOOK",
+      "X": 51715,
+      "Y": 3614,
+      "Z": 18578,
+      "Model": "BOOK_NW_CITY_CUPBOARD_01.ASC"
+    },
+    {
+      "Scheme": "BOOK",
+      "X": 50166,
+      "Y": 3481,
+      "Z": 18952,
+      "Model": "BOOK_BLUE.ASC"
+    },
+    {
+      "Scheme": "BENCH",
+      "X": 38362,
+      "Y": 4361,
+      "Z": 9493,
+      "Model": "BENCH_NW_CITY_01.ASC"
+    },
+    {
+      "Scheme": "BOOK",
+      "X": 46216,
+      "Y": 4993,
+      "Z": 20519,
+      "Model": "BOOK_BLUE.ASC"
+    },
+    {
+      "Scheme": "BOOK",
+      "X": 45881,
+      "Y": 5125,
+      "Z": 20905,
+      "Model": "BOOK_NW_CITY_CUPBOARD_01.ASC"
+    },
+    {
+      "Scheme": "BOOK",
+      "X": 45748,
+      "Y": 5124,
+      "Z": 19690,
+      "Model": "BOOK_NW_CITY_CUPBOARD_01.ASC"
+    },
+    {
+      "Scheme": "BOOK",
+      "X": 46076,
+      "Y": 4993,
+      "Z": 19446,
+      "Model": "BOOK_BLUE.ASC"
+    },
+    {
+      "Scheme": "BOOK",
+      "X": 45475,
+      "Y": 5126,
+      "Z": 20188,
+      "Model": "BOOK_NW_CITY_CUPBOARD_01.ASC"
+    },
+    {
+      "Scheme": "BOOK",
+      "X": 45970,
+      "Y": 4993,
+      "Z": 20521,
+      "Model": "BOOK_BLUE.ASC"
+    },
+    {
+      "Scheme": "RMAKER",
+      "X": 50768,
+      "Y": 4991,
+      "Z": 17976,
+      "Model": "RMAKER_1.MDS"
+    },
+    {
+      "Scheme": "LAB",
+      "X": 50401,
+      "Y": 4992,
+      "Z": 18118,
+      "Model": "LAB_PSI.ASC"
+    },
+    {
+      "Scheme": "CHAIR",
+      "X": 49643,
+      "Y": 4992,
+      "Z": 22520,
+      "Model": "CHAIR_NW_EDEL_01.ASC"
+    },
+    {
+      "Scheme": "CHAIR",
+      "X": 49493,
+      "Y": 4994,
+      "Z": 22384,
+      "Model": "CHAIR_NW_EDEL_01.ASC"
+    },
+    {
+      "Scheme": "CHAIR",
+      "X": 49889,
+      "Y": 4995,
+      "Z": 22169,
+      "Model": "CHAIR_NW_EDEL_01.ASC"
+    },
+    {
+      "Scheme": "CHAIR",
+      "X": 49695,
+      "Y": 4994,
+      "Z": 22039,
+      "Model": "CHAIR_NW_EDEL_01.ASC"
+    },
+    {
+      "Scheme": "THRONE",
+      "X": 49227,
+      "Y": 4993,
+      "Z": 22071,
+      "Model": "THRONE_NW_CITY_01.ASC"
+    },
+    {
+      "Scheme": "THRONE",
+      "X": 49076,
+      "Y": 4993,
+      "Z": 22314,
+      "Model": "THRONE_NW_CITY_01.ASC"
+    },
+    {
+      "Scheme": "CHAIR",
+      "X": 51355,
+      "Y": 4991,
+      "Z": 19442,
+      "Model": "CHAIR_NW_EDEL_01.ASC"
+    },
+    {
+      "Scheme": "THRONE",
+      "X": 51558,
+      "Y": 4995,
+      "Z": 18573,
+      "Model": "THRONE_NW_CITY_01.ASC"
+    },
+    {
+      "Scheme": "THRONE",
+      "X": 51149,
+      "Y": 4999,
+      "Z": 18596,
+      "Model": "THRONE_NW_CITY_01.ASC"
+    },
+    {
+      "Scheme": "CHAIR",
+      "X": 51537,
+      "Y": 5014,
+      "Z": 19111,
+      "Model": "CHAIR_NW_EDEL_01.ASC"
+    },
+    {
+      "Scheme": "THRONE",
+      "X": 50599,
+      "Y": 4992,
+      "Z": 19434,
+      "Model": "THRONE_NW_CITY_01.ASC"
+    },
+    {
+      "Scheme": "TREASURE",
+      "X": 50927,
+      "Y": 3029,
+      "Z": -15043,
+      "Model": "TREASURE_ADDON_01.ASC"
+    },
+    {
+      "Scheme": "TREASURE",
+      "X": 59557,
+      "Y": 1818,
+      "Z": -26177,
+      "Model": "TREASURE_ADDON_01.ASC"
+    },
+    {
+      "Scheme": "ORE",
+      "X": 63071,
+      "Y": 4186,
+      "Z": -27308,
+      "Model": "ORE_GROUND.ASC"
+    },
+    {
+      "Scheme": "BAUMSAEGE",
+      "X": 65290,
+      "Y": 3750,
+      "Z": -23354,
+      "Model": "BAUMSAEGE_1.ASC"
+    },
+    {
+      "Scheme": "BAUMSAEGE",
+      "X": 69776,
+      "Y": 1692,
+      "Z": -23807,
+      "Model": "BAUMSAEGE_1.ASC"
+    },
+    {
+      "Scheme": "BAUMSAEGE",
+      "X": 69562,
+      "Y": 1679,
+      "Z": -24520,
+      "Model": "BAUMSAEGE_1.ASC"
+    },
+    {
+      "Scheme": "SMOKE",
+      "X": 82097,
+      "Y": 4148,
+      "Z": -19506,
+      "Model": "SMOKE_WATERPIPE.MDS"
+    },
+    {
+      "Scheme": "BENCH",
+      "X": 82128,
+      "Y": 4192,
+      "Z": -18389,
+      "Model": "BENCH_NW_OW_01.ASC"
+    },
+    {
+      "Scheme": "BENCH",
+      "X": 81406,
+      "Y": 4200,
+      "Z": -18648,
+      "Model": "BENCH_NW_OW_01.ASC"
+    },
+    {
+      "Scheme": "BENCH",
+      "X": 44643,
+      "Y": 2936,
+      "Z": 2591,
+      "Model": "BENCH_NW_OW_01.ASC"
+    },
+    {
+      "Scheme": "CHAIR",
+      "X": 52755,
+      "Y": 1642,
+      "Z": -10501,
+      "Model": "CHAIR_NW_NORMAL_01.ASC"
+    },
+    {
+      "Scheme": "BENCH",
+      "X": 53007,
+      "Y": 1641,
+      "Z": -10413,
+      "Model": "BENCH_NW_CITY_01.ASC"
+    },
+    {
+      "Scheme": "BENCH",
+      "X": 53094,
+      "Y": 1641,
+      "Z": -10641,
+      "Model": "BENCH_NW_CITY_01.ASC"
+    },
+    {
+      "Scheme": "CHAIR",
+      "X": 67741,
+      "Y": 3968,
+      "Z": -21818,
+      "Model": "CHAIR_NW_NORMAL_01.ASC"
+    },
+    {
+      "Scheme": "BAUMSAEGE",
+      "X": 64883,
+      "Y": 3979,
+      "Z": -21432,
+      "Model": "BAUMSAEGE_1.ASC"
+    },
+    {
+      "Scheme": "CHAIR",
+      "X": 64391,
+      "Y": 3985,
+      "Z": -21634,
+      "Model": "CHAIR_NW_NORMAL_01.ASC"
+    },
+    {
+      "Scheme": "STOVE",
+      "X": 64569,
+      "Y": 3984,
+      "Z": -21503,
+      "Model": "STOVE_NW_CITY_01.ASC"
+    },
+    {
+      "Scheme": "BENCH",
+      "X": 64761,
+      "Y": 3973,
+      "Z": -21894,
+      "Model": "BENCH_NW_CITY_01.ASC"
+    },
+    {
+      "Scheme": "STOVE",
+      "X": 57461,
+      "Y": 1902,
+      "Z": -1062,
+      "Model": "STOVE_NW_CITY_01.ASC"
+    },
+    {
+      "Scheme": "THRONE",
+      "X": 56392,
+      "Y": 1899,
+      "Z": -1094,
+      "Model": "THRONE_NW_CITY_01.ASC"
+    },
+    {
+      "Scheme": "THRONE",
+      "X": 56146,
+      "Y": 1907,
+      "Z": -1110,
+      "Model": "THRONE_NW_CITY_01.ASC"
+    },
+    {
+      "Scheme": "CHAIR",
+      "X": 56712,
+      "Y": 1903,
+      "Z": -1003,
+      "Model": "CHAIR_NW_NORMAL_01.ASC"
+    },
+    {
+      "Scheme": "CHAIR",
+      "X": 56886,
+      "Y": 1904,
+      "Z": -1092,
+      "Model": "CHAIR_NW_NORMAL_01.ASC"
+    },
+    {
+      "Scheme": "THRONE",
+      "X": 75335,
+      "Y": 3831,
+      "Z": -10064,
+      "Model": "THRONE_NW_CITY_01.ASC"
+    },
+    {
+      "Scheme": "STOVE",
+      "X": 75291,
+      "Y": 3834,
+      "Z": -9393,
+      "Model": "STOVE_NW_CITY_01.ASC"
+    },
+    {
+      "Scheme": "BSSHARP",
+      "X": 72623,
+      "Y": 3151,
+      "Z": -10388,
+      "Model": "BSSHARP_OC.MDS"
+    },
+    {
+      "Scheme": "BSFIRE",
+      "X": 72830,
+      "Y": 3155,
+      "Z": -10070,
+      "Model": "BSFIRE_OC.MDS"
+    },
+    {
+      "Scheme": "BSCOOL",
+      "X": 72755,
+      "Y": 3150,
+      "Z": -10652,
+      "Model": "BSCOOL_OC.MDS"
+    },
+    {
+      "Scheme": "BSANVIL",
+      "X": 73018,
+      "Y": 3155,
+      "Z": -10519,
+      "Model": "BSANVIL_OC.MDS"
+    },
+    {
+      "Scheme": "BAUMSAEGE",
+      "X": 71421,
+      "Y": 3169,
+      "Z": -10560,
+      "Model": "BAUMSAEGE_1.ASC"
+    },
+    {
+      "Scheme": "BENCH",
+      "X": 72118,
+      "Y": 3199,
+      "Z": -11761,
+      "Model": "BENCH_3_OC.ASC"
+    },
+    {
+      "Scheme": "CHAIR",
+      "X": 75921,
+      "Y": 3513,
+      "Z": -13132,
+      "Model": "CHAIR_NW_NORMAL_01.ASC"
+    },
+    {
+      "Scheme": "CHAIR",
+      "X": 75500,
+      "Y": 3514,
+      "Z": -12973,
+      "Model": "CHAIR_NW_NORMAL_01.ASC"
+    },
+    {
+      "Scheme": "CHAIR",
+      "X": 71989,
+      "Y": 3155,
+      "Z": -12600,
+      "Model": "CHAIR_NW_NORMAL_01.ASC"
+    },
+    {
+      "Scheme": "CHAIR",
+      "X": 71732,
+      "Y": 3157,
+      "Z": -12858,
+      "Model": "CHAIR_NW_NORMAL_01.ASC"
+    },
+    {
+      "Scheme": "CHAIR",
+      "X": 71743,
+      "Y": 3156,
+      "Z": -13088,
+      "Model": "CHAIR_NW_NORMAL_01.ASC"
+    },
+    {
+      "Scheme": "CHAIR",
+      "X": 72026,
+      "Y": 3155,
+      "Z": -13420,
+      "Model": "CHAIR_NW_NORMAL_01.ASC"
+    },
+    {
+      "Scheme": "CHAIR",
+      "X": 72376,
+      "Y": 3160,
+      "Z": -12718,
+      "Model": "CHAIR_NW_NORMAL_01.ASC"
+    },
+    {
+      "Scheme": "CHAIR",
+      "X": 72569,
+      "Y": 3158,
+      "Z": -9543,
+      "Model": "CHAIR_NW_NORMAL_01.ASC"
+    },
+    {
+      "Scheme": "CHAIR",
+      "X": 72417,
+      "Y": 3154,
+      "Z": -9258,
+      "Model": "CHAIR_NW_NORMAL_01.ASC"
+    },
+    {
+      "Scheme": "CHAIR",
+      "X": 72851,
+      "Y": 3150,
+      "Z": -8993,
+      "Model": "CHAIR_NW_NORMAL_01.ASC"
+    },
+    {
+      "Scheme": "CHAIR",
+      "X": 72641,
+      "Y": 3151,
+      "Z": -8821,
+      "Model": "CHAIR_NW_NORMAL_01.ASC"
+    },
+    {
+      "Scheme": "CHAIR",
+      "X": 72169,
+      "Y": 3156,
+      "Z": -9303,
+      "Model": "CHAIR_NW_NORMAL_01.ASC"
+    },
+    {
+      "Scheme": "CHAIR",
+      "X": 71889,
+      "Y": 3160,
+      "Z": -9444,
+      "Model": "CHAIR_NW_NORMAL_01.ASC"
+    },
+    {
+      "Scheme": "CHAIR",
+      "X": 74739,
+      "Y": 3833,
+      "Z": -13183,
+      "Model": "CHAIR_NW_NORMAL_01.ASC"
+    },
+    {
+      "Scheme": "CHAIR",
+      "X": 75573,
+      "Y": 3825,
+      "Z": -12622,
+      "Model": "CHAIR_NW_NORMAL_01.ASC"
+    },
+    {
+      "Scheme": "CHAIR",
+      "X": 74890,
+      "Y": 3513,
+      "Z": -9530,
+      "Model": "CHAIR_NW_NORMAL_01.ASC"
+    },
+    {
+      "Scheme": "CHAIR",
+      "X": 75143,
+      "Y": 3511,
+      "Z": -9549,
+      "Model": "CHAIR_NW_NORMAL_01.ASC"
+    },
+    {
+      "Scheme": "CHAIR",
+      "X": 75355,
+      "Y": 3511,
+      "Z": -9498,
+      "Model": "CHAIR_NW_NORMAL_01.ASC"
+    },
+    {
+      "Scheme": "CHAIR",
+      "X": 75551,
+      "Y": 3513,
+      "Z": -9752,
+      "Model": "CHAIR_NW_NORMAL_01.ASC"
+    },
+    {
+      "Scheme": "CHAIR",
+      "X": 75392,
+      "Y": 3511,
+      "Z": -10037,
+      "Model": "CHAIR_NW_NORMAL_01.ASC"
+    },
+    {
+      "Scheme": "CHAIR",
+      "X": 75225,
+      "Y": 3511,
+      "Z": -10044,
+      "Model": "CHAIR_NW_NORMAL_01.ASC"
+    },
+    {
+      "Scheme": "CHAIR",
+      "X": 74995,
+      "Y": 3513,
+      "Z": -10051,
+      "Model": "CHAIR_NW_NORMAL_01.ASC"
+    },
+    {
+      "Scheme": "THRONE",
+      "X": 74698,
+      "Y": 3513,
+      "Z": -9831,
+      "Model": "THRONE_NW_CITY_01.ASC"
+    },
+    {
+      "Scheme": "STOVE",
+      "X": 71671,
+      "Y": 3150,
+      "Z": -8548,
+      "Model": "STOVE_NW_CITY_01.ASC"
+    },
+    {
+      "Scheme": "CHAIR",
+      "X": 72186,
+      "Y": 3160,
+      "Z": -13290,
+      "Model": "CHAIR_NW_NORMAL_01.ASC"
+    },
+    {
+      "Scheme": "BAUMSAEGE",
+      "X": 49468,
+      "Y": 3056,
+      "Z": -16836,
+      "Model": "BAUMSAEGE_1.ASC"
+    },
+    {
+      "Scheme": "CHAIR",
+      "X": 75321,
+      "Y": 3512,
+      "Z": -12853,
+      "Model": "CHAIR_NW_NORMAL_01.ASC"
+    },
+    {
+      "Scheme": "CHAIR",
+      "X": 75359,
+      "Y": 3513,
+      "Z": -12658,
+      "Model": "CHAIR_NW_NORMAL_01.ASC"
+    },
+    {
+      "Scheme": "CHAIR",
+      "X": 75900,
+      "Y": 3513,
+      "Z": -12694,
+      "Model": "CHAIR_NW_NORMAL_01.ASC"
+    },
+    {
+      "Scheme": "BAUMSAEGE",
+      "X": 58088,
+      "Y": 1973,
+      "Z": -2186,
+      "Model": "BAUMSAEGE_1.ASC"
+    },
+    {
+      "Scheme": "THRONE",
+      "X": 51024,
+      "Y": 2962,
+      "Z": -18443,
+      "Model": "THRONE_NW_CITY_01.ASC"
+    },
+    {
+      "Scheme": "THRONE",
+      "X": 50980,
+      "Y": 2964,
+      "Z": -18730,
+      "Model": "THRONE_NW_CITY_01.ASC"
+    },
+    {
+      "Scheme": "CHAIR",
+      "X": 50918,
+      "Y": 2966,
+      "Z": -18028,
+      "Model": "CHAIR_NW_NORMAL_01.ASC"
+    },
+    {
+      "Scheme": "CHAIR",
+      "X": 50918,
+      "Y": 2967,
+      "Z": -18219,
+      "Model": "CHAIR_NW_NORMAL_01.ASC"
+    },
+    {
+      "Scheme": "CHAIR",
+      "X": 51211,
+      "Y": 2966,
+      "Z": -18042,
+      "Model": "CHAIR_NW_NORMAL_01.ASC"
+    },
+    {
+      "Scheme": "CHAIR",
+      "X": 51206,
+      "Y": 2966,
+      "Z": -18256,
+      "Model": "CHAIR_NW_NORMAL_01.ASC"
+    },
+    {
+      "Scheme": "STOVE",
+      "X": 50626,
+      "Y": 2964,
+      "Z": -19056,
+      "Model": "STOVE_NW_CITY_01.ASC"
+    },
+    {
+      "Scheme": "THRONE",
+      "X": 65203,
+      "Y": 3839,
+      "Z": -24562,
+      "Model": "THRONE_NW_CITY_01.ASC"
+    },
+    {
+      "Scheme": "STOVE",
+      "X": 65614,
+      "Y": 3833,
+      "Z": -25365,
+      "Model": "STOVE_NW_CITY_01.ASC"
+    },
+    {
+      "Scheme": "CHAIR",
+      "X": 65355,
+      "Y": 3843,
+      "Z": -25403,
+      "Model": "CHAIR_NW_NORMAL_01.ASC"
+    },
+    {
+      "Scheme": "TOUCHPLATE",
+      "X": 74353,
+      "Y": 3404,
+      "Z": -1054,
+      "Model": "TOUCHPLATE_STONE.MDS"
+    },
+    {
+      "Scheme": "TOUCHPLATE",
+      "X": 74011,
+      "Y": 3404,
+      "Z": -1286,
+      "Model": "TOUCHPLATE_STONE.MDS"
+    },
+    {
+      "Scheme": "INNOS",
+      "X": 64279,
+      "Y": 2295,
+      "Z": -19184,
+      "Model": "INNOS_NW_MISC_01.ASC"
+    },
+    {
+      "Scheme": "INNOS",
+      "X": 45871,
+      "Y": 2806,
+      "Z": -26554,
+      "Model": "INNOS_NW_MISC_01.ASC"
+    },
+    {
+      "Scheme": "INNOS",
+      "X": 48899,
+      "Y": 3588,
+      "Z": 11390,
+      "Model": "INNOS_NW_MISC_01.ASC"
+    },
+    {
+      "Scheme": "THRONE",
+      "X": 58631,
+      "Y": 1630,
+      "Z": 10306,
+      "Model": "THRONE_NW_CITY_01.ASC"
+    },
+    {
+      "Scheme": "LAB",
+      "X": 58258,
+      "Y": 1630,
+      "Z": 10792,
+      "Model": "LAB_PSI.ASC"
+    },
+    {
+      "Scheme": "INNOS",
+      "X": 62534,
+      "Y": 1782,
+      "Z": 7909,
+      "Model": "INNOS_NW_MISC_01.ASC"
+    },
+    {
+      "Scheme": "BENCH",
+      "X": 43869,
+      "Y": 2955,
+      "Z": 2339,
+      "Model": "BENCH_NW_OW_01.ASC"
+    },
+    {
+      "Scheme": "BENCH",
+      "X": 45641,
+      "Y": 3087,
+      "Z": 4597,
+      "Model": "BENCH_NW_OW_01.ASC"
+    },
+    {
+      "Scheme": "BENCH",
+      "X": 44091,
+      "Y": 2994,
+      "Z": 3098,
+      "Model": "BENCH_NW_OW_01.ASC"
+    },
+    {
+      "Scheme": "BENCH",
+      "X": 64315,
+      "Y": 3948,
+      "Z": -24142,
+      "Model": "BENCH_NW_CITY_01.ASC"
+    },
+    {
+      "Scheme": "REPAIR",
+      "X": 64927,
+      "Y": 3942,
+      "Z": -24847,
+      "Model": "REPAIR_PLANK.ASC"
+    },
+    {
+      "Scheme": "BARBQ",
+      "X": 64087,
+      "Y": 3976,
+      "Z": -22245,
+      "Model": "BARBQ_NW_MISC_SHEEP_01.MDS"
+    },
+    {
+      "Scheme": "TREASURE",
+      "X": 48061,
+      "Y": 2378,
+      "Z": -1102,
+      "Model": "TREASURE_ADDON_01.ASC"
+    },
+    {
+      "Scheme": "TREASURE",
+      "X": 44186,
+      "Y": 2932,
+      "Z": -27256,
+      "Model": "TREASURE_ADDON_01.ASC"
+    },
+    {
+      "Scheme": "TREASURE",
+      "X": 47827,
+      "Y": 1610,
+      "Z": -10443,
+      "Model": "TREASURE_ADDON_01.ASC"
+    },
+    {
+      "Scheme": "BENCH",
+      "X": 34385,
+      "Y": 3718,
+      "Z": 84,
+      "Model": "BENCH_NW_OW_01.ASC"
+    },
+    {
+      "Scheme": "BENCH",
+      "X": 31819,
+      "Y": 3320,
+      "Z": 957,
+      "Model": "BENCH_NW_OW_01.ASC"
+    },
+    {
+      "Scheme": "THRONE",
+      "X": -1573,
+      "Y": 2408,
+      "Z": 16323,
+      "Model": "THRONE_NW_CITY_01.ASC"
+    },
+    {
+      "Scheme": "CHAIR",
+      "X": 37396,
+      "Y": 3794,
+      "Z": -2722,
+      "Model": "CHAIR_NW_NORMAL_01.ASC"
+    },
+    {
+      "Scheme": "CHAIR",
+      "X": 37146,
+      "Y": 3794,
+      "Z": -2739,
+      "Model": "CHAIR_NW_NORMAL_01.ASC"
+    },
+    {
+      "Scheme": "CHAIR",
+      "X": 36897,
+      "Y": 3794,
+      "Z": -2709,
+      "Model": "CHAIR_NW_NORMAL_01.ASC"
+    },
+    {
+      "Scheme": "CHAIR",
+      "X": 36631,
+      "Y": 3794,
+      "Z": -2622,
+      "Model": "CHAIR_NW_NORMAL_01.ASC"
+    },
+    {
+      "Scheme": "CHAIR",
+      "X": 36916,
+      "Y": 3793,
+      "Z": -2205,
+      "Model": "CHAIR_NW_NORMAL_01.ASC"
+    },
+    {
+      "Scheme": "STOVE",
+      "X": 38304,
+      "Y": 3823,
+      "Z": -1866,
+      "Model": "STOVE_NW_CITY_01.ASC"
+    },
+    {
+      "Scheme": "CHAIR",
+      "X": 38006,
+      "Y": 3823,
+      "Z": -1870,
+      "Model": "CHAIR_NW_NORMAL_01.ASC"
+    },
+    {
+      "Scheme": "CHAIR",
+      "X": 37698,
+      "Y": 3823,
+      "Z": -1904,
+      "Model": "CHAIR_NW_NORMAL_01.ASC"
+    },
+    {
+      "Scheme": "BENCH",
+      "X": 38434,
+      "Y": 3814,
+      "Z": -1923,
+      "Model": "BENCH_NW_OW_01.ASC"
+    },
+    {
+      "Scheme": "BENCH",
+      "X": 32154,
+      "Y": 3452,
+      "Z": 9559,
+      "Model": "BENCH_3_OC.ASC"
+    },
+    {
+      "Scheme": "BENCH",
+      "X": 31080,
+      "Y": 3463,
+      "Z": 8012,
+      "Model": "BENCH_3_OC.ASC"
+    },
+    {
+      "Scheme": "CHAIR",
+      "X": 32029,
+      "Y": 3445,
+      "Z": 9039,
+      "Model": "CHAIR_NW_NORMAL_01.ASC"
+    },
+    {
+      "Scheme": "CHAIR",
+      "X": 32020,
+      "Y": 3450,
+      "Z": 8185,
+      "Model": "CHAIR_NW_NORMAL_01.ASC"
+    },
+    {
+      "Scheme": "CHAIR",
+      "X": 32126,
+      "Y": 3448,
+      "Z": 8714,
+      "Model": "CHAIR_NW_NORMAL_01.ASC"
+    },
+    {
+      "Scheme": "STOVE",
+      "X": 31683,
+      "Y": 3442,
+      "Z": 9167,
+      "Model": "STOVE_NW_CITY_01.ASC"
+    },
+    {
+      "Scheme": "CHAIR",
+      "X": -621,
+      "Y": 2408,
+      "Z": 16433,
+      "Model": "CHAIR_NW_NORMAL_01.ASC"
+    },
+    {
+      "Scheme": "CHAIR",
+      "X": -758,
+      "Y": 2409,
+      "Z": 16354,
+      "Model": "CHAIR_NW_NORMAL_01.ASC"
+    },
+    {
+      "Scheme": "BARBQ",
+      "X": 31803,
+      "Y": 3477,
+      "Z": 9772,
+      "Model": "BARBQ_NW_MISC_SHEEP_01.MDS"
+    },
+    {
+      "Scheme": "BENCH",
+      "X": 37271,
+      "Y": 3798,
+      "Z": -2921,
+      "Model": "BENCH_NW_OW_01.ASC"
+    },
+    {
+      "Scheme": "BAUMSAEGE",
+      "X": 37828,
+      "Y": 3814,
+      "Z": -3071,
+      "Model": "BAUMSAEGE_1.ASC"
+    },
+    {
+      "Scheme": "INNOS",
+      "X": 30633,
+      "Y": 4267,
+      "Z": -6204,
+      "Model": "INNOS_NW_MISC_01.ASC"
+    },
+    {
+      "Scheme": "INNOS",
+      "X": 4880,
+      "Y": 2989,
+      "Z": 24651,
+      "Model": "INNOS_NW_MISC_01.ASC"
+    },
+    {
+      "Scheme": "INNOS",
+      "X": 31490,
+      "Y": 2629,
+      "Z": 20397,
+      "Model": "INNOS_NW_MISC_01.ASC"
+    },
+    {
+      "Scheme": "LAB",
+      "X": 29707,
+      "Y": 3146,
+      "Z": 29564,
+      "Model": "LAB_PSI.ASC"
+    },
+    {
+      "Scheme": "LAB",
+      "X": 29995,
+      "Y": 3146,
+      "Z": 29033,
+      "Model": "LAB_PSI.ASC"
+    },
+    {
+      "Scheme": "CAULDRON",
+      "X": 30376,
+      "Y": 3146,
+      "Z": 29329,
+      "Model": "CAULDRON_OC.ASC"
+    },
+    {
+      "Scheme": "CAULDRON",
+      "X": 29949,
+      "Y": 3146,
+      "Z": 29586,
+      "Model": "CAULDRON_OC.ASC"
+    },
+    {
+      "Scheme": "CAULDRON",
+      "X": 29824,
+      "Y": 3146,
+      "Z": 29240,
+      "Model": "CAULDRON_OC.ASC"
+    },
+    {
+      "Scheme": "CHAIR",
+      "X": 30327,
+      "Y": 3147,
+      "Z": 29207,
+      "Model": "CHAIR_NW_NORMAL_01.ASC"
+    },
+    {
+      "Scheme": "BENCH",
+      "X": 12894,
+      "Y": 4076,
+      "Z": 11675,
+      "Model": "BENCH_NW_CITY_01.ASC"
+    },
+    {
+      "Scheme": "STOVE",
+      "X": -953,
+      "Y": 2412,
+      "Z": 16846,
+      "Model": "STOVE_NW_CITY_01.ASC"
+    },
+    {
+      "Scheme": "BENCH",
+      "X": 38533,
+      "Y": 3810,
+      "Z": -2480,
+      "Model": "BENCH_NW_OW_01.ASC"
+    },
+    {
+      "Scheme": "BENCH",
+      "X": 8055,
+      "Y": 1150,
+      "Z": -17607,
+      "Model": "BENCH_NW_OW_01.ASC"
+    },
+    {
+      "Scheme": "STOVE",
+      "X": 14916,
+      "Y": 1592,
+      "Z": -13001,
+      "Model": "STOVE_NW_CITY_01.ASC"
+    },
+    {
+      "Scheme": "THRONE",
+      "X": 14714,
+      "Y": 1593,
+      "Z": -13806,
+      "Model": "THRONE_NW_CITY_01.ASC"
+    },
+    {
+      "Scheme": "CHAIR",
+      "X": 14700,
+      "Y": 1589,
+      "Z": -13269,
+      "Model": "CHAIR_NW_NORMAL_01.ASC"
+    },
+    {
+      "Scheme": "CHAIR",
+      "X": 14946,
+      "Y": 1591,
+      "Z": -13282,
+      "Model": "CHAIR_NW_NORMAL_01.ASC"
+    },
+    {
+      "Scheme": "INNOS",
+      "X": 12679,
+      "Y": 1555,
+      "Z": -22038,
+      "Model": "INNOS_NW_MISC_01.ASC"
+    },
+    {
+      "Scheme": "REPAIR",
+      "X": -8813,
+      "Y": -131,
+      "Z": -6205,
+      "Model": "REPAIR_PLANK.ASC"
+    },
+    {
+      "Scheme": "PAN",
+      "X": -5599,
+      "Y": -219,
+      "Z": -10428,
+      "Model": "PAN_OC.MDS"
+    },
+    {
+      "Scheme": "LEVER",
+      "X": -19199,
+      "Y": -168,
+      "Z": 2844,
+      "Model": "LEVER_1_OC.MDS"
+    },
+    {
+      "Scheme": "BENCH",
+      "X": 11428,
+      "Y": 899,
+      "Z": -4338,
+      "Model": "BENCH_NW_CITY_02.ASC"
+    },
+    {
+      "Scheme": "LAB",
+      "X": 12837,
+      "Y": 891,
+      "Z": 3086,
+      "Model": "LAB_PSI.ASC"
+    },
+    {
+      "Scheme": "BOOK",
+      "X": 3455,
+      "Y": 883,
+      "Z": 5378,
+      "Model": "BOOK_NW_CITY_CUPBOARD_01.ASC"
+    },
+    {
+      "Scheme": "CHAIR",
+      "X": 3580,
+      "Y": 750,
+      "Z": 5716,
+      "Model": "CHAIR_NW_NORMAL_01.ASC"
+    },
+    {
+      "Scheme": "BOOK",
+      "X": 3199,
+      "Y": 884,
+      "Z": 6337,
+      "Model": "BOOK_NW_CITY_CUPBOARD_01.ASC"
+    },
+    {
+      "Scheme": "CHAIR",
+      "X": 4050,
+      "Y": 750,
+      "Z": 8120,
+      "Model": "CHAIR_NW_NORMAL_01.ASC"
+    },
+    {
+      "Scheme": "STOVE",
+      "X": 4116,
+      "Y": 749,
+      "Z": 7995,
+      "Model": "STOVE_NW_CITY_01.ASC"
+    },
+    {
+      "Scheme": "CHAIR",
+      "X": 6656,
+      "Y": 750,
+      "Z": 8998,
+      "Model": "CHAIR_NW_NORMAL_01.ASC"
+    },
+    {
+      "Scheme": "BSANVIL",
+      "X": 6637,
+      "Y": 751,
+      "Z": 6722,
+      "Model": "BSANVIL_OC.MDS"
+    },
+    {
+      "Scheme": "BSSHARP",
+      "X": 6137,
+      "Y": 755,
+      "Z": 6369,
+      "Model": "BSSHARP_OC.MDS"
+    },
+    {
+      "Scheme": "BSFIRE",
+      "X": 6575,
+      "Y": 742,
+      "Z": 6188,
+      "Model": "BSFIRE_OC.MDS"
+    },
+    {
+      "Scheme": "BSCOOL",
+      "X": 6986,
+      "Y": 750,
+      "Z": 6615,
+      "Model": "BSCOOL_OC.MDS"
+    },
+    {
+      "Scheme": "CHAIR",
+      "X": 2478,
+      "Y": 751,
+      "Z": 7560,
+      "Model": "CHAIR_NW_NORMAL_01.ASC"
+    },
+    {
+      "Scheme": "BENCH",
+      "X": -5812,
+      "Y": -162,
+      "Z": -5039,
+      "Model": "BENCH_NW_CITY_01.ASC"
+    },
+    {
+      "Scheme": "BENCH",
+      "X": -4377,
+      "Y": -161,
+      "Z": -4672,
+      "Model": "BENCH_NW_CITY_01.ASC"
+    },
+    {
+      "Scheme": "BENCH",
+      "X": -3682,
+      "Y": -174,
+      "Z": -4589,
+      "Model": "BENCH_NW_CITY_01.ASC"
+    },
+    {
+      "Scheme": "BENCH",
+      "X": -3010,
+      "Y": -196,
+      "Z": -4570,
+      "Model": "BENCH_NW_CITY_01.ASC"
+    },
+    {
+      "Scheme": "BENCH",
+      "X": -2403,
+      "Y": -197,
+      "Z": -4589,
+      "Model": "BENCH_NW_CITY_01.ASC"
+    },
+    {
+      "Scheme": "BENCH",
+      "X": -7072,
+      "Y": -219,
+      "Z": -13139,
+      "Model": "BENCH_NW_CITY_01.ASC"
+    },
+    {
+      "Scheme": "BENCH",
+      "X": -7497,
+      "Y": -233,
+      "Z": -22366,
+      "Model": "BENCH_NW_CITY_01.ASC"
+    },
+    {
+      "Scheme": "BENCH",
+      "X": -6894,
+      "Y": -229,
+      "Z": -21424,
+      "Model": "BENCH_NW_CITY_01.ASC"
+    },
+    {
+      "Scheme": "BENCH",
+      "X": -7782,
+      "Y": -222,
+      "Z": -20786,
+      "Model": "BENCH_NW_CITY_01.ASC"
+    },
+    {
+      "Scheme": "BOOK",
+      "X": 7472,
+      "Y": -522,
+      "Z": 3915,
+      "Model": "BOOK_NW_CITY_CUPBOARD_01.ASC"
+    },
+    {
+      "Scheme": "STOVE",
+      "X": 4212,
+      "Y": -114,
+      "Z": -3608,
+      "Model": "STOVE_NW_CITY_01.ASC"
+    },
+    {
+      "Scheme": "STOVE",
+      "X": 3695,
+      "Y": -116,
+      "Z": -5308,
+      "Model": "STOVE_NW_CITY_01.ASC"
+    },
+    {
+      "Scheme": "HERB",
+      "X": 3204,
+      "Y": -138,
+      "Z": -4499,
+      "Model": "HERB_NW_MISC_01.ASC"
+    },
+    {
+      "Scheme": "FIREPLACE",
+      "X": 2678,
+      "Y": -185,
+      "Z": 1194,
+      "Model": "FIREPLACE_GROUND.ASC"
+    },
+    {
+      "Scheme": "CAULDRON",
+      "X": 2681,
+      "Y": -184,
+      "Z": 1134,
+      "Model": "CAULDRON_OC.ASC"
+    },
+    {
+      "Scheme": "BENCH",
+      "X": 2526,
+      "Y": -185,
+      "Z": -4736,
+      "Model": "BENCH_NW_CITY_01.ASC"
+    },
+    {
+      "Scheme": "HERB",
+      "X": 347,
+      "Y": -184,
+      "Z": -4722,
+      "Model": "HERB_NW_MISC_01.ASC"
+    },
+    {
+      "Scheme": "HERB",
+      "X": 2972,
+      "Y": -121,
+      "Z": -3894,
+      "Model": "HERB_NW_MISC_01.ASC"
+    },
+    {
+      "Scheme": "THRONE",
+      "X": 17158,
+      "Y": 1296,
+      "Z": -2415,
+      "Model": "THRONE_NW_CITY_01.ASC"
+    },
+    {
+      "Scheme": "CHAIR",
+      "X": 1218,
+      "Y": -186,
+      "Z": -473,
+      "Model": "CHAIR_NW_NORMAL_01.ASC"
+    },
+    {
+      "Scheme": "CHAIR",
+      "X": 2233,
+      "Y": -184,
+      "Z": -781,
+      "Model": "CHAIR_NW_NORMAL_01.ASC"
+    },
+    {
+      "Scheme": "CHAIR",
+      "X": 8751,
+      "Y": 130,
+      "Z": 898,
+      "Model": "CHAIR_NW_NORMAL_01.ASC"
+    },
+    {
+      "Scheme": "REPAIR",
+      "X": 6650,
+      "Y": 372,
+      "Z": -2707,
+      "Model": "REPAIR_PLANK.ASC"
+    },
+    {
+      "Scheme": "BAUMSAEGE",
+      "X": 6441,
+      "Y": 267,
+      "Z": -2611,
+      "Model": "BAUMSAEGE_1.ASC"
+    },
+    {
+      "Scheme": "CHAIR",
+      "X": 3777,
+      "Y": -114,
+      "Z": -6790,
+      "Model": "CHAIR_NW_NORMAL_01.ASC"
+    },
+    {
+      "Scheme": "BOOK",
+      "X": 3571,
+      "Y": 14,
+      "Z": -6450,
+      "Model": "BOOK_NW_CITY_CUPBOARD_01.ASC"
+    },
+    {
+      "Scheme": "LAB",
+      "X": 3317,
+      "Y": -120,
+      "Z": -6711,
+      "Model": "LAB_PSI.ASC"
+    },
+    {
+      "Scheme": "BSCOOL",
+      "X": 4333,
+      "Y": -118,
+      "Z": -6873,
+      "Model": "BSCOOL_OC.MDS"
+    },
+    {
+      "Scheme": "BSSHARP",
+      "X": 3979,
+      "Y": -120,
+      "Z": -6245,
+      "Model": "BSSHARP_OC.MDS"
+    },
+    {
+      "Scheme": "BSCOOL",
+      "X": 4629,
+      "Y": -44,
+      "Z": -5910,
+      "Model": "BSCOOL_OC.MDS"
+    },
+    {
+      "Scheme": "BSANVIL",
+      "X": 4391,
+      "Y": -96,
+      "Z": -6194,
+      "Model": "BSANVIL_OC.MDS"
+    },
+    {
+      "Scheme": "BSFIRE",
+      "X": 4758,
+      "Y": -122,
+      "Z": -6487,
+      "Model": "BSFIRE_OC.MDS"
+    },
+    {
+      "Scheme": "BAUMSAEGE",
+      "X": 4180,
+      "Y": -110,
+      "Z": -5735,
+      "Model": "BAUMSAEGE_1.ASC"
+    },
+    {
+      "Scheme": "FIREPLACE",
+      "X": 2417,
+      "Y": -117,
+      "Z": -6257,
+      "Model": "FIREPLACE_GROUND.ASC"
+    },
+    {
+      "Scheme": "CAULDRON",
+      "X": 2421,
+      "Y": -118,
+      "Z": -6324,
+      "Model": "CAULDRON_OC.ASC"
+    },
+    {
+      "Scheme": "CHAIR",
+      "X": 2083,
+      "Y": -195,
+      "Z": 81,
+      "Model": "CHAIR_NW_NORMAL_01.ASC"
+    },
+    {
+      "Scheme": "THRONE",
+      "X": 8738,
+      "Y": 569,
+      "Z": 3725,
+      "Model": "THRONE_NW_CITY_01.ASC"
+    },
+    {
+      "Scheme": "BOOK",
+      "X": 16848,
+      "Y": 1432,
+      "Z": -3148,
+      "Model": "BOOK_NW_CITY_CUPBOARD_01.ASC"
+    },
+    {
+      "Scheme": "CHAIR",
+      "X": 16697,
+      "Y": 902,
+      "Z": -2815,
+      "Model": "CHAIR_NW_EDEL_01.ASC"
+    },
+    {
+      "Scheme": "CHAIR",
+      "X": 17028,
+      "Y": 900,
+      "Z": -2571,
+      "Model": "CHAIR_NW_EDEL_01.ASC"
+    },
+    {
+      "Scheme": "CHAIR",
+      "X": 16956,
+      "Y": 901,
+      "Z": -2849,
+      "Model": "CHAIR_NW_EDEL_01.ASC"
+    },
+    {
+      "Scheme": "STOVE",
+      "X": 16872,
+      "Y": 898,
+      "Z": -2293,
+      "Model": "STOVE_NW_CITY_01.ASC"
+    },
+    {
+      "Scheme": "BOOK",
+      "X": 12975,
+      "Y": 1030,
+      "Z": 3531,
+      "Model": "BOOK_NW_CITY_CUPBOARD_01.ASC"
+    },
+    {
+      "Scheme": "STOVE",
+      "X": 11192,
+      "Y": 900,
+      "Z": 2921,
+      "Model": "STOVE_NW_CITY_01.ASC"
+    },
+    {
+      "Scheme": "BOOK",
+      "X": 14842,
+      "Y": 1031,
+      "Z": -3503,
+      "Model": "BOOK_NW_CITY_CUPBOARD_01.ASC"
+    },
+    {
+      "Scheme": "CHAIR",
+      "X": 14302,
+      "Y": 900,
+      "Z": -4260,
+      "Model": "CHAIR_NW_EDEL_01.ASC"
+    },
+    {
+      "Scheme": "CHAIR",
+      "X": 14512,
+      "Y": 900,
+      "Z": -3815,
+      "Model": "CHAIR_NW_EDEL_01.ASC"
+    },
+    {
+      "Scheme": "THRONE",
+      "X": 14806,
+      "Y": 900,
+      "Z": -4445,
+      "Model": "THRONE_NW_CITY_01.ASC"
+    },
+    {
+      "Scheme": "CHAIR",
+      "X": 13677,
+      "Y": 901,
+      "Z": -3751,
+      "Model": "CHAIR_NW_EDEL_01.ASC"
+    },
+    {
+      "Scheme": "CHAIR",
+      "X": 13776,
+      "Y": 899,
+      "Z": -4037,
+      "Model": "CHAIR_NW_EDEL_01.ASC"
+    },
+    {
+      "Scheme": "STOVE",
+      "X": 14109,
+      "Y": 896,
+      "Z": -4208,
+      "Model": "STOVE_NW_CITY_01.ASC"
+    },
+    {
+      "Scheme": "CHAIR",
+      "X": 12188,
+      "Y": 903,
+      "Z": -4388,
+      "Model": "CHAIR_NW_EDEL_01.ASC"
+    },
+    {
+      "Scheme": "CHAIR",
+      "X": 12499,
+      "Y": 900,
+      "Z": -4421,
+      "Model": "CHAIR_NW_EDEL_01.ASC"
+    },
+    {
+      "Scheme": "STOVE",
+      "X": 12632,
+      "Y": 899,
+      "Z": -4866,
+      "Model": "STOVE_NW_CITY_01.ASC"
+    },
+    {
+      "Scheme": "BOOK",
+      "X": 12127,
+      "Y": 1429,
+      "Z": -5009,
+      "Model": "BOOK_NW_CITY_CUPBOARD_01.ASC"
+    },
+    {
+      "Scheme": "CHAIR",
+      "X": 11914,
+      "Y": 1299,
+      "Z": -4843,
+      "Model": "CHAIR_NW_EDEL_01.ASC"
+    },
+    {
+      "Scheme": "CHAIR",
+      "X": 11688,
+      "Y": 1305,
+      "Z": -5081,
+      "Model": "CHAIR_NW_EDEL_01.ASC"
+    },
+    {
+      "Scheme": "CHAIR",
+      "X": 11609,
+      "Y": 900,
+      "Z": -5020,
+      "Model": "CHAIR_NW_EDEL_01.ASC"
+    },
+    {
+      "Scheme": "STOVE",
+      "X": 11883,
+      "Y": 900,
+      "Z": -4831,
+      "Model": "STOVE_NW_CITY_01.ASC"
+    },
+    {
+      "Scheme": "THRONE",
+      "X": 10706,
+      "Y": 1299,
+      "Z": -2735,
+      "Model": "THRONE_NW_CITY_01.ASC"
+    },
+    {
+      "Scheme": "CHAIR",
+      "X": 10430,
+      "Y": 1300,
+      "Z": -2936,
+      "Model": "CHAIR_NW_EDEL_01.ASC"
+    },
+    {
+      "Scheme": "BOOK",
+      "X": 10447,
+      "Y": 1430,
+      "Z": -2320,
+      "Model": "BOOK_NW_CITY_CUPBOARD_01.ASC"
+    },
+    {
+      "Scheme": "CHAIR",
+      "X": 10351,
+      "Y": 899,
+      "Z": -2867,
+      "Model": "CHAIR_NW_EDEL_01.ASC"
+    },
+    {
+      "Scheme": "CHAIR",
+      "X": 10644,
+      "Y": 900,
+      "Z": -2556,
+      "Model": "CHAIR_NW_EDEL_01.ASC"
+    },
+    {
+      "Scheme": "STOVE",
+      "X": 10219,
+      "Y": 898,
+      "Z": -3109,
+      "Model": "STOVE_NW_CITY_01.ASC"
+    },
+    {
+      "Scheme": "STOVE",
+      "X": 8199,
+      "Y": -641,
+      "Z": 3899,
+      "Model": "STOVE_NW_CITY_01.ASC"
+    },
+    {
+      "Scheme": "CHAIR",
+      "X": 5817,
+      "Y": 309,
+      "Z": 2513,
+      "Model": "CHAIR_NW_NORMAL_01.ASC"
+    },
+    {
+      "Scheme": "BENCH",
+      "X": 10194,
+      "Y": 268,
+      "Z": 1312,
+      "Model": "BENCH_NW_CITY_02.ASC"
+    },
+    {
+      "Scheme": "CHAIR",
+      "X": 8516,
+      "Y": 127,
+      "Z": 888,
+      "Model": "CHAIR_NW_NORMAL_01.ASC"
+    },
+    {
+      "Scheme": "CHAIR",
+      "X": 8428,
+      "Y": 125,
+      "Z": 1087,
+      "Model": "CHAIR_NW_NORMAL_01.ASC"
+    },
+    {
+      "Scheme": "CHAIR",
+      "X": 9108,
+      "Y": 130,
+      "Z": 1204,
+      "Model": "CHAIR_NW_NORMAL_01.ASC"
+    },
+    {
+      "Scheme": "CHAIR",
+      "X": 8821,
+      "Y": 128,
+      "Z": 1393,
+      "Model": "CHAIR_NW_NORMAL_01.ASC"
+    },
+    {
+      "Scheme": "CHAIR",
+      "X": 8568,
+      "Y": 125,
+      "Z": 1553,
+      "Model": "CHAIR_NW_NORMAL_01.ASC"
+    },
+    {
+      "Scheme": "CHAIR",
+      "X": 8305,
+      "Y": 128,
+      "Z": 1540,
+      "Model": "CHAIR_NW_NORMAL_01.ASC"
+    },
+    {
+      "Scheme": "STOVE",
+      "X": 8166,
+      "Y": 125,
+      "Z": 1873,
+      "Model": "STOVE_NW_CITY_01.ASC"
+    },
+    {
+      "Scheme": "CHAIR",
+      "X": 8612,
+      "Y": 269,
+      "Z": 3802,
+      "Model": "CHAIR_NW_NORMAL_01.ASC"
+    },
+    {
+      "Scheme": "THRONE",
+      "X": 8649,
+      "Y": 269,
+      "Z": 3156,
+      "Model": "THRONE_NW_CITY_01.ASC"
+    },
+    {
+      "Scheme": "BOOK",
+      "X": 6540,
+      "Y": 401,
+      "Z": -5280,
+      "Model": "BOOK_NW_CITY_CUPBOARD_01.ASC"
+    },
+    {
+      "Scheme": "THRONE",
+      "X": 6656,
+      "Y": 267,
+      "Z": -4795,
+      "Model": "THRONE_NW_CITY_01.ASC"
+    },
+    {
+      "Scheme": "STOVE",
+      "X": 7013,
+      "Y": 268,
+      "Z": -2362,
+      "Model": "STOVE_NW_CITY_01.ASC"
+    },
+    {
+      "Scheme": "STOVE",
+      "X": 8845,
+      "Y": 127,
+      "Z": 587,
+      "Model": "STOVE_NW_CITY_01.ASC"
+    },
+    {
+      "Scheme": "BOOK",
+      "X": 7606,
+      "Y": 401,
+      "Z": -1880,
+      "Model": "BOOK_NW_CITY_CUPBOARD_01.ASC"
+    },
+    {
+      "Scheme": "CHAIR",
+      "X": 6456,
+      "Y": 270,
+      "Z": -4936,
+      "Model": "CHAIR_NW_NORMAL_01.ASC"
+    },
+    {
+      "Scheme": "CHAIR",
+      "X": 6298,
+      "Y": 270,
+      "Z": -4769,
+      "Model": "CHAIR_NW_NORMAL_01.ASC"
+    },
+    {
+      "Scheme": "CHAIR",
+      "X": 8364,
+      "Y": 269,
+      "Z": -3238,
+      "Model": "CHAIR_NW_NORMAL_01.ASC"
+    },
+    {
+      "Scheme": "STOVE",
+      "X": 5743,
+      "Y": 267,
+      "Z": -5230,
+      "Model": "STOVE_NW_CITY_01.ASC"
+    },
+    {
+      "Scheme": "THRONE",
+      "X": 7661,
+      "Y": 269,
+      "Z": -2405,
+      "Model": "THRONE_NW_CITY_01.ASC"
+    },
+    {
+      "Scheme": "STOVE",
+      "X": 7603,
+      "Y": 265,
+      "Z": -2985,
+      "Model": "STOVE_NW_CITY_01.ASC"
+    },
+    {
+      "Scheme": "CHAIR",
+      "X": 2919,
+      "Y": -186,
+      "Z": 2139,
+      "Model": "CHAIR_NW_NORMAL_01.ASC"
+    },
+    {
+      "Scheme": "CHAIR",
+      "X": 3557,
+      "Y": -186,
+      "Z": 873,
+      "Model": "CHAIR_NW_NORMAL_01.ASC"
+    },
+    {
+      "Scheme": "CHAIR",
+      "X": 3502,
+      "Y": -117,
+      "Z": -3678,
+      "Model": "CHAIR_NW_NORMAL_01.ASC"
+    },
+    {
+      "Scheme": "CHAIR",
+      "X": 4371,
+      "Y": -186,
+      "Z": 414,
+      "Model": "CHAIR_NW_NORMAL_01.ASC"
+    },
+    {
+      "Scheme": "CHAIR",
+      "X": 2766,
+      "Y": -185,
+      "Z": -740,
+      "Model": "CHAIR_NW_NORMAL_01.ASC"
+    },
+    {
+      "Scheme": "CHAIR",
+      "X": 4727,
+      "Y": -118,
+      "Z": -3809,
+      "Model": "CHAIR_NW_NORMAL_01.ASC"
+    },
+    {
+      "Scheme": "CHAIR",
+      "X": 3563,
+      "Y": -121,
+      "Z": -5060,
+      "Model": "CHAIR_NW_NORMAL_01.ASC"
+    },
+    {
+      "Scheme": "CHAIR",
+      "X": 3453,
+      "Y": -116,
+      "Z": -6157,
+      "Model": "CHAIR_NW_NORMAL_01.ASC"
+    },
+    {
+      "Scheme": "BENCH",
+      "X": 1432,
+      "Y": -184,
+      "Z": -4554,
+      "Model": "BENCH_NW_CITY_01.ASC"
+    },
+    {
+      "Scheme": "CHAIR",
+      "X": 2108,
+      "Y": -188,
+      "Z": -4938,
+      "Model": "CHAIR_NW_NORMAL_01.ASC"
+    },
+    {
+      "Scheme": "CHAIR",
+      "X": 1251,
+      "Y": -187,
+      "Z": -4738,
+      "Model": "CHAIR_NW_NORMAL_01.ASC"
+    },
+    {
+      "Scheme": "CHAIR",
+      "X": 1488,
+      "Y": -187,
+      "Z": -5104,
+      "Model": "CHAIR_NW_NORMAL_01.ASC"
+    },
+    {
+      "Scheme": "CHAIR",
+      "X": 425,
+      "Y": -187,
+      "Z": -5763,
+      "Model": "CHAIR_NW_NORMAL_01.ASC"
+    },
+    {
+      "Scheme": "BENCH",
+      "X": 2909,
+      "Y": -120,
+      "Z": -3067,
+      "Model": "BENCH_NW_CITY_01.ASC"
+    },
+    {
+      "Scheme": "CHAIR",
+      "X": 4666,
+      "Y": 750,
+      "Z": 8260,
+      "Model": "CHAIR_NW_NORMAL_01.ASC"
+    },
+    {
+      "Scheme": "CHAIR",
+      "X": 4487,
+      "Y": 750,
+      "Z": 8453,
+      "Model": "CHAIR_NW_NORMAL_01.ASC"
+    },
+    {
+      "Scheme": "CHAIR",
+      "X": 4419,
+      "Y": 749,
+      "Z": 8146,
+      "Model": "CHAIR_NW_NORMAL_01.ASC"
+    },
+    {
+      "Scheme": "CHAIR",
+      "X": 4275,
+      "Y": 749,
+      "Z": 8341,
+      "Model": "CHAIR_NW_NORMAL_01.ASC"
+    },
+    {
+      "Scheme": "BENCH",
+      "X": 1275,
+      "Y": -188,
+      "Z": 88,
+      "Model": "BENCH_NW_CITY_01.ASC"
+    },
+    {
+      "Scheme": "THRONE",
+      "X": 812,
+      "Y": -183,
+      "Z": -3487,
+      "Model": "THRONE_NW_CITY_01.ASC"
+    },
+    {
+      "Scheme": "THRONE",
+      "X": 626,
+      "Y": -183,
+      "Z": -3439,
+      "Model": "THRONE_NW_CITY_01.ASC"
+    },
+    {
+      "Scheme": "SMOKE",
+      "X": 909,
+      "Y": -179,
+      "Z": -3258,
+      "Model": "SMOKE_WATERPIPE.ASC"
+    },
+    {
+      "Scheme": "REPAIR",
+      "X": 698,
+      "Y": -84,
+      "Z": 1346,
+      "Model": "REPAIR_PLANK.ASC"
+    },
+    {
+      "Scheme": "BAUMSAEGE",
+      "X": 683,
+      "Y": -185,
+      "Z": 1626,
+      "Model": "BAUMSAEGE_1.ASC"
+    },
+    {
+      "Scheme": "REPAIR",
+      "X": 3723,
+      "Y": -72,
+      "Z": 231,
+      "Model": "REPAIR_PLANK.ASC"
+    },
+    {
+      "Scheme": "BSANVIL",
+      "X": 5873,
+      "Y": 274,
+      "Z": -1481,
+      "Model": "BSANVIL_OC.MDS"
+    },
+    {
+      "Scheme": "BSCOOL",
+      "X": 5769,
+      "Y": 275,
+      "Z": -1098,
+      "Model": "BSCOOL_OC.MDS"
+    },
+    {
+      "Scheme": "BSFIRE",
+      "X": 5437,
+      "Y": 270,
+      "Z": -854,
+      "Model": "BSFIRE_OC.MDS"
+    },
+    {
+      "Scheme": "BSSHARP",
+      "X": 5639,
+      "Y": 275,
+      "Z": -1664,
+      "Model": "BSSHARP_OC.MDS"
+    },
+    {
+      "Scheme": "LAB",
+      "X": 6357,
+      "Y": 124,
+      "Z": -223,
+      "Model": "LAB_PSI.ASC"
+    },
+    {
+      "Scheme": "BOOK",
+      "X": 6715,
+      "Y": 123,
+      "Z": -606,
+      "Model": "BOOK_BLUE.ASC"
+    },
+    {
+      "Scheme": "BENCH",
+      "X": 7027,
+      "Y": 270,
+      "Z": -1978,
+      "Model": "BENCH_NW_CITY_01.ASC"
+    },
+    {
+      "Scheme": "BENCH",
+      "X": 8223,
+      "Y": 123,
+      "Z": -1085,
+      "Model": "BENCH_NW_CITY_02.ASC"
+    },
+    {
+      "Scheme": "BENCH",
+      "X": 7602,
+      "Y": 127,
+      "Z": 981,
+      "Model": "BENCH_NW_CITY_02.ASC"
+    },
+    {
+      "Scheme": "BENCH",
+      "X": 7100,
+      "Y": 277,
+      "Z": 3109,
+      "Model": "BENCH_NW_CITY_02.ASC"
+    },
+    {
+      "Scheme": "BENCH",
+      "X": 8124,
+      "Y": 269,
+      "Z": 5051,
+      "Model": "BENCH_NW_CITY_02.ASC"
+    },
+    {
+      "Scheme": "REPAIR",
+      "X": 4351,
+      "Y": -19,
+      "Z": -4839,
+      "Model": "REPAIR_PLANK.ASC"
+    },
+    {
+      "Scheme": "BENCH",
+      "X": 2982,
+      "Y": -121,
+      "Z": -5631,
+      "Model": "BENCH_NW_CITY_01.ASC"
+    },
+    {
+      "Scheme": "CHAIR",
+      "X": 2232,
+      "Y": -189,
+      "Z": -524,
+      "Model": "CHAIR_NW_NORMAL_01.ASC"
+    },
+    {
+      "Scheme": "CHAIR",
+      "X": 1976,
+      "Y": -186,
+      "Z": -468,
+      "Model": "CHAIR_NW_NORMAL_01.ASC"
+    },
+    {
+      "Scheme": "BENCH",
+      "X": 6459,
+      "Y": 268,
+      "Z": -3755,
+      "Model": "BENCH_NW_CITY_02.ASC"
+    },
+    {
+      "Scheme": "THRONE",
+      "X": 15712,
+      "Y": 1538,
+      "Z": -318,
+      "Model": "THRONE_NW_CITY_01.ASC"
+    },
+    {
+      "Scheme": "THRONE",
+      "X": 15873,
+      "Y": 1540,
+      "Z": -62,
+      "Model": "THRONE_NW_CITY_01.ASC"
+    },
+    {
+      "Scheme": "BOOK",
+      "X": 14353,
+      "Y": 1232,
+      "Z": -603,
+      "Model": "BOOK_NW_CITY_CUPBOARD_01.ASC"
+    },
+    {
+      "Scheme": "THRONE",
+      "X": 14783,
+      "Y": 1538,
+      "Z": -794,
+      "Model": "THRONE_NW_CITY_01.ASC"
+    },
+    {
+      "Scheme": "BOOK",
+      "X": 14825,
+      "Y": 1672,
+      "Z": -4,
+      "Model": "BOOK_NW_CITY_CUPBOARD_01.ASC"
+    },
+    {
+      "Scheme": "THRONE",
+      "X": 16591,
+      "Y": 1300,
+      "Z": -2664,
+      "Model": "THRONE_NW_CITY_01.ASC"
+    },
+    {
+      "Scheme": "BENCH",
+      "X": 3684,
+      "Y": -185,
+      "Z": 407,
+      "Model": "BENCH_NW_CITY_02.ASC"
+    },
+    {
+      "Scheme": "BOOK",
+      "X": 1026,
+      "Y": -53,
+      "Z": 892,
+      "Model": "BOOK_NW_CITY_CUPBOARD_01.ASC"
+    },
+    {
+      "Scheme": "STOVE",
+      "X": 6205,
+      "Y": 268,
+      "Z": -313,
+      "Model": "STOVE_NW_CITY_01.ASC"
+    },
+    {
+      "Scheme": "CHAIR",
+      "X": 6075,
+      "Y": 270,
+      "Z": -493,
+      "Model": "CHAIR_NW_NORMAL_01.ASC"
+    },
+    {
+      "Scheme": "CHAIR",
+      "X": 6068,
+      "Y": 270,
+      "Z": -691,
+      "Model": "CHAIR_NW_NORMAL_01.ASC"
+    },
+    {
+      "Scheme": "STOVE",
+      "X": 5258,
+      "Y": 159,
+      "Z": -355,
+      "Model": "STOVE_NW_CITY_01.ASC"
+    },
+    {
+      "Scheme": "CHAIR",
+      "X": 7011,
+      "Y": 124,
+      "Z": -265,
+      "Model": "CHAIR_NW_NORMAL_01.ASC"
+    },
+    {
+      "Scheme": "STOVE",
+      "X": 14019,
+      "Y": 1327,
+      "Z": -4265,
+      "Model": "STOVE_NW_CITY_01.ASC"
+    },
+    {
+      "Scheme": "BOOK",
+      "X": 13351,
+      "Y": 1464,
+      "Z": -4002,
+      "Model": "BOOK_NW_CITY_CUPBOARD_01.ASC"
+    },
+    {
+      "Scheme": "BOOK",
+      "X": 14146,
+      "Y": 1462,
+      "Z": -3131,
+      "Model": "BOOK_NW_CITY_CUPBOARD_01.ASC"
+    },
+    {
+      "Scheme": "CHAIR",
+      "X": 13864,
+      "Y": 1335,
+      "Z": -3354,
+      "Model": "CHAIR_NW_EDEL_01.ASC"
+    },
+    {
+      "Scheme": "CHAIR",
+      "X": 13653,
+      "Y": 1334,
+      "Z": -3993,
+      "Model": "CHAIR_NW_EDEL_01.ASC"
+    },
+    {
+      "Scheme": "THRONE",
+      "X": 15276,
+      "Y": 1329,
+      "Z": -4064,
+      "Model": "THRONE_NW_CITY_01.ASC"
+    },
+    {
+      "Scheme": "THRONE",
+      "X": 14645,
+      "Y": 1329,
+      "Z": -4684,
+      "Model": "THRONE_NW_CITY_01.ASC"
+    },
+    {
+      "Scheme": "CHAIR",
+      "X": 15111,
+      "Y": 1544,
+      "Z": -653,
+      "Model": "CHAIR_NW_EDEL_01.ASC"
+    },
+    {
+      "Scheme": "CHAIR",
+      "X": 15444,
+      "Y": 1542,
+      "Z": 571,
+      "Model": "CHAIR_NW_EDEL_01.ASC"
+    },
+    {
+      "Scheme": "BOOK",
+      "X": 14457,
+      "Y": 1671,
+      "Z": -1001,
+      "Model": "BOOK_NW_CITY_CUPBOARD_01.ASC"
+    },
+    {
+      "Scheme": "BOOK",
+      "X": 14213,
+      "Y": 1672,
+      "Z": -736,
+      "Model": "BOOK_NW_CITY_CUPBOARD_01.ASC"
+    },
+    {
+      "Scheme": "CHAIR",
+      "X": 14201,
+      "Y": 1542,
+      "Z": -510,
+      "Model": "CHAIR_NW_EDEL_01.ASC"
+    },
+    {
+      "Scheme": "CHAIR",
+      "X": 14446,
+      "Y": 1540,
+      "Z": -750,
+      "Model": "CHAIR_NW_EDEL_01.ASC"
+    },
+    {
+      "Scheme": "STOVE",
+      "X": 10916,
+      "Y": 898,
+      "Z": 940,
+      "Model": "STOVE_NW_CITY_01.ASC"
+    },
+    {
+      "Scheme": "CHAIR",
+      "X": 10578,
+      "Y": 906,
+      "Z": 1540,
+      "Model": "CHAIR_NW_EDEL_01.ASC"
+    },
+    {
+      "Scheme": "CHAIR",
+      "X": 11034,
+      "Y": 898,
+      "Z": 1145,
+      "Model": "CHAIR_NW_EDEL_01.ASC"
+    },
+    {
+      "Scheme": "BOOK",
+      "X": 10459,
+      "Y": 1432,
+      "Z": 1171,
+      "Model": "BOOK_NW_CITY_CUPBOARD_01.ASC"
+    },
+    {
+      "Scheme": "THRONE",
+      "X": 10881,
+      "Y": 1301,
+      "Z": 1504,
+      "Model": "THRONE_NW_CITY_01.ASC"
+    },
+    {
+      "Scheme": "BSCOOL",
+      "X": 5385,
+      "Y": -190,
+      "Z": 57,
+      "Model": "BSCOOL_OC.MDS"
+    },
+    {
+      "Scheme": "BENCH",
+      "X": 4835,
+      "Y": -189,
+      "Z": 754,
+      "Model": "BENCH_NW_CITY_01.ASC"
+    },
+    {
+      "Scheme": "STOVE",
+      "X": 4430,
+      "Y": -189,
+      "Z": 839,
+      "Model": "STOVE_NW_CITY_01.ASC"
+    },
+    {
+      "Scheme": "SMOKE",
+      "X": 6898,
+      "Y": 298,
+      "Z": 2711,
+      "Model": "SMOKE_WATERPIPE.MDS"
+    },
+    {
+      "Scheme": "CHAIR",
+      "X": 5485,
+      "Y": 299,
+      "Z": 2655,
+      "Model": "CHAIR_NW_NORMAL_01.ASC"
+    },
+    {
+      "Scheme": "THRONE",
+      "X": 3146,
+      "Y": -113,
+      "Z": -2577,
+      "Model": "THRONE_NW_CITY_01.ASC"
+    },
+    {
+      "Scheme": "STOVE",
+      "X": 3517,
+      "Y": -118,
+      "Z": -2338,
+      "Model": "STOVE_NW_CITY_01.ASC"
+    },
+    {
+      "Scheme": "SMOKE",
+      "X": 6787,
+      "Y": 283,
+      "Z": 3160,
+      "Model": "SMOKE_WATERPIPE.MDS"
+    },
+    {
+      "Scheme": "SMOKE",
+      "X": 6741,
+      "Y": 293,
+      "Z": 2972,
+      "Model": "SMOKE_WATERPIPE.MDS"
+    },
+    {
+      "Scheme": "THRONE",
+      "X": 8638,
+      "Y": 273,
+      "Z": 3358,
+      "Model": "THRONE_NW_CITY_01.ASC"
+    },
+    {
+      "Scheme": "STOVE",
+      "X": 8833,
+      "Y": 268,
+      "Z": 3108,
+      "Model": "STOVE_NW_CITY_01.ASC"
+    },
+    {
+      "Scheme": "THRONE",
+      "X": 8197,
+      "Y": 269,
+      "Z": 2900,
+      "Model": "THRONE_NW_CITY_01.ASC"
+    },
+    {
+      "Scheme": "BENCH",
+      "X": -239,
+      "Y": -165,
+      "Z": 117,
+      "Model": "BENCH_NW_CITY_01.ASC"
+    },
+    {
+      "Scheme": "BENCH",
+      "X": 3382,
+      "Y": -188,
+      "Z": 3303,
+      "Model": "BENCH_NW_CITY_01.ASC"
+    },
+    {
+      "Scheme": "STOVE",
+      "X": 2860,
+      "Y": -183,
+      "Z": -85,
+      "Model": "STOVE_NW_CITY_01.ASC"
+    },
+    {
+      "Scheme": "HERB",
+      "X": 2734,
+      "Y": -187,
+      "Z": 703,
+      "Model": "HERB_NW_MISC_01.ASC"
+    },
+    {
+      "Scheme": "HERB",
+      "X": 3189,
+      "Y": -142,
+      "Z": -1432,
+      "Model": "HERB_NW_MISC_01.ASC"
+    },
+    {
+      "Scheme": "HERB",
+      "X": 2750,
+      "Y": -187,
+      "Z": 201,
+      "Model": "HERB_NW_MISC_01.ASC"
+    },
+    {
+      "Scheme": "REPAIR",
+      "X": 3169,
+      "Y": -91,
+      "Z": 565,
+      "Model": "REPAIR_PLANK.ASC"
+    },
+    {
+      "Scheme": "STOVE",
+      "X": 2268,
+      "Y": -188,
+      "Z": 347,
+      "Model": "STOVE_NW_CITY_01.ASC"
+    },
+    {
+      "Scheme": "THRONE",
+      "X": 7269,
+      "Y": -640,
+      "Z": 4267,
+      "Model": "THRONE_NW_CITY_01.ASC"
+    },
+    {
+      "Scheme": "BENCH",
+      "X": -6869,
+      "Y": -239,
+      "Z": -12329,
+      "Model": "BENCH_NW_CITY_01.ASC"
+    },
+    {
+      "Scheme": "BENCH",
+      "X": -7670,
+      "Y": -218,
+      "Z": -11941,
+      "Model": "BENCH_NW_CITY_01.ASC"
+    },
+    {
+      "Scheme": "BENCH",
+      "X": -1277,
+      "Y": -178,
+      "Z": -3658,
+      "Model": "BENCH_NW_CITY_01.ASC"
+    },
+    {
+      "Scheme": "CHAIR",
+      "X": 4654,
+      "Y": 751,
+      "Z": 6115,
+      "Model": "CHAIR_NW_NORMAL_01.ASC"
+    },
+    {
+      "Scheme": "BSCOOL",
+      "X": 4409,
+      "Y": 748,
+      "Z": 5467,
+      "Model": "BSCOOL_OC.MDS"
+    },
+    {
+      "Scheme": "THRONE",
+      "X": 2796,
+      "Y": 756,
+      "Z": 7840,
+      "Model": "THRONE_NW_CITY_01.ASC"
+    },
+    {
+      "Scheme": "BOOK",
+      "X": 2405,
+      "Y": 882,
+      "Z": 7990,
+      "Model": "BOOK_NW_CITY_CUPBOARD_01.ASC"
+    },
+    {
+      "Scheme": "BENCH",
+      "X": 9980,
+      "Y": 895,
+      "Z": -3819,
+      "Model": "BENCH_NW_CITY_02.ASC"
+    },
+    {
+      "Scheme": "BENCH",
+      "X": 10647,
+      "Y": 901,
+      "Z": -5660,
+      "Model": "BENCH_NW_CITY_02.ASC"
+    },
+    {
+      "Scheme": "BENCH",
+      "X": 10230,
+      "Y": 898,
+      "Z": -5457,
+      "Model": "BENCH_NW_CITY_02.ASC"
+    },
+    {
+      "Scheme": "BENCH",
+      "X": 11381,
+      "Y": 897,
+      "Z": -2440,
+      "Model": "BENCH_NW_CITY_02.ASC"
+    },
+    {
+      "Scheme": "BENCH",
+      "X": 11007,
+      "Y": 894,
+      "Z": 565,
+      "Model": "BENCH_NW_CITY_02.ASC"
+    },
+    {
+      "Scheme": "BENCH",
+      "X": 12433,
+      "Y": 896,
+      "Z": 271,
+      "Model": "BENCH_NW_CITY_02.ASC"
+    },
+    {
+      "Scheme": "THRONE",
+      "X": 2314,
+      "Y": -185,
+      "Z": -2684,
+      "Model": "THRONE_NW_CITY_01.ASC"
+    },
+    {
+      "Scheme": "PAN",
+      "X": -3757,
+      "Y": -453,
+      "Z": -18936,
+      "Model": "PAN_OC.MDS"
+    },
+    {
+      "Scheme": "SMOKE",
+      "X": -4377,
+      "Y": -471,
+      "Z": -17362,
+      "Model": "SMOKE_WATERPIPE.MDS"
+    },
+    {
+      "Scheme": "PAN",
+      "X": -8554,
+      "Y": -205,
+      "Z": -6035,
+      "Model": "PAN_OC.MDS"
+    },
+    {
+      "Scheme": "BENCH",
+      "X": -7848,
+      "Y": -150,
+      "Z": -5581,
+      "Model": "BENCH_NW_CITY_02.ASC"
+    },
+    {
+      "Scheme": "PAN",
+      "X": -3349,
+      "Y": -437,
+      "Z": 11784,
+      "Model": "PAN_OC.MDS"
+    },
+    {
+      "Scheme": "INNOS",
+      "X": 2570,
+      "Y": -642,
+      "Z": 5570,
+      "Model": "INNOS_BELIAR_ADDON_01.ASC"
+    },
+    {
+      "Scheme": "BEDHIGH",
+      "X": -5046,
+      "Y": -187,
+      "Z": -10619,
+      "Model": "BEDHIGH_PSI.ASC"
+    },
+    {
+      "Scheme": "BEDHIGH",
+      "X": -6127,
+      "Y": -212,
+      "Z": -11406,
+      "Model": "BEDHIGH_PSI.ASC"
+    },
+    {
+      "Scheme": "BEDHIGH",
+      "X": -4158,
+      "Y": -444,
+      "Z": -17212,
+      "Model": "BEDHIGH_PSI.ASC"
+    },
+    {
+      "Scheme": "BEDHIGH",
+      "X": -3672,
+      "Y": -463,
+      "Z": -19196,
+      "Model": "BEDHIGH_PSI.ASC"
+    },
+    {
+      "Scheme": "BEDHIGH",
+      "X": -8271,
+      "Y": -144,
+      "Z": -6359,
+      "Model": "BEDHIGH_PSI.ASC"
+    },
+    {
+      "Scheme": "BEDHIGH",
+      "X": -2995,
+      "Y": -406,
+      "Z": 11038,
+      "Model": "BEDHIGH_PSI.ASC"
+    },
+    {
+      "Scheme": "BEDHIGH",
+      "X": -2919,
+      "Y": -407,
+      "Z": 11381,
+      "Model": "BEDHIGH_PSI.ASC"
+    },
+    {
+      "Scheme": "BEDHIGH",
+      "X": 30704,
+      "Y": 5149,
+      "Z": -15090,
+      "Model": "BEDHIGH_NW_NORMAL_01.ASC"
+    },
+    {
+      "Scheme": "BEDHIGH",
+      "X": 17414,
+      "Y": 3167,
+      "Z": -20818,
+      "Model": "BEDHIGH_NW_NORMAL_01.ASC"
+    },
+    {
+      "Scheme": "BEDHIGH",
+      "X": 83071,
+      "Y": 3493,
+      "Z": 28649,
+      "Model": "BEDHIGH_PSI.ASC"
+    },
+    {
+      "Scheme": "BEDHIGH",
+      "X": 83234,
+      "Y": 3493,
+      "Z": 28919,
+      "Model": "BEDHIGH_PSI.ASC"
+    },
+    {
+      "Scheme": "BEDHIGH",
+      "X": 80533,
+      "Y": 5004,
+      "Z": 26206,
+      "Model": "BEDHIGH_PC.ASC"
+    },
+    {
+      "Scheme": "BEDHIGH",
+      "X": -10327,
+      "Y": 723,
+      "Z": -19593,
+      "Model": "BEDHIGH_NW_MASTER_01.ASC"
+    },
+    {
+      "Scheme": "BEDHIGH",
+      "X": -10328,
+      "Y": 187,
+      "Z": -18968,
+      "Model": "BEDHIGH_NW_NORMAL_01.ASC"
+    },
+    {
+      "Scheme": "BEDHIGH",
+      "X": -10600,
+      "Y": 188,
+      "Z": -18957,
+      "Model": "BEDHIGH_NW_NORMAL_01.ASC"
+    },
+    {
+      "Scheme": "BEDHIGH",
+      "X": -10663,
+      "Y": 192,
+      "Z": -18475,
+      "Model": "BEDHIGH_NW_NORMAL_01.ASC"
+    },
+    {
+      "Scheme": "BEDHIGH",
+      "X": -10335,
+      "Y": 191,
+      "Z": -18485,
+      "Model": "BEDHIGH_NW_NORMAL_01.ASC"
+    },
+    {
+      "Scheme": "BEDHIGH",
+      "X": -9706,
+      "Y": 190,
+      "Z": -18990,
+      "Model": "BEDHIGH_NW_NORMAL_01.ASC"
+    },
+    {
+      "Scheme": "BEDHIGH",
+      "X": -9650,
+      "Y": 185,
+      "Z": -18514,
+      "Model": "BEDHIGH_NW_NORMAL_01.ASC"
+    },
+    {
+      "Scheme": "BEDHIGH",
+      "X": 51890,
+      "Y": 4989,
+      "Z": 18829,
+      "Model": "BEDHIGH_NW_MASTER_01.ASC"
+    },
+    {
+      "Scheme": "BEDHIGH",
+      "X": 51276,
+      "Y": 4990,
+      "Z": 19865,
+      "Model": "BEDHIGH_NW_MASTER_01.ASC"
+    },
+    {
+      "Scheme": "BEDHIGH",
+      "X": 49486,
+      "Y": 4996,
+      "Z": 22866,
+      "Model": "BEDHIGH_NW_MASTER_01.ASC"
+    },
+    {
+      "Scheme": "BEDHIGH",
+      "X": 50115,
+      "Y": 4996,
+      "Z": 21834,
+      "Model": "BEDHIGH_NW_MASTER_01.ASC"
+    },
+    {
+      "Scheme": "BEDHIGH",
+      "X": 47699,
+      "Y": 4991,
+      "Z": 21245,
+      "Model": "BEDHIGH_NW_NORMAL_01.ASC"
+    },
+    {
+      "Scheme": "BEDHIGH",
+      "X": 47842,
+      "Y": 4992,
+      "Z": 22042,
+      "Model": "BEDHIGH_NW_NORMAL_01.ASC"
+    },
+    {
+      "Scheme": "BEDHIGH",
+      "X": 48148,
+      "Y": 4993,
+      "Z": 21516,
+      "Model": "BEDHIGH_NW_NORMAL_01.ASC"
+    },
+    {
+      "Scheme": "BEDHIGH",
+      "X": 47392,
+      "Y": 4992,
+      "Z": 21755,
+      "Model": "BEDHIGH_NW_NORMAL_01.ASC"
+    },
+    {
+      "Scheme": "BEDHIGH",
+      "X": 46940,
+      "Y": 4992,
+      "Z": 20800,
+      "Model": "BEDHIGH_NW_NORMAL_01.ASC"
+    },
+    {
+      "Scheme": "BEDHIGH",
+      "X": 46498,
+      "Y": 4992,
+      "Z": 20528,
+      "Model": "BEDHIGH_NW_NORMAL_01.ASC"
+    },
+    {
+      "Scheme": "BEDHIGH",
+      "X": 46640,
+      "Y": 4993,
+      "Z": 21307,
+      "Model": "BEDHIGH_NW_NORMAL_01.ASC"
+    },
+    {
+      "Scheme": "BEDHIGH",
+      "X": 46198,
+      "Y": 4992,
+      "Z": 21033,
+      "Model": "BEDHIGH_NW_NORMAL_01.ASC"
+    },
+    {
+      "Scheme": "BEDHIGH",
+      "X": 48896,
+      "Y": 4991,
+      "Z": 17563,
+      "Model": "BEDHIGH_NW_NORMAL_01.ASC"
+    },
+    {
+      "Scheme": "BEDHIGH",
+      "X": 48443,
+      "Y": 4992,
+      "Z": 17297,
+      "Model": "BEDHIGH_NW_NORMAL_01.ASC"
+    },
+    {
+      "Scheme": "BEDHIGH",
+      "X": 48745,
+      "Y": 4992,
+      "Z": 16797,
+      "Model": "BEDHIGH_NW_NORMAL_01.ASC"
+    },
+    {
+      "Scheme": "BEDHIGH",
+      "X": 49209,
+      "Y": 4991,
+      "Z": 17050,
+      "Model": "BEDHIGH_NW_NORMAL_01.ASC"
+    },
+    {
+      "Scheme": "BEDHIGH",
+      "X": 49651,
+      "Y": 4992,
+      "Z": 18014,
+      "Model": "BEDHIGH_NW_NORMAL_01.ASC"
+    },
+    {
+      "Scheme": "BEDHIGH",
+      "X": 50096,
+      "Y": 4991,
+      "Z": 18291,
+      "Model": "BEDHIGH_NW_NORMAL_01.ASC"
+    },
+    {
+      "Scheme": "BEDHIGH",
+      "X": 49956,
+      "Y": 4992,
+      "Z": 17503,
+      "Model": "BEDHIGH_NW_NORMAL_01.ASC"
+    },
+    {
+      "Scheme": "BEDHIGH",
+      "X": 50403,
+      "Y": 4992,
+      "Z": 17775,
+      "Model": "BEDHIGH_NW_NORMAL_01.ASC"
+    },
+    {
+      "Scheme": "BEDHIGH",
+      "X": 50942,
+      "Y": 4992,
+      "Z": 18202,
+      "Model": "BEDHIGH_NW_MASTER_01.ASC"
+    },
+    {
+      "Scheme": "BEDHIGH",
+      "X": 47988,
+      "Y": 4991,
+      "Z": 22128,
+      "Model": "BEDHIGH_NW_MASTER_01.ASC"
+    },
+    {
+      "Scheme": "BEDHIGH",
+      "X": 49369,
+      "Y": 4998,
+      "Z": 21430,
+      "Model": "BEDHIGH_NW_MASTER_01.ASC"
+    },
+    {
+      "Scheme": "BEDHIGH",
+      "X": 57625,
+      "Y": 1914,
+      "Z": -28367,
+      "Model": "BEDHIGH_PSI.ASC"
+    },
+    {
+      "Scheme": "BEDHIGH",
+      "X": 70538,
+      "Y": 1675,
+      "Z": -24320,
+      "Model": "BEDHIGH_PSI.ASC"
+    },
+    {
+      "Scheme": "BEDHIGH",
+      "X": 70342,
+      "Y": 1680,
+      "Z": -24022,
+      "Model": "BEDHIGH_PSI.ASC"
+    },
+    {
+      "Scheme": "BEDHIGH",
+      "X": 52992,
+      "Y": 1641,
+      "Z": -11006,
+      "Model": "BEDHIGH_NW_NORMAL_01.ASC"
+    },
+    {
+      "Scheme": "BEDHIGH",
+      "X": 67362,
+      "Y": 3969,
+      "Z": -21903,
+      "Model": "BEDHIGH_NW_NORMAL_01.ASC"
+    },
+    {
+      "Scheme": "BEDHIGH",
+      "X": 64551,
+      "Y": 3985,
+      "Z": -22136,
+      "Model": "BEDHIGH_NW_NORMAL_01.ASC"
+    },
+    {
+      "Scheme": "BEDHIGH",
+      "X": 56895,
+      "Y": 1903,
+      "Z": -2073,
+      "Model": "BEDHIGH_NW_NORMAL_01.ASC"
+    },
+    {
+      "Scheme": "BEDHIGH",
+      "X": 56901,
+      "Y": 1902,
+      "Z": -1674,
+      "Model": "BEDHIGH_NW_NORMAL_01.ASC"
+    },
+    {
+      "Scheme": "BEDHIGH",
+      "X": 74397,
+      "Y": 3829,
+      "Z": -10193,
+      "Model": "BEDHIGH_NW_MASTER_01.ASC"
+    },
+    {
+      "Scheme": "BEDHIGH",
+      "X": 74344,
+      "Y": 3830,
+      "Z": -9604,
+      "Model": "BEDHIGH_NW_MASTER_01.ASC"
+    },
+    {
+      "Scheme": "BEDHIGH",
+      "X": 74620,
+      "Y": 3832,
+      "Z": -12597,
+      "Model": "BEDHIGH_NW_NORMAL_01.ASC"
+    },
+    {
+      "Scheme": "BEDHIGH",
+      "X": 74689,
+      "Y": 3513,
+      "Z": -13229,
+      "Model": "BEDHIGH_NW_NORMAL_01.ASC"
+    },
+    {
+      "Scheme": "BEDHIGH",
+      "X": 74682,
+      "Y": 3513,
+      "Z": -12955,
+      "Model": "BEDHIGH_NW_NORMAL_01.ASC"
+    },
+    {
+      "Scheme": "BEDHIGH",
+      "X": 74716,
+      "Y": 3512,
+      "Z": -13520,
+      "Model": "BEDHIGH_NW_NORMAL_01.ASC"
+    },
+    {
+      "Scheme": "BEDHIGH",
+      "X": 74719,
+      "Y": 3510,
+      "Z": -12429,
+      "Model": "BEDHIGH_NW_NORMAL_01.ASC"
+    },
+    {
+      "Scheme": "BEDHIGH",
+      "X": 75193,
+      "Y": 3513,
+      "Z": -13507,
+      "Model": "BEDHIGH_NW_NORMAL_01.ASC"
+    },
+    {
+      "Scheme": "BEDHIGH",
+      "X": 75159,
+      "Y": 3512,
+      "Z": -13206,
+      "Model": "BEDHIGH_NW_NORMAL_01.ASC"
+    },
+    {
+      "Scheme": "BEDHIGH",
+      "X": 75143,
+      "Y": 3512,
+      "Z": -12342,
+      "Model": "BEDHIGH_NW_NORMAL_01.ASC"
+    },
+    {
+      "Scheme": "BEDHIGH",
+      "X": 73120,
+      "Y": 3158,
+      "Z": -13507,
+      "Model": "BEDHIGH_NW_NORMAL_01.ASC"
+    },
+    {
+      "Scheme": "BEDHIGH",
+      "X": 72490,
+      "Y": 3154,
+      "Z": -13787,
+      "Model": "BEDHIGH_NW_NORMAL_01.ASC"
+    },
+    {
+      "Scheme": "BEDHIGH",
+      "X": 73280,
+      "Y": 3154,
+      "Z": -13117,
+      "Model": "BEDHIGH_NW_NORMAL_01.ASC"
+    },
+    {
+      "Scheme": "BEDHIGH",
+      "X": 72876,
+      "Y": 3156,
+      "Z": -13883,
+      "Model": "BEDHIGH_NW_NORMAL_01.ASC"
+    },
+    {
+      "Scheme": "BEDHIGH",
+      "X": 76108,
+      "Y": 3833,
+      "Z": -13189,
+      "Model": "BEDHIGH_NW_NORMAL_01.ASC"
+    },
+    {
+      "Scheme": "BEDHIGH",
+      "X": 75673,
+      "Y": 3832,
+      "Z": -13202,
+      "Model": "BEDHIGH_NW_NORMAL_01.ASC"
+    },
+    {
+      "Scheme": "BEDHIGH",
+      "X": 72455,
+      "Y": 3156,
+      "Z": -13431,
+      "Model": "BEDHIGH_NW_NORMAL_01.ASC"
+    },
+    {
+      "Scheme": "BEDHIGH",
+      "X": 72542,
+      "Y": 3158,
+      "Z": -13101,
+      "Model": "BEDHIGH_NW_NORMAL_01.ASC"
+    },
+    {
+      "Scheme": "BEDHIGH",
+      "X": 50486,
+      "Y": 2963,
+      "Z": -18570,
+      "Model": "BEDHIGH_NW_NORMAL_01.ASC"
+    },
+    {
+      "Scheme": "BEDHIGH",
+      "X": 50475,
+      "Y": 2962,
+      "Z": -18658,
+      "Model": "BEDHIGH_NW_NORMAL_01.ASC"
+    },
+    {
+      "Scheme": "BEDHIGH",
+      "X": 65996,
+      "Y": 3840,
+      "Z": -25238,
+      "Model": "BEDHIGH_NW_NORMAL_01.ASC"
+    },
+    {
+      "Scheme": "BEDHIGH",
+      "X": 36496,
+      "Y": 4112,
+      "Z": -2505,
+      "Model": "BEDHIGH_NW_NORMAL_01.ASC"
+    },
+    {
+      "Scheme": "BEDHIGH",
+      "X": 36566,
+      "Y": 4105,
+      "Z": -1932,
+      "Model": "BEDHIGH_NW_NORMAL_01.ASC"
+    },
+    {
+      "Scheme": "BEDHIGH",
+      "X": 31103,
+      "Y": 3445,
+      "Z": 8691,
+      "Model": "BEDHIGH_NW_NORMAL_01.ASC"
+    },
+    {
+      "Scheme": "BEDHIGH",
+      "X": 31382,
+      "Y": 3445,
+      "Z": 8466,
+      "Model": "BEDHIGH_NW_NORMAL_01.ASC"
+    },
+    {
+      "Scheme": "BEDHIGH",
+      "X": -1487,
+      "Y": 2407,
+      "Z": 16757,
+      "Model": "BEDHIGH_NW_NORMAL_01.ASC"
+    },
+    {
+      "Scheme": "BEDHIGH",
+      "X": 13864,
+      "Y": 1589,
+      "Z": -13811,
+      "Model": "BEDHIGH_NW_NORMAL_01.ASC"
+    },
+    {
+      "Scheme": "BEDHIGH",
+      "X": 14236,
+      "Y": 1589,
+      "Z": -13917,
+      "Model": "BEDHIGH_NW_NORMAL_01.ASC"
+    },
+    {
+      "Scheme": "BEDHIGH",
+      "X": 14466,
+      "Y": 1789,
+      "Z": -16537,
+      "Model": "BEDHIGH_NW_NORMAL_01.ASC"
+    },
+    {
+      "Scheme": "BEDHIGH",
+      "X": 14663,
+      "Y": 1792,
+      "Z": -16878,
+      "Model": "BEDHIGH_NW_NORMAL_01.ASC"
+    },
+    {
+      "Scheme": "BEDHIGH",
+      "X": 15118,
+      "Y": 1792,
+      "Z": -16699,
+      "Model": "BEDHIGH_NW_NORMAL_01.ASC"
+    },
+    {
+      "Scheme": "BEDHIGH",
+      "X": 4938,
+      "Y": 163,
+      "Z": -590,
+      "Model": "BEDHIGH_NW_NORMAL_01.ASC"
+    },
+    {
+      "Scheme": "BEDHIGH",
+      "X": 14849,
+      "Y": 1326,
+      "Z": -3517,
+      "Model": "BEDHIGH_NW_NORMAL_01.ASC"
+    },
+    {
+      "Scheme": "BEDHIGH",
+      "X": 4827,
+      "Y": 741,
+      "Z": 9225,
+      "Model": "BEDHIGH_NW_NORMAL_01.ASC"
+    },
+    {
+      "Scheme": "BEDHIGH",
+      "X": 5124,
+      "Y": 744,
+      "Z": 8638,
+      "Model": "BEDHIGH_NW_NORMAL_01.ASC"
+    },
+    {
+      "Scheme": "BEDHIGH",
+      "X": 11673,
+      "Y": 896,
+      "Z": 3326,
+      "Model": "BEDHIGH_NW_MASTER_01.ASC"
+    },
+    {
+      "Scheme": "BEDHIGH",
+      "X": 10364,
+      "Y": 1293,
+      "Z": 1593,
+      "Model": "BEDHIGH_NW_MASTER_01.ASC"
+    },
+    {
+      "Scheme": "BEDHIGH",
+      "X": 10067,
+      "Y": 1299,
+      "Z": -2791,
+      "Model": "BEDHIGH_NW_MASTER_01.ASC"
+    },
+    {
+      "Scheme": "BEDHIGH",
+      "X": 16575,
+      "Y": 1298,
+      "Z": -2955,
+      "Model": "BEDHIGH_NW_MASTER_01.ASC"
+    },
+    {
+      "Scheme": "BEDHIGH",
+      "X": 12513,
+      "Y": 1292,
+      "Z": -4199,
+      "Model": "BEDHIGH_NW_MASTER_01.ASC"
+    },
+    {
+      "Scheme": "BEDHIGH",
+      "X": 12357,
+      "Y": 1293,
+      "Z": -4759,
+      "Model": "BEDHIGH_NW_MASTER_01.ASC"
+    },
+    {
+      "Scheme": "BEDHIGH",
+      "X": 8250,
+      "Y": 270,
+      "Z": 3804,
+      "Model": "BEDHIGH_NW_EDEL_01.ASC"
+    },
+    {
+      "Scheme": "BEDHIGH",
+      "X": 9130,
+      "Y": 276,
+      "Z": 3360,
+      "Model": "BEDHIGH_NW_EDEL_01.ASC"
+    },
+    {
+      "Scheme": "BEDHIGH",
+      "X": 2283,
+      "Y": -185,
+      "Z": -3269,
+      "Model": "BEDHIGH_NW_EDEL_01.ASC"
+    },
+    {
+      "Scheme": "BEDHIGH",
+      "X": 2233,
+      "Y": 97,
+      "Z": -2556,
+      "Model": "BEDHIGH_NW_EDEL_01.ASC"
+    },
+    {
+      "Scheme": "BEDHIGH",
+      "X": 2141,
+      "Y": 98,
+      "Z": -2717,
+      "Model": "BEDHIGH_NW_EDEL_01.ASC"
+    },
+    {
+      "Scheme": "BEDHIGH",
+      "X": 2318,
+      "Y": 98,
+      "Z": -3517,
+      "Model": "BEDHIGH_NW_EDEL_01.ASC"
+    },
+    {
+      "Scheme": "BEDHIGH",
+      "X": 8692,
+      "Y": 571,
+      "Z": 3119,
+      "Model": "BEDHIGH_NW_EDEL_01.ASC"
+    },
+    {
+      "Scheme": "BEDHIGH",
+      "X": 8949,
+      "Y": 570,
+      "Z": 3238,
+      "Model": "BEDHIGH_NW_EDEL_01.ASC"
+    },
+    {
+      "Scheme": "BEDHIGH",
+      "X": 11432,
+      "Y": 898,
+      "Z": 3707,
+      "Model": "BEDHIGH_NW_MASTER_01.ASC"
+    },
+    {
+      "Scheme": "BEDHIGH",
+      "X": 15078,
+      "Y": 897,
+      "Z": -4315,
+      "Model": "BEDHIGH_NW_MASTER_01.ASC"
+    },
+    {
+      "Scheme": "BEDHIGH",
+      "X": 12623,
+      "Y": 1298,
+      "Z": -4840,
+      "Model": "BEDHIGH_NW_MASTER_01.ASC"
+    },
+    {
+      "Scheme": "BEDHIGH",
+      "X": 10281,
+      "Y": 1302,
+      "Z": -2558,
+      "Model": "BEDHIGH_NW_MASTER_01.ASC"
+    },
+    {
+      "Scheme": "BEDHIGH",
+      "X": 7296,
+      "Y": -639,
+      "Z": 4593,
+      "Model": "BEDHIGH_NW_NORMAL_01.ASC"
+    },
+    {
+      "Scheme": "BEDHIGH",
+      "X": 7820,
+      "Y": -638,
+      "Z": 4919,
+      "Model": "BEDHIGH_NW_NORMAL_01.ASC"
+    },
+    {
+      "Scheme": "BEDHIGH",
+      "X": 8203,
+      "Y": -644,
+      "Z": 4996,
+      "Model": "BEDHIGH_NW_NORMAL_01.ASC"
+    },
+    {
+      "Scheme": "BEDHIGH",
+      "X": 8358,
+      "Y": 271,
+      "Z": 3493,
+      "Model": "BEDHIGH_NW_EDEL_01.ASC"
+    },
+    {
+      "Scheme": "BEDHIGH",
+      "X": 7129,
+      "Y": 265,
+      "Z": -2521,
+      "Model": "BEDHIGH_NW_EDEL_01.ASC"
+    },
+    {
+      "Scheme": "BEDHIGH",
+      "X": 3665,
+      "Y": -124,
+      "Z": -7194,
+      "Model": "BEDHIGH_NW_NORMAL_01.ASC"
+    },
+    {
+      "Scheme": "BEDHIGH",
+      "X": 12340,
+      "Y": 1299,
+      "Z": -4338,
+      "Model": "BEDHIGH_NW_MASTER_01.ASC"
+    },
+    {
+      "Scheme": "BEDHIGH",
+      "X": 10564,
+      "Y": 1299,
+      "Z": 958,
+      "Model": "BEDHIGH_NW_MASTER_01.ASC"
+    },
+    {
+      "Scheme": "BEDHIGH",
+      "X": 3054,
+      "Y": -118,
+      "Z": -5780,
+      "Model": "BEDHIGH_NW_NORMAL_01.ASC"
+    },
+    {
+      "Scheme": "BEDHIGH",
+      "X": 2159,
+      "Y": -190,
+      "Z": 614,
+      "Model": "BEDHIGH_NW_NORMAL_01.ASC"
+    },
+    {
+      "Scheme": "BEDHIGH",
+      "X": 3907,
+      "Y": 747,
+      "Z": 8706,
+      "Model": "BEDHIGH_NW_NORMAL_01.ASC"
+    },
+    {
+      "Scheme": "BEDHIGH",
+      "X": 4177,
+      "Y": 749,
+      "Z": 8855,
+      "Model": "BEDHIGH_NW_NORMAL_01.ASC"
+    },
+    {
+      "Scheme": "BEDHIGH",
+      "X": 4536,
+      "Y": 746,
+      "Z": 9081,
+      "Model": "BEDHIGH_NW_NORMAL_01.ASC"
+    },
+    {
+      "Scheme": "BEDHIGH",
+      "X": 5069,
+      "Y": 748,
+      "Z": 9379,
+      "Model": "BEDHIGH_NW_NORMAL_01.ASC"
+    },
+    {
+      "Scheme": "BEDHIGH",
+      "X": 5404,
+      "Y": 748,
+      "Z": 8771,
+      "Model": "BEDHIGH_NW_NORMAL_01.ASC"
+    },
+    {
+      "Scheme": "BEDHIGH",
+      "X": 5357,
+      "Y": 748,
+      "Z": 9555,
+      "Model": "BEDHIGH_NW_NORMAL_01.ASC"
+    },
+    {
+      "Scheme": "BEDHIGH",
+      "X": 5704,
+      "Y": 748,
+      "Z": 8922,
+      "Model": "BEDHIGH_NW_NORMAL_01.ASC"
+    },
+    {
+      "Scheme": "BEDHIGH",
+      "X": 3127,
+      "Y": -187,
+      "Z": 1428,
+      "Model": "BEDHIGH_NW_NORMAL_01.ASC"
+    },
+    {
+      "Scheme": "BEDHIGH",
+      "X": 2686,
+      "Y": -185,
+      "Z": -454,
+      "Model": "BEDHIGH_NW_NORMAL_01.ASC"
+    },
+    {
+      "Scheme": "BEDHIGH",
+      "X": 4737,
+      "Y": 167,
+      "Z": -1210,
+      "Model": "BEDHIGH_NW_NORMAL_01.ASC"
+    },
+    {
+      "Scheme": "BEDHIGH",
+      "X": 5956,
+      "Y": 268,
+      "Z": 25,
+      "Model": "BEDHIGH_NW_EDEL_01.ASC"
+    },
+    {
+      "Scheme": "BEDHIGH",
+      "X": 8112,
+      "Y": 269,
+      "Z": -2715,
+      "Model": "BEDHIGH_NW_EDEL_01.ASC"
+    },
+    {
+      "Scheme": "BEDHIGH",
+      "X": 6763,
+      "Y": 268,
+      "Z": -4995,
+      "Model": "BEDHIGH_NW_EDEL_01.ASC"
+    },
+    {
+      "Scheme": "BEDHIGH",
+      "X": 5970,
+      "Y": 267,
+      "Z": -5372,
+      "Model": "BEDHIGH_NW_NORMAL_01.ASC"
+    },
+    {
+      "Scheme": "BEDHIGH",
+      "X": 6865,
+      "Y": 123,
+      "Z": 49,
+      "Model": "BEDHIGH_NW_EDEL_01.ASC"
+    },
+    {
+      "Scheme": "BEDHIGH",
+      "X": 7433,
+      "Y": 269,
+      "Z": -2787,
+      "Model": "BEDHIGH_NW_EDEL_01.ASC"
+    },
+    {
+      "Scheme": "BEDHIGH",
+      "X": 3200,
+      "Y": -185,
+      "Z": -122,
+      "Model": "BEDHIGH_NW_NORMAL_01.ASC"
+    },
+    {
+      "Scheme": "BEDHIGH",
+      "X": 3619,
+      "Y": -186,
+      "Z": 1425,
+      "Model": "BEDHIGH_NW_NORMAL_01.ASC"
+    },
+    {
+      "Scheme": "BEDHIGH",
+      "X": 3951,
+      "Y": -194,
+      "Z": 286,
+      "Model": "BEDHIGH_NW_NORMAL_01.ASC"
+    },
+    {
+      "Scheme": "BEDHIGH",
+      "X": 4105,
+      "Y": -116,
+      "Z": -4850,
+      "Model": "BEDHIGH_NW_NORMAL_01.ASC"
+    },
+    {
+      "Scheme": "BEDHIGH",
+      "X": 4422,
+      "Y": -118,
+      "Z": -3400,
+      "Model": "BEDHIGH_NW_NORMAL_01.ASC"
+    },
+    {
+      "Scheme": "BEDHIGH",
+      "X": 1870,
+      "Y": -187,
+      "Z": -5256,
+      "Model": "BEDHIGH_NW_NORMAL_01.ASC"
+    },
+    {
+      "Scheme": "BEDHIGH",
+      "X": 3419,
+      "Y": -117,
+      "Z": -3093,
+      "Model": "BEDHIGH_NW_NORMAL_01.ASC"
+    },
+    {
+      "Scheme": "BEDHIGH",
+      "X": 4033,
+      "Y": -117,
+      "Z": -5347,
+      "Model": "BEDHIGH_NW_NORMAL_01.ASC"
+    },
+    {
+      "Scheme": "BEDHIGH",
+      "X": 2407,
+      "Y": -187,
+      "Z": -4861,
+      "Model": "BEDHIGH_NW_NORMAL_01.ASC"
+    },
+    {
+      "Scheme": "BEDHIGH",
+      "X": 3584,
+      "Y": -118,
+      "Z": -5475,
+      "Model": "BEDHIGH_NW_NORMAL_01.ASC"
+    },
+    {
+      "Scheme": "BEDHIGH",
+      "X": 1296,
+      "Y": -186,
+      "Z": -5517,
+      "Model": "BEDHIGH_NW_NORMAL_01.ASC"
+    },
+    {
+      "Scheme": "BEDHIGH",
+      "X": 851,
+      "Y": -187,
+      "Z": -5156,
+      "Model": "BEDHIGH_NW_NORMAL_01.ASC"
+    },
+    {
+      "Scheme": "BEDHIGH",
+      "X": 990,
+      "Y": -188,
+      "Z": -5719,
+      "Model": "BEDHIGH_NW_NORMAL_01.ASC"
+    },
+    {
+      "Scheme": "BEDHIGH",
+      "X": 4794,
+      "Y": -118,
+      "Z": -3559,
+      "Model": "BEDHIGH_NW_NORMAL_01.ASC"
+    },
+    {
+      "Scheme": "BEDHIGH",
+      "X": 4001,
+      "Y": -117,
+      "Z": -3571,
+      "Model": "BEDHIGH_NW_NORMAL_01.ASC"
+    },
+    {
+      "Scheme": "BEDHIGH",
+      "X": 3972,
+      "Y": -187,
+      "Z": 878,
+      "Model": "BEDHIGH_NW_NORMAL_01.ASC"
+    },
+    {
+      "Scheme": "BEDHIGH",
+      "X": 3452,
+      "Y": -188,
+      "Z": 1755,
+      "Model": "BEDHIGH_NW_NORMAL_01.ASC"
+    },
+    {
+      "Scheme": "BEDHIGH",
+      "X": 15259,
+      "Y": 1536,
+      "Z": 667,
+      "Model": "BEDHIGH_NW_MASTER_01.ASC"
+    },
+    {
+      "Scheme": "BEDHIGH",
+      "X": 15514,
+      "Y": 1541,
+      "Z": 370,
+      "Model": "BEDHIGH_NW_MASTER_01.ASC"
+    },
+    {
+      "Scheme": "BEDHIGH",
+      "X": 17055,
+      "Y": 1300,
+      "Z": -3060,
+      "Model": "BEDHIGH_NW_MASTER_01.ASC"
+    },
+    {
+      "Scheme": "BEDHIGH",
+      "X": 6004,
+      "Y": -639,
+      "Z": 4916,
+      "Model": "BEDHIGH_NW_NORMAL_01.ASC"
+    },
+    {
+      "Scheme": "BEDHIGH",
+      "X": 13984,
+      "Y": 1328,
+      "Z": -3811,
+      "Model": "BEDHIGH_NW_MASTER_01.ASC"
+    },
+    {
+      "Scheme": "BEDHIGH",
+      "X": 8380,
+      "Y": 265,
+      "Z": -2988,
+      "Model": "BEDHIGH_NW_EDEL_01.ASC"
+    },
+    {
+      "Scheme": "BEDHIGH",
+      "X": 7671,
+      "Y": 569,
+      "Z": 3840,
+      "Model": "BEDHIGH_NW_EDEL_01.ASC"
+    },
+    {
+      "Scheme": "BEDHIGH",
+      "X": 7394,
+      "Y": 570,
+      "Z": 3712,
+      "Model": "BEDHIGH_NW_EDEL_01.ASC"
+    },
+    {
+      "Scheme": "BEDHIGH",
+      "X": 8462,
+      "Y": 572,
+      "Z": 3795,
+      "Model": "BEDHIGH_NW_EDEL_01.ASC"
+    },
+    {
+      "Scheme": "BEDHIGH",
+      "X": 8138,
+      "Y": 567,
+      "Z": 3688,
+      "Model": "BEDHIGH_NW_EDEL_01.ASC"
+    },
+    {
+      "Scheme": "BEDHIGH",
+      "X": 8419,
+      "Y": 580,
+      "Z": 3068,
+      "Model": "BEDHIGH_NW_EDEL_01.ASC"
+    },
+    {
+      "Scheme": "BEDHIGH",
+      "X": 7363,
+      "Y": 573,
+      "Z": 3046,
+      "Model": "BEDHIGH_NW_EDEL_01.ASC"
+    },
+    {
+      "Scheme": "BEDHIGH",
+      "X": 3005,
+      "Y": -112,
+      "Z": -2881,
+      "Model": "BEDHIGH_NW_MASTER_01.ASC"
+    },
+    {
+      "Scheme": "BEDHIGH",
+      "X": 3481,
+      "Y": -122,
+      "Z": -2783,
+      "Model": "BEDHIGH_NW_EDEL_01.ASC"
+    },
+    {
+      "Scheme": "BEDHIGH",
+      "X": 3264,
+      "Y": -188,
+      "Z": 2255,
+      "Model": "BEDHIGH_NW_NORMAL_01.ASC"
+    },
+    {
+      "Scheme": "BEDHIGH",
+      "X": 524,
+      "Y": -190,
+      "Z": -6042,
+      "Model": "BEDHIGH_NW_NORMAL_01.ASC"
+    },
+    {
+      "Scheme": "BEDHIGH",
+      "X": 1728,
+      "Y": -190,
+      "Z": 617,
+      "Model": "BEDHIGH_NW_NORMAL_01.ASC"
+    },
+    {
+      "Scheme": "BEDHIGH",
+      "X": 12255,
+      "Y": 902,
+      "Z": 3774,
+      "Model": "BEDHIGH_NW_EDEL_01.ASC"
+    },
+    {
+      "Scheme": "BEDHIGH",
+      "X": 15114,
+      "Y": 1337,
+      "Z": -3796,
+      "Model": "BEDHIGH_NW_NORMAL_01.ASC"
+    },
+    {
+      "Scheme": "BEDHIGH",
+      "X": 14892,
+      "Y": 1321,
+      "Z": -4377,
+      "Model": "BEDHIGH_NW_EDEL_01.ASC"
+    },
+    {
+      "Scheme": "BEDHIGH",
+      "X": 14285,
+      "Y": 1332,
+      "Z": -4088,
+      "Model": "BEDHIGH_NW_EDEL_01.ASC"
+    },
+    {
+      "Scheme": "BEDHIGH",
+      "X": 14489,
+      "Y": 1329,
+      "Z": -4459,
+      "Model": "BEDHIGH_NW_MASTER_01.ASC"
+    },
+    {
+      "Scheme": "BEDHIGH",
+      "X": 15000,
+      "Y": 1324,
+      "Z": -4018,
+      "Model": "BEDHIGH_NW_NORMAL_01.ASC"
+    },
+    {
+      "Scheme": "BEDHIGH",
+      "X": 14430,
+      "Y": 1316,
+      "Z": -3771,
+      "Model": "BEDHIGH_NW_NORMAL_01.ASC"
+    }
+  ]
+}

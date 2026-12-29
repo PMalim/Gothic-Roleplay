@@ -1,0 +1,17 @@
+/* The page "Areas": the list, the map and everything about the chosen area. */
+.split.areas { grid-template-columns: 16rem minmax(0, 1fr) 27rem; }
+.split.areas > .content { overflow: hidden; }
+.area-side { min-height: 0; overflow: auto; border-left: 1px solid var(--line); }
+.area-form { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; padding: 16px 16px 24px; align-content: start; }
+.area-form h2, .area-form p { margin: 0; }
+.area-form .fields { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.area-form .block { padding: 12px; }
+.area-form details.block { padding: 0; }
+.area-form .row > input[type=number] { width: 5rem; }
+.area-form .badge { flex: none; padding: 1px 8px; color: #1a1a1a; background: #ff8c5a; border-radius: 10px; font-size: 12px; }
+.map-banner { position: absolute; top: .8rem; left: 50%; max-width: calc(100% - 2rem); padding: 8px 14px; transform: translateX(-50%); background: #2c2c2cf5; border: 1px solid var(--accent); border-radius: var(--round); pointer-events: none; }
+@media (max-width: 1100px) {
+  .split.areas { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 45vh auto; height: auto; }
+  .split.areas > .side { max-height: 12rem; }
+  .area-side { border-left: 0; }
+}

@@ -1,0 +1,1184 @@
+{
+  "Animations": {},
+  "Bonuses": {},
+  "Items": {
+    "ITFO_ADDON_SHELLFLESH": {
+      "Animation": "ANI_FOODHUGE",
+      "Requires": {},
+      "Effects": [
+        {
+          "type": "health",
+          "Amount": 20
+        }
+      ]
+    },
+    "ITFO_ADDON_RUM": {
+      "Animation": "ANI_POTIONFAST",
+      "Requires": {},
+      "Effects": [
+        {
+          "type": "mana",
+          "Amount": 10
+        }
+      ]
+    },
+    "ITFO_ADDON_GROG": {
+      "Animation": "ANI_POTIONFAST",
+      "Requires": {},
+      "Effects": [
+        {
+          "type": "health",
+          "Amount": 1
+        }
+      ]
+    },
+    "ITFO_ADDON_LOUSHAMMER": {
+      "Animation": "ANI_POTIONFAST",
+      "Requires": {},
+      "Effects": []
+    },
+    "ITFO_ADDON_SCHLAFHAMMER": {
+      "Animation": "ANI_POTIONFAST",
+      "Requires": {},
+      "Effects": []
+    },
+    "ITFO_ADDON_SCHNELLERHERING": {
+      "Animation": "ANI_POTIONFAST",
+      "Requires": {},
+      "Effects": []
+    },
+    "ITFO_ADDON_FIRESTEW": {
+      "Animation": "ANI_RICE",
+      "Requires": {},
+      "Effects": [
+        {
+          "type": "raise",
+          "Attribute": "Strength",
+          "Amount": 1
+        },
+        {
+          "type": "raise",
+          "Amount": 5
+        }
+      ]
+    },
+    "ITFO_ADDON_MEATSOUP": {
+      "Animation": "ANI_RICE",
+      "Requires": {},
+      "Effects": [
+        {
+          "type": "raise",
+          "Attribute": "Strength",
+          "Amount": 1
+        }
+      ]
+    },
+    "ITMI_ADDON_JOINT_01": {
+      "Animation": "ANI_JOINT",
+      "Requires": {},
+      "Effects": []
+    },
+    "ITSE_ADDON_CAVALORNSBEUTEL": {
+      "Animation": "ANI_MAPSEALED",
+      "Requires": {},
+      "Effects": [
+        {
+          "type": "give",
+          "Item": "ITMI_NUGGET",
+          "Amount": 1
+        }
+      ]
+    },
+    "ITMI_ADDON_LENNAR_PAKET": {
+      "Animation": "ANI_MAPSEALED",
+      "Requires": {},
+      "Effects": [
+        {
+          "type": "give",
+          "Item": "ITKE_LOCKPICK",
+          "Amount": 12
+        }
+      ]
+    },
+    "ITPO_ADDON_GEIST_01": {
+      "Animation": "ANI_POTIONFAST",
+      "Requires": {},
+      "Effects": []
+    },
+    "ITPO_ADDON_GEIST_02": {
+      "Animation": "ANI_POTIONFAST",
+      "Requires": {},
+      "Effects": []
+    },
+    "ITPO_HEALTH_ADDON_04": {
+      "Animation": "ANI_POTIONFAST",
+      "Requires": {},
+      "Effects": []
+    },
+    "ITPO_MANA_ADDON_04": {
+      "Animation": "ANI_POTIONFAST",
+      "Requires": {},
+      "Effects": []
+    },
+    "ITAT_MEATBUGFLESH": {
+      "Animation": "ANI_FOODHUGE",
+      "Requires": {},
+      "Effects": [
+        {
+          "type": "health",
+          "Amount": 10
+        }
+      ]
+    },
+    "ITAT_CRAWLERMANDIBLES": {
+      "Animation": "ANI_FOOD",
+      "Requires": {},
+      "Effects": []
+    },
+    "ITAT_STING": {
+      "Animation": "ANI_FOOD",
+      "Requires": {},
+      "Effects": []
+    },
+    "ITFO_APPLE": {
+      "Animation": "ANI_FOOD",
+      "Requires": {},
+      "Effects": [
+        {
+          "type": "health",
+          "Amount": 3
+        }
+      ]
+    },
+    "ITFO_CHEESE": {
+      "Animation": "ANI_FOODHUGE",
+      "Requires": {},
+      "Effects": [
+        {
+          "type": "health",
+          "Amount": 15
+        }
+      ]
+    },
+    "ITFO_BACON": {
+      "Animation": "ANI_FOODHUGE",
+      "Requires": {},
+      "Effects": [
+        {
+          "type": "health",
+          "Amount": 20
+        }
+      ]
+    },
+    "ITFO_BREAD": {
+      "Animation": "ANI_FOODHUGE",
+      "Requires": {},
+      "Effects": [
+        {
+          "type": "health",
+          "Amount": 10
+        }
+      ]
+    },
+    "ITFO_FISH": {
+      "Animation": "ANI_FOODHUGE",
+      "Requires": {},
+      "Effects": [
+        {
+          "type": "health",
+          "Amount": 5
+        }
+      ]
+    },
+    "ITFOMUTTONRAW": {
+      "Animation": "ANI_MEAT",
+      "Requires": {},
+      "Effects": [
+        {
+          "type": "health",
+          "Amount": 6
+        }
+      ]
+    },
+    "ITFOMUTTON": {
+      "Animation": "ANI_MEAT",
+      "Requires": {},
+      "Effects": [
+        {
+          "type": "health",
+          "Amount": 12
+        }
+      ]
+    },
+    "ITFO_STEW": {
+      "Animation": "ANI_RICE",
+      "Requires": {},
+      "Effects": [
+        {
+          "type": "health",
+          "Amount": 20
+        }
+      ]
+    },
+    "ITFO_XPSTEW": {
+      "Animation": "ANI_RICE",
+      "Requires": {},
+      "Effects": [
+        {
+          "type": "health",
+          "Amount": 20
+        },
+        {
+          "type": "raise",
+          "Attribute": "Strength",
+          "Amount": 1
+        }
+      ]
+    },
+    "ITFO_CORAGONSBEER": {
+      "Animation": "ANI_POTIONFAST",
+      "Requires": {},
+      "Effects": [
+        {
+          "type": "raise",
+          "Attribute": "MaxMana",
+          "Amount": 1
+        },
+        {
+          "type": "mana",
+          "Amount": 1
+        },
+        {
+          "type": "raise",
+          "Amount": 3
+        },
+        {
+          "type": "health",
+          "Amount": 3
+        }
+      ]
+    },
+    "ITFO_FISHSOUP": {
+      "Animation": "ANI_RICE",
+      "Requires": {},
+      "Effects": [
+        {
+          "type": "health",
+          "Amount": 10
+        }
+      ]
+    },
+    "ITFO_SAUSAGE": {
+      "Animation": "ANI_FOODHUGE",
+      "Requires": {},
+      "Effects": [
+        {
+          "type": "health",
+          "Amount": 12
+        }
+      ]
+    },
+    "ITFO_HONEY": {
+      "Animation": "ANI_FOODHUGE",
+      "Requires": {},
+      "Effects": [
+        {
+          "type": "health",
+          "Amount": 12
+        }
+      ]
+    },
+    "ITFO_WATER": {
+      "Animation": "ANI_POTION",
+      "Requires": {},
+      "Effects": [
+        {
+          "type": "health",
+          "Amount": 8
+        }
+      ]
+    },
+    "ITFO_BEER": {
+      "Animation": "ANI_POTIONFAST",
+      "Requires": {},
+      "Effects": [
+        {
+          "type": "health",
+          "Amount": 3
+        },
+        {
+          "type": "mana",
+          "Amount": 1
+        }
+      ]
+    },
+    "ITFO_BOOZE": {
+      "Animation": "ANI_POTION",
+      "Requires": {},
+      "Effects": [
+        {
+          "type": "health",
+          "Amount": 4
+        },
+        {
+          "type": "mana",
+          "Amount": 1
+        }
+      ]
+    },
+    "ITFO_WINE": {
+      "Animation": "ANI_POTION",
+      "Requires": {},
+      "Effects": [
+        {
+          "type": "health",
+          "Amount": 2
+        },
+        {
+          "type": "mana",
+          "Amount": 1
+        }
+      ]
+    },
+    "ITFO_MILK": {
+      "Animation": "ANI_POTION",
+      "Requires": {},
+      "Effects": [
+        {
+          "type": "health",
+          "Amount": 5
+        },
+        {
+          "type": "mana",
+          "Amount": 1
+        }
+      ]
+    },
+    "ITMI_JOINT": {
+      "Animation": "ANI_JOINT",
+      "Requires": {},
+      "Effects": []
+    },
+    "ITMI_POCKET": {
+      "Animation": "ANI_MAPSEALED",
+      "Requires": {},
+      "Effects": [
+        {
+          "type": "give",
+          "Item": "ITMI_GOLD",
+          "Amount": 10
+        }
+      ]
+    },
+    "ITPL_WEED": {
+      "Animation": "ANI_FOOD",
+      "Requires": {},
+      "Effects": []
+    },
+    "ITPL_BEET": {
+      "Animation": "ANI_FOOD",
+      "Requires": {},
+      "Effects": [
+        {
+          "type": "health",
+          "Amount": 2
+        }
+      ]
+    },
+    "ITPL_SWAMPHERB": {
+      "Animation": "ANI_FOOD",
+      "Requires": {},
+      "Effects": []
+    },
+    "ITPL_MANA_HERB_01": {
+      "Animation": "ANI_FOOD",
+      "Requires": {},
+      "Effects": [
+        {
+          "type": "mana",
+          "Amount": 10
+        }
+      ]
+    },
+    "ITPL_MANA_HERB_02": {
+      "Animation": "ANI_FOOD",
+      "Requires": {},
+      "Effects": [
+        {
+          "type": "mana",
+          "Amount": 15
+        }
+      ]
+    },
+    "ITPL_MANA_HERB_03": {
+      "Animation": "ANI_FOOD",
+      "Requires": {},
+      "Effects": [
+        {
+          "type": "mana",
+          "Amount": 20
+        }
+      ]
+    },
+    "ITPL_HEALTH_HERB_01": {
+      "Animation": "ANI_FOOD",
+      "Requires": {},
+      "Effects": [
+        {
+          "type": "health",
+          "Amount": 10
+        }
+      ]
+    },
+    "ITPL_HEALTH_HERB_02": {
+      "Animation": "ANI_FOOD",
+      "Requires": {},
+      "Effects": [
+        {
+          "type": "health",
+          "Amount": 20
+        }
+      ]
+    },
+    "ITPL_HEALTH_HERB_03": {
+      "Animation": "ANI_FOOD",
+      "Requires": {},
+      "Effects": [
+        {
+          "type": "health",
+          "Amount": 30
+        }
+      ]
+    },
+    "ITPL_DEX_HERB_01": {
+      "Animation": "ANI_FOOD",
+      "Requires": {},
+      "Effects": [
+        {
+          "type": "raise",
+          "Attribute": "Dexterity",
+          "Amount": 1
+        }
+      ]
+    },
+    "ITPL_STRENGTH_HERB_01": {
+      "Animation": "ANI_FOOD",
+      "Requires": {},
+      "Effects": [
+        {
+          "type": "raise",
+          "Attribute": "Strength",
+          "Amount": 1
+        }
+      ]
+    },
+    "ITPL_SPEED_HERB_01": {
+      "Animation": "ANI_FOOD",
+      "Requires": {},
+      "Effects": [
+        {
+          "type": "bonus",
+          "Bonus": "BONUS_SPRINT",
+          "Seconds": 15
+        }
+      ]
+    },
+    "ITPL_MUSHROOM_01": {
+      "Animation": "ANI_FOOD",
+      "Requires": {},
+      "Effects": [
+        {
+          "type": "health",
+          "Amount": 5
+        }
+      ]
+    },
+    "ITPL_MUSHROOM_02": {
+      "Animation": "ANI_FOOD",
+      "Requires": {},
+      "Effects": [
+        {
+          "type": "health",
+          "Amount": 15
+        }
+      ]
+    },
+    "ITPL_BLUEPLANT": {
+      "Animation": "ANI_FOOD",
+      "Requires": {},
+      "Effects": [
+        {
+          "type": "mana",
+          "Amount": 5
+        },
+        {
+          "type": "health",
+          "Amount": 5
+        }
+      ]
+    },
+    "ITPL_FORESTBERRY": {
+      "Animation": "ANI_FOOD",
+      "Requires": {},
+      "Effects": [
+        {
+          "type": "health",
+          "Amount": 5
+        }
+      ]
+    },
+    "ITPL_PLANEBERRY": {
+      "Animation": "ANI_FOOD",
+      "Requires": {},
+      "Effects": [
+        {
+          "type": "health",
+          "Amount": 5
+        }
+      ]
+    },
+    "ITPL_TEMP_HERB": {
+      "Animation": "ANI_FOOD",
+      "Requires": {},
+      "Effects": [
+        {
+          "type": "health",
+          "Amount": 5
+        }
+      ]
+    },
+    "ITPL_PERM_HERB": {
+      "Animation": "ANI_FOOD",
+      "Requires": {},
+      "Effects": [
+        {
+          "type": "health",
+          "Amount": 5
+        }
+      ]
+    },
+    "ITPO_MANA_01": {
+      "Animation": "ANI_POTIONFAST",
+      "Requires": {},
+      "Effects": [
+        {
+          "type": "mana",
+          "Amount": 50
+        }
+      ]
+    },
+    "ITPO_MANA_02": {
+      "Animation": "ANI_POTIONFAST",
+      "Requires": {},
+      "Effects": [
+        {
+          "type": "mana",
+          "Amount": 75
+        }
+      ]
+    },
+    "ITPO_MANA_03": {
+      "Animation": "ANI_POTIONFAST",
+      "Requires": {},
+      "Effects": [
+        {
+          "type": "mana",
+          "Amount": 100
+        }
+      ]
+    },
+    "ITPO_HEALTH_01": {
+      "Animation": "ANI_POTIONFAST",
+      "Requires": {},
+      "Effects": [
+        {
+          "type": "health",
+          "Amount": 50
+        }
+      ]
+    },
+    "ITPO_HEALTH_02": {
+      "Animation": "ANI_POTIONFAST",
+      "Requires": {},
+      "Effects": [
+        {
+          "type": "health",
+          "Amount": 70
+        }
+      ]
+    },
+    "ITPO_HEALTH_03": {
+      "Animation": "ANI_POTIONFAST",
+      "Requires": {},
+      "Effects": [
+        {
+          "type": "health",
+          "Amount": 100
+        }
+      ]
+    },
+    "ITPO_PERM_STR": {
+      "Animation": "ANI_POTIONFAST",
+      "Requires": {},
+      "Effects": [
+        {
+          "type": "raise",
+          "Attribute": "Strength",
+          "Amount": 3
+        }
+      ]
+    },
+    "ITPO_PERM_DEX": {
+      "Animation": "ANI_POTIONFAST",
+      "Requires": {},
+      "Effects": [
+        {
+          "type": "raise",
+          "Attribute": "Dexterity",
+          "Amount": 3
+        }
+      ]
+    },
+    "ITPO_PERM_HEALTH": {
+      "Animation": "ANI_POTIONFAST",
+      "Requires": {},
+      "Effects": [
+        {
+          "type": "raise",
+          "Amount": 20
+        },
+        {
+          "type": "health",
+          "Amount": 20
+        }
+      ]
+    },
+    "ITPO_PERM_MANA": {
+      "Animation": "ANI_POTIONFAST",
+      "Requires": {},
+      "Effects": [
+        {
+          "type": "raise",
+          "Attribute": "MaxMana",
+          "Amount": 5
+        },
+        {
+          "type": "mana",
+          "Amount": 5
+        }
+      ]
+    },
+    "ITPO_SPEED": {
+      "Animation": "ANI_POTIONFAST",
+      "Requires": {},
+      "Effects": [
+        {
+          "type": "bonus",
+          "Bonus": "BONUS_SPRINT",
+          "Seconds": 300
+        }
+      ]
+    },
+    "ITPO_MEGADRINK": {
+      "Animation": "ANI_POTIONFAST",
+      "Requires": {},
+      "Effects": []
+    },
+    "ITSE_ERZFISCH": {
+      "Animation": "ANI_MAPSEALED",
+      "Requires": {},
+      "Effects": [
+        {
+          "type": "give",
+          "Item": "ITMI_NUGGET",
+          "Amount": 1
+        }
+      ]
+    },
+    "ITSE_GOLDFISCH": {
+      "Animation": "ANI_MAPSEALED",
+      "Requires": {},
+      "Effects": [
+        {
+          "type": "give",
+          "Item": "ITMI_GOLD",
+          "Amount": 50
+        }
+      ]
+    },
+    "ITSE_RINGFISCH": {
+      "Animation": "ANI_MAPSEALED",
+      "Requires": {},
+      "Effects": [
+        {
+          "type": "give",
+          "Item": "ITRI_PROT_FIRE_01",
+          "Amount": 1
+        }
+      ]
+    },
+    "ITSE_LOCKPICKFISCH": {
+      "Animation": "ANI_MAPSEALED",
+      "Requires": {},
+      "Effects": [
+        {
+          "type": "give",
+          "Item": "ITKE_LOCKPICK",
+          "Amount": 3
+        }
+      ]
+    },
+    "ITSE_GOLDPOCKET25": {
+      "Animation": "ANI_MAPSEALED",
+      "Requires": {},
+      "Effects": [
+        {
+          "type": "give",
+          "Item": "ITMI_GOLD",
+          "Amount": 25
+        }
+      ]
+    },
+    "ITSE_GOLDPOCKET50": {
+      "Animation": "ANI_MAPSEALED",
+      "Requires": {},
+      "Effects": [
+        {
+          "type": "give",
+          "Item": "ITMI_GOLD",
+          "Amount": 50
+        }
+      ]
+    },
+    "ITSE_GOLDPOCKET100": {
+      "Animation": "ANI_MAPSEALED",
+      "Requires": {},
+      "Effects": [
+        {
+          "type": "give",
+          "Item": "ITMI_GOLD",
+          "Amount": 100
+        }
+      ]
+    },
+    "ITSE_HANNASBEUTEL": {
+      "Animation": "ANI_MAPSEALED",
+      "Requires": {},
+      "Effects": [
+        {
+          "type": "give",
+          "Item": "ITKE_LOCKPICK",
+          "Amount": 10
+        },
+        {
+          "type": "give",
+          "Item": "ITKE_THIEFTREASURE",
+          "Amount": 1
+        }
+      ]
+    },
+    "ITMI_THEKLASPAKET": {
+      "Animation": "ANI_MAPSEALED",
+      "Requires": {},
+      "Effects": [
+        {
+          "type": "give",
+          "Item": "ITPL_MANA_HERB_01",
+          "Amount": 3
+        },
+        {
+          "type": "give",
+          "Item": "ITPL_HEALTH_HERB_02",
+          "Amount": 1
+        },
+        {
+          "type": "give",
+          "Item": "ITPL_SPEED_HERB_01",
+          "Amount": 1
+        },
+        {
+          "type": "give",
+          "Item": "ITPL_BLUEPLANT",
+          "Amount": 2
+        }
+      ]
+    },
+    "ITFO_SMELLYFISH": {
+      "Animation": "ANI_FOOD",
+      "Requires": {},
+      "Effects": [
+        {
+          "type": "health",
+          "Amount": 20
+        }
+      ]
+    },
+    "ITFO_HALVORFISH_MIS": {
+      "Animation": "ANI_MAPSEALED",
+      "Requires": {},
+      "Effects": [
+        {
+          "type": "give",
+          "Item": "ITWR_HALVORMESSAGE",
+          "Amount": 1
+        }
+      ]
+    },
+    "ITWR_VATRASMESSAGE": {
+      "Animation": "ANI_MAPSEALED",
+      "Requires": {},
+      "Effects": [
+        {
+          "type": "give",
+          "Item": "ITWR_VATRASMESSAGE_OPEN",
+          "Amount": 1
+        }
+      ]
+    },
+    "ITFO_SCHAFSWURST": {
+      "Animation": "ANI_FOOD",
+      "Requires": {},
+      "Effects": [
+        {
+          "type": "health",
+          "Amount": 12
+        }
+      ]
+    },
+    "ITPO_PERM_LITTLEMANA": {
+      "Animation": "ANI_POTIONFAST",
+      "Requires": {},
+      "Effects": [
+        {
+          "type": "raise",
+          "Attribute": "MaxMana",
+          "Amount": 3
+        },
+        {
+          "type": "mana",
+          "Amount": 3
+        }
+      ]
+    },
+    "ITPL_SAGITTA_HERB_MIS": {
+      "Animation": "ANI_FOOD",
+      "Requires": {},
+      "Effects": []
+    },
+    "ITMI_GORNSTREASURE_MIS": {
+      "Animation": "ANI_MAPSEALED",
+      "Requires": {},
+      "Effects": [
+        {
+          "type": "give",
+          "Item": "ITMI_GOLD",
+          "Amount": 250
+        }
+      ]
+    },
+    "ITSE_OLAV": {
+      "Animation": "ANI_MAPSEALED",
+      "Requires": {},
+      "Effects": [
+        {
+          "type": "give",
+          "Item": "ITMI_GOLD",
+          "Amount": 25
+        }
+      ]
+    },
+    "ITPO_HEALHILDA_MIS": {
+      "Animation": "ANI_POTIONFAST",
+      "Requires": {},
+      "Effects": [
+        {
+          "type": "health",
+          "Amount": 50
+        }
+      ]
+    },
+    "ITMI_MALETHSBANDITGOLD": {
+      "Animation": "ANI_MAPSEALED",
+      "Requires": {},
+      "Effects": [
+        {
+          "type": "give",
+          "Item": "ITMI_GOLD",
+          "Amount": 300
+        }
+      ]
+    },
+    "ITWR_BABOSDOCS_MIS": {
+      "Animation": "ANI_MAPSEALED",
+      "Requires": {},
+      "Effects": [
+        {
+          "type": "give",
+          "Item": "ITWR_BABOSLETTER_MIS",
+          "Amount": 1
+        },
+        {
+          "type": "give",
+          "Item": "ITWR_BABOSPINUP_MIS",
+          "Amount": 1
+        }
+      ]
+    },
+    "ITPO_HEALOBSESSION_MIS": {
+      "Animation": "ANI_POTIONFAST",
+      "Requires": {},
+      "Effects": [
+        {
+          "type": "health",
+          "Amount": 50
+        }
+      ]
+    },
+    "ITSE_GOLEMCHEST_MIS": {
+      "Animation": "ANI_MAPSEALED",
+      "Requires": {},
+      "Effects": [
+        {
+          "type": "give",
+          "Item": "ITMI_GOLD",
+          "Amount": 50
+        },
+        {
+          "type": "give",
+          "Item": "ITRI_PROT_TOTAL_02",
+          "Amount": 1
+        }
+      ]
+    },
+    "ITSE_DIEGOSTREASURE_MIS": {
+      "Animation": "ANI_MAPSEALED",
+      "Requires": {},
+      "Effects": [
+        {
+          "type": "give",
+          "Item": "ITMI_GOLD",
+          "Amount": 2000
+        }
+      ]
+    },
+    "ITMI_KEROLOTHSGELDBEUTEL_MIS": {
+      "Animation": "ANI_MAPSEALED",
+      "Requires": {},
+      "Effects": [
+        {
+          "type": "give",
+          "Item": "ITMI_GOLD",
+          "Amount": 300
+        },
+        {
+          "type": "give",
+          "Item": "ITMI_KEROLOTHSGELDBEUTELLEER_MIS",
+          "Amount": 1
+        }
+      ]
+    },
+    "ITPO_DRAGONEGGDRINKNEORAS_MIS": {
+      "Animation": "ANI_POTIONFAST",
+      "Requires": {},
+      "Effects": [
+        {
+          "type": "health",
+          "Amount": 100
+        },
+        {
+          "type": "raise",
+          "Attribute": "Strength",
+          "Amount": 3
+        }
+      ]
+    },
+    "ITPO_POTIONOFDEATH_01_MIS": {
+      "Animation": "ANI_POTIONFAST",
+      "Requires": {},
+      "Effects": []
+    },
+    "ITPO_POTIONOFDEATH_02_MIS": {
+      "Animation": "ANI_POTIONFAST",
+      "Requires": {},
+      "Effects": []
+    },
+    "ITPO_HEALRANDOLPH_MIS": {
+      "Animation": "ANI_POTIONFAST",
+      "Requires": {},
+      "Effects": [
+        {
+          "type": "health",
+          "Amount": 50
+        }
+      ]
+    },
+    "ITSE_XARDASNOTFALLBEUTEL_MIS": {
+      "Animation": "ANI_MAPSEALED",
+      "Requires": {},
+      "Effects": [
+        {
+          "type": "give",
+          "Item": "ITWR_XARDASERMAHNUNGFUERIDIOTEN_MIS",
+          "Amount": 1
+        },
+        {
+          "type": "give",
+          "Item": "ITMI_INNOSEYE_DISCHARGED_MIS",
+          "Amount": 1
+        }
+      ]
+    },
+    "ITWR_SATURASFIRSTMESSAGE_ADDON_SEALED": {
+      "Animation": "ANI_MAPSEALED",
+      "Requires": {},
+      "Effects": [
+        {
+          "type": "give",
+          "Item": "ITWR_SATURASFIRSTMESSAGE_ADDON",
+          "Amount": 1
+        }
+      ]
+    },
+    "ITWR_VATRAS2SATURAS_FINDRAVEN": {
+      "Animation": "ANI_MAPSEALED",
+      "Requires": {},
+      "Effects": [
+        {
+          "type": "give",
+          "Item": "ITWR_VATRAS2SATURAS_FINDRAVEN_OPENED",
+          "Amount": 1
+        }
+      ]
+    },
+    "ITFO_ADDON_KROKOFLEISCH_MISSION": {
+      "Animation": "ANI_MEAT",
+      "Requires": {},
+      "Effects": []
+    },
+    "ITSE_ADDON_FRANCISCHEST": {
+      "Animation": "ANI_MAPSEALED",
+      "Requires": {},
+      "Effects": [
+        {
+          "type": "give",
+          "Item": "ITMI_GOLDCHEST",
+          "Amount": 1
+        },
+        {
+          "type": "give",
+          "Item": "ITMW_FRANCISDAGGER_MIS",
+          "Amount": 1
+        },
+        {
+          "type": "give",
+          "Item": "ITMI_GOLD",
+          "Amount": 153
+        },
+        {
+          "type": "give",
+          "Item": "ITMI_GOLDCUP",
+          "Amount": 1
+        },
+        {
+          "type": "give",
+          "Item": "ITMI_SILVERNECKLACE",
+          "Amount": 1
+        },
+        {
+          "type": "give",
+          "Item": "ITWR_ADDON_FRANCISABRECHNUNG_MIS",
+          "Amount": 1
+        }
+      ]
+    },
+    "ITMI_ADDON_GREGSTREASUREBOTTLE_MIS": {
+      "Animation": "ANI_MAPSEALED",
+      "Requires": {},
+      "Effects": [
+        {
+          "type": "give",
+          "Item": "ITWR_ADDON_TREASUREMAP",
+          "Amount": 1
+        }
+      ]
+    },
+    "ITSE_ADDON_SACK": {
+      "Animation": "ANI_MAPSEALED",
+      "Requires": {},
+      "Effects": [
+        {
+          "type": "give",
+          "Item": "ITMW_ADDON_KNIFE01",
+          "Amount": 1
+        },
+        {
+          "type": "give",
+          "Item": "ITMW_ADDON_STAB01",
+          "Amount": 1
+        },
+        {
+          "type": "give",
+          "Item": "ITMW_ADDON_STAB02",
+          "Amount": 1
+        },
+        {
+          "type": "give",
+          "Item": "ITMW_ADDON_STAB03",
+          "Amount": 1
+        },
+        {
+          "type": "give",
+          "Item": "ITMW_ADDON_STAB04",
+          "Amount": 1
+        },
+        {
+          "type": "give",
+          "Item": "ITMW_ADDON_STAB05",
+          "Amount": 1
+        },
+        {
+          "type": "give",
+          "Item": "ITMW_ADDON_HACKER_1H_01",
+          "Amount": 1
+        },
+        {
+          "type": "give",
+          "Item": "ITMW_ADDON_HACKER_2H_01",
+          "Amount": 1
+        },
+        {
+          "type": "give",
+          "Item": "ITMW_ADDON_HACKER_2H_02",
+          "Amount": 1
+        },
+        {
+          "type": "give",
+          "Item": "ITMW_ADDON_HACKER_1H_02",
+          "Amount": 1
+        },
+        {
+          "type": "give",
+          "Item": "ITMW_ADDON_KEULE_1H_01",
+          "Amount": 1
+        },
+        {
+          "type": "give",
+          "Item": "ITMW_ADDON_KEULE_2H_01",
+          "Amount": 1
+        }
+      ]
+    },
+    "ITFO_TESTTRIGGER": {
+      "Animation": "ANI_FOODHUGE",
+      "Requires": {},
+      "Effects": []
+    },
+    "ITPO_STORY": {
+      "Animation": "ANI_POTIONFAST",
+      "Requires": {},
+      "Effects": []
+    }
+  },
+  "Stations": {},
+  "Recipes": {}
+}

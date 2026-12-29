@@ -1,0 +1,45 @@
+{
+  // Both pursuit and retaliation pick a fresh attack after closing in.
+  "trees": {
+    "TREE_SKOLO_MELEE": {
+      "type": "Sequence", "abort": "Self",
+      "children": [
+        { "type": "Compare", "key": "$target", "op": "exists" },
+        { "type": "DrawWeapon" },
+        { "type": "Chase", "target": "$target", "distance": 375 },
+        { "type": "Selector", "children": [
+          { "type": "SkoloAttack", "target": "$target" },
+          { "type": "Sequence", "children": [
+            { "type": "Chase", "target": "$target", "distance": 185 },
+            { "type": "SkoloAttack", "target": "$target" }
+          ] }
+        ] },
+        { "type": "Wait", "seconds": [0.26, 0.45] },
+        { "type": "Succeeder", "child": { "type": "Chance", "p": 0.42,
+          "child": { "type": "Cooldown", "seconds": 4,
+            "child": { "type": "Gesture", "anim": ["T_FISTJUMPB", "T_LAB_DODGEL", "T_LAB_DODGER"], "seconds": 0.72 }
+          }
+        } }
+      ]
+    },
+    "TREE_SKOLO_RETALIATE": {
+      "type": "Sequence", "abort": "Self",
+      "children": [
+        { "type": "Compare", "key": "attacker", "op": "exists" },
+        { "type": "Use", "tree": "TREE_SKOLO_MELEE", "with": { "target": "attacker" } }
+      ]
+    },
+    "TREE_SKOLO_DEFEND": {
+      "type": "Sequence", "abort": "Self",
+      "children": [
+        { "type": "Compare", "key": "enemy", "op": "exists" },
+        { "type": "Compare", "key": "enemy.distance", "op": "<=", "value": "$territory" },
+        { "type": "InRange", "target": "home", "distance": "$leash" },
+        { "type": "Succeeder", "child": { "type": "Cooldown", "seconds": 15,
+          "child": { "type": "Gesture", "anim": ["T_WARN"], "seconds": 1.84 }
+        } },
+        { "type": "Use", "tree": "TREE_SKOLO_MELEE", "with": { "target": "enemy" } }
+      ]
+    }
+  }
+}

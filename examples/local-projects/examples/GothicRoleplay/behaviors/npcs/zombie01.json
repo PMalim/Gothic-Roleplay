@@ -1,0 +1,17 @@
+{
+  // Does not stand in the world. Placed with the mob tool under F4 (life.json, "packs") or with the command /spawn zombie01.
+  "$schema": "../npc.schema.json",
+  "name": "Zombie",
+  "label": "Zombie",
+  "faction": "FAC_PREDATORS",
+  "beast": "ZOMBIE01",
+  "placed": false,
+  "health": 300,
+  "strength": 60,
+  "skill": 0,
+  "fight": "Fists",
+  "attackRange": 180,
+  "sightRadius": 2200,
+  "behaviors": [{ "block": "NPC_AI_MOB_AGGRESSIVE" }],
+  "day": [{ "from": "00:00", "to": "24:00", "x": 9000, "y": 1475, "z": -23000, "angle": 0 }]
+}

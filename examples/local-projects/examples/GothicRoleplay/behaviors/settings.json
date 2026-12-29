@@ -1,0 +1,188 @@
+{
+  // The world and the place where an observing player appears (a meadow with sheep in NEWWORLD, the same points as in the "mission" example of G2O 0.4.2).
+  "world": "NEWWORLD\\NEWWORLD.ZEN",
+  "spawn": { "x": 12750, "y": 1800, "z": -16600, "angle": 180 },
+
+  "startItems": [
+    { "item": "ITMW_1H_VLK_DAGGER" },
+    { "item": "ITRW_BOW_L_01" },
+    { "item": "ITRW_ARROW", "amount": 30 },
+    { "item": "ITAR_VLK_L", "female": "ITAR_VLKBABE_L" },
+    { "item": "ITRI_HP_01" },
+    { "item": "ITSC_LIGHT", "amount": 3 },
+    { "item": "ITPO_HEALTH_01", "amount": 5 },
+    { "item": "ITWR_USELAMPIDIOT_MIS" },
+    { "item": "ITFOMUTTONRAW", "amount": 3 },
+    { "item": "ITFO_APPLE", "amount": 6 },
+    { "item": "ITFO_BREAD", "amount": 2 },
+    { "item": "ITWR_MAP_NEWWORLD" },
+    { "item": "ITLSTORCH", "amount": 2 },
+    { "item": "ITMI_LUTE" },
+    { "item": "ITMI_GOLD", "amount": 150 }
+  ],
+
+  // Seed of the population: the same number gives the same characters. /village <seed> draws anew.
+  "startTime": "07:30",
+  "nightFrom": "22:00",
+  "nightTo": "06:00",
+
+  // Every how many seconds an NPC thinks (a tree tick); a finished action wakes it at once.
+  "thinkSeconds": 0.3,
+  "sightRadius": 2000,
+  "debugRadius": 3500,
+  "speechRadius": 2500,
+  "respawnSeconds": 90,
+  // Whoever cannot move for this many seconds outside a fight is placed a bit further on their way. Never in a fight.
+  "unstickSeconds": 15,
+  // Speeds of the simulation without a host (cm/s).
+  "walkSpeed": 160,
+  "runSpeed": 420,
+
+  // Relations of factions: hostile (enemies), fear (flees), hunt (hunts: the key "prey"), friend, neutral. "player" = players.
+  "factions": {
+    "FAC_LOBART":        { "player": "neutral", "FAC_LOBART": "friend", "FAC_VILLAGERS": "friend", "FAC_GUARDS": "friend", "FAC_PALADINS": "friend", "FAC_MONASTERY": "friend", "FAC_HUNTERS": "friend", "FAC_AKIL": "friend", "FAC_TAVERN": "friend", "FAC_PREDATORS": "hostile", "FAC_BANDITS": "hostile", "FAC_MONSTERS": "hostile" },
+    "FAC_AKIL":        { "player": "neutral", "FAC_AKIL": "friend", "FAC_LOBART": "friend", "FAC_TAVERN": "friend", "FAC_VILLAGERS": "friend", "FAC_GUARDS": "friend", "FAC_PALADINS": "friend", "FAC_MONASTERY": "friend", "FAC_HUNTERS": "friend", "FAC_SEKOB": "friend", "FAC_BENGAR": "friend", "FAC_PREDATORS": "hostile", "FAC_BANDITS": "hostile", "FAC_MONSTERS": "hostile" },
+    "FAC_BENGAR":      { "player": "neutral", "FAC_BENGAR": "friend", "FAC_ONAR": "friend", "FAC_SEKOB": "friend", "FAC_AKIL": "friend", "FAC_HUNTERS": "friend", "FAC_PREDATORS": "hostile", "FAC_BANDITS": "hostile", "FAC_MONSTERS": "hostile" },
+    "FAC_SEKOB":       { "player": "neutral", "FAC_SEKOB": "friend", "FAC_ONAR": "friend", "FAC_BENGAR": "friend", "FAC_AKIL": "friend", "FAC_HUNTERS": "friend", "FAC_PREDATORS": "hostile", "FAC_BANDITS": "hostile", "FAC_MONSTERS": "hostile" },
+    "FAC_ONAR":        { "player": "neutral", "FAC_ONAR": "friend", "FAC_MERCENARIES": "friend", "FAC_BENGAR": "friend", "FAC_SEKOB": "friend", "FAC_PREDATORS": "hostile", "FAC_BANDITS": "hostile", "FAC_MONSTERS": "hostile" },
+    "FAC_MERCENARIES": { "player": "neutral", "FAC_MERCENARIES": "friend", "FAC_ONAR": "friend", "FAC_BENGAR": "friend", "FAC_SEKOB": "friend", "FAC_PREDATORS": "hostile", "FAC_BANDITS": "hostile", "FAC_MONSTERS": "hostile" },
+    "FAC_TAVERN":      { "player": "neutral", "FAC_TAVERN": "friend", "FAC_LOBART": "friend", "FAC_AKIL": "friend", "FAC_VILLAGERS": "friend", "FAC_HUNTERS": "friend", "FAC_WANDERERS": "friend", "FAC_MONASTERY": "friend", "FAC_PREDATORS": "hostile", "FAC_BANDITS": "hostile", "FAC_MONSTERS": "hostile" },
+    "FAC_VILLAGERS":   { "player": "neutral", "FAC_VILLAGERS": "friend", "FAC_LOBART": "friend", "FAC_AKIL": "friend", "FAC_TAVERN": "friend", "FAC_GUARDS": "friend", "FAC_PALADINS": "friend", "FAC_MONASTERY": "friend", "FAC_HUNTERS": "friend", "FAC_WANDERERS": "friend", "FAC_PREDATORS": "hostile", "FAC_BANDITS": "hostile", "FAC_MONSTERS": "hostile" },
+    "FAC_GUARDS":      { "player": "neutral", "FAC_GUARDS": "friend", "FAC_LOBART": "friend", "FAC_AKIL": "friend", "FAC_VILLAGERS": "friend", "FAC_PALADINS": "friend", "FAC_MONASTERY": "friend", "FAC_HUNTERS": "friend", "FAC_PREDATORS": "hostile", "FAC_BANDITS": "hostile", "FAC_MONSTERS": "hostile" },
+    "FAC_PALADINS":    { "player": "neutral", "FAC_PALADINS": "friend", "FAC_LOBART": "friend", "FAC_AKIL": "friend", "FAC_VILLAGERS": "friend", "FAC_GUARDS": "friend", "FAC_MONASTERY": "friend", "FAC_HUNTERS": "friend", "FAC_PREDATORS": "hostile", "FAC_BANDITS": "hostile", "FAC_MONSTERS": "hostile" },
+    "FAC_MONASTERY":   { "player": "neutral", "FAC_MONASTERY": "friend", "FAC_LOBART": "friend", "FAC_AKIL": "friend", "FAC_TAVERN": "friend", "FAC_VILLAGERS": "friend", "FAC_GUARDS": "friend", "FAC_PALADINS": "friend", "FAC_WATER_MAGES": "friend", "FAC_PREDATORS": "hostile", "FAC_BANDITS": "hostile", "FAC_MONSTERS": "hostile" },
+    "FAC_WATER_MAGES":  { "player": "neutral", "FAC_WATER_MAGES": "friend", "FAC_MONASTERY": "friend", "FAC_WANDERERS": "friend", "FAC_HUNTERS": "friend", "FAC_PREDATORS": "hostile", "FAC_BANDITS": "hostile", "FAC_MONSTERS": "hostile" },
+    "FAC_HUNTERS":     { "player": "neutral", "FAC_HUNTERS": "friend", "FAC_LOBART": "friend", "FAC_AKIL": "friend", "FAC_BENGAR": "friend", "FAC_SEKOB": "friend", "FAC_TAVERN": "friend", "FAC_VILLAGERS": "friend", "FAC_GUARDS": "friend", "FAC_PALADINS": "friend", "FAC_WATER_MAGES": "friend", "FAC_WANDERERS": "friend", "FAC_PREDATORS": "hostile", "FAC_BANDITS": "hostile", "FAC_MONSTERS": "hostile" },
+    "FAC_WANDERERS":   { "player": "neutral", "FAC_WANDERERS": "friend", "FAC_TAVERN": "friend", "FAC_VILLAGERS": "friend", "FAC_HUNTERS": "friend", "FAC_WATER_MAGES": "friend", "FAC_PREDATORS": "hostile", "FAC_BANDITS": "neutral", "FAC_MONSTERS": "hostile" },
+    "FAC_THIEVES":     { "player": "neutral", "FAC_THIEVES": "friend", "FAC_PREDATORS": "hostile", "FAC_BANDITS": "hostile", "FAC_MONSTERS": "hostile" },
+    "FAC_DEXTER":      { "player": "neutral", "FAC_DEXTER": "friend", "FAC_PREDATORS": "hostile", "FAC_BANDITS": "neutral", "FAC_MONSTERS": "hostile" },
+    "FAC_PREY":        { "player": "neutral", "FAC_PREY": "friend", "FAC_PREDATORS": "fear", "FAC_BANDITS": "fear", "FAC_MONSTERS": "fear" },
+    "FAC_PREDATORS":   { "player": "hostile", "FAC_LOBART": "hostile", "FAC_AKIL": "hostile", "FAC_BENGAR": "hostile", "FAC_SEKOB": "hostile", "FAC_ONAR": "hostile", "FAC_MERCENARIES": "hostile", "FAC_TAVERN": "hostile", "FAC_VILLAGERS": "hostile", "FAC_GUARDS": "hostile", "FAC_PALADINS": "hostile", "FAC_MONASTERY": "hostile", "FAC_WATER_MAGES": "hostile", "FAC_HUNTERS": "hostile", "FAC_WANDERERS": "hostile", "FAC_THIEVES": "hostile", "FAC_DEXTER": "hostile", "FAC_BANDITS": "hostile", "FAC_PREY": "hunt", "FAC_PREDATORS": "friend", "FAC_MONSTERS": "hostile" },
+    "FAC_BANDITS":     { "player": "hostile", "FAC_LOBART": "hostile", "FAC_AKIL": "hostile", "FAC_BENGAR": "hostile", "FAC_SEKOB": "hostile", "FAC_ONAR": "hostile", "FAC_MERCENARIES": "hostile", "FAC_TAVERN": "hostile", "FAC_VILLAGERS": "hostile", "FAC_GUARDS": "hostile", "FAC_PALADINS": "hostile", "FAC_MONASTERY": "hostile", "FAC_WATER_MAGES": "hostile", "FAC_HUNTERS": "hostile", "FAC_WANDERERS": "neutral", "FAC_THIEVES": "hostile", "FAC_DEXTER": "neutral", "FAC_PREDATORS": "hostile", "FAC_BANDITS": "friend", "FAC_MONSTERS": "hostile" },
+    // Everybody attacks monsters at sight, and they attack everybody.
+    "FAC_MONSTERS":    { "player": "hostile", "FAC_LOBART": "hostile", "FAC_AKIL": "hostile", "FAC_BENGAR": "hostile", "FAC_SEKOB": "hostile", "FAC_ONAR": "hostile", "FAC_MERCENARIES": "hostile", "FAC_TAVERN": "hostile", "FAC_VILLAGERS": "hostile", "FAC_GUARDS": "hostile", "FAC_PALADINS": "hostile", "FAC_MONASTERY": "hostile", "FAC_WATER_MAGES": "hostile", "FAC_HUNTERS": "hostile", "FAC_WANDERERS": "hostile", "FAC_THIEVES": "hostile", "FAC_DEXTER": "hostile", "FAC_PREY": "hunt", "FAC_PREDATORS": "hostile", "FAC_BANDITS": "hostile", "FAC_MONSTERS": "friend" }
+  },
+  // An attack on one is a brawl with the whole group. It dies down after fightSeconds without a strike of the player (a weapon in hand closer than fightRadius keeps it going).
+  // Then a grudge stays for grudgeHours (a beating) or murderHours (a killing) game hours: they do not talk and send the player away,
+  // and a weapon drawn closer than provokeRadius starts the brawl again. alarmRadius: from how far they run to help (cm).
+  "fightSeconds": 25,
+  "fightRadius": 1500,
+  "provokeRadius": 1500,
+  "alarmRadius": 8000,
+  // helpersAtOnce: how many of the nearest come from further than chaseRadius. They follow the player up to 1500 cm from the last blow.
+  "helpersAtOnce": 8,
+  // A chase: nobody goes further than chaseRadius cm from where they should be, and whoever does not catch up gives up after chaseSeconds seconds.
+  // Then they sheathe the weapon and return by a route to their activities.
+  // For chaseRestSeconds seconds they do not chase the same person, unless hit by them or met within a step.
+  "chaseRadius": 2000,
+  "chaseSeconds": 15,
+  "chaseRestSeconds": 30,
+  "grudgeHours": 24,
+  "murderHours": 72,
+
+  // Guilds of players (/guild <id>) and how factions treat them: friend, neutral, cold (distrustful), hostile (does not talk).
+  "defaultGuild": "GIL_NONE",
+  "guilds": {
+    "GIL_NONE":      { "label": "bez gildii", "attitudes": { "FAC_LOBART": "neutral" } },
+    "GIL_BAU":    { "label": "chłopi", "attitudes": { "FAC_LOBART": "friend", "FAC_AKIL": "friend", "FAC_BENGAR": "friend", "FAC_SEKOB": "friend", "FAC_TAVERN": "friend" } },
+    "GIL_MIL":   { "label": "straż miejska", "attitudes": { "FAC_LOBART": "friend", "FAC_AKIL": "friend", "FAC_VILLAGERS": "friend", "FAC_GUARDS": "friend", "FAC_PALADINS": "friend", "FAC_ONAR": "cold", "FAC_MERCENARIES": "cold", "FAC_THIEVES": "cold", "FAC_DEXTER": "cold" } },
+    "GIL_PAL":   { "label": "paladyni", "attitudes": { "FAC_LOBART": "friend", "FAC_AKIL": "friend", "FAC_VILLAGERS": "friend", "FAC_GUARDS": "friend", "FAC_PALADINS": "friend", "FAC_MONASTERY": "friend", "FAC_ONAR": "cold", "FAC_MERCENARIES": "cold", "FAC_THIEVES": "cold", "FAC_DEXTER": "cold" } },
+    "GIL_NOV":    { "label": "nowicjusze Innosa", "attitudes": { "FAC_LOBART": "friend", "FAC_MONASTERY": "friend", "FAC_VILLAGERS": "friend", "FAC_PALADINS": "friend" } },
+    "GIL_KDF":      { "label": "magowie ognia", "attitudes": { "FAC_LOBART": "friend", "FAC_MONASTERY": "friend", "FAC_VILLAGERS": "friend", "FAC_PALADINS": "friend", "FAC_GUARDS": "friend" } },
+    "GIL_SLD": { "label": "najemnicy Onara", "attitudes": { "FAC_LOBART": "cold", "FAC_ONAR": "friend", "FAC_MERCENARIES": "friend", "FAC_BENGAR": "friend", "FAC_SEKOB": "friend", "FAC_GUARDS": "cold", "FAC_PALADINS": "cold" } },
+    "GIL_BDT":    { "label": "bandyci", "attitudes": { "FAC_LOBART": "hostile", "FAC_AKIL": "hostile", "FAC_BENGAR": "cold", "FAC_SEKOB": "cold", "FAC_VILLAGERS": "cold", "FAC_GUARDS": "hostile", "FAC_PALADINS": "hostile", "FAC_DEXTER": "friend", "FAC_BANDITS": "friend", "FAC_THIEVES": "friend" } },
+    "GIL_THIEVES": { "label": "gildia złodziei", "attitudes": { "FAC_LOBART": "neutral", "FAC_THIEVES": "friend" } }
+  },
+
+  // Farms, cities and camps. The player has one reputation with each, and "allies" tells which part of its changes reaches an ally.
+  // A new place: add a faction in "factions" and a community here. A faction belongs to at most one community.
+  "communities": {
+    "FAC_KHORINIS":   { "label": "Khorinis", "kind": "city", "leader": "mil_311_andre", "factions": ["FAC_VILLAGERS", "FAC_GUARDS", "FAC_PALADINS"], "allies": { "FAC_LOBART": 0.25, "FAC_AKIL": 0.15, "FAC_MONASTERY": 0.15 },
+      "territory": [{ "x": 6500, "z": 0, "radius": 9500 }, { "x": 13500, "z": 1500, "radius": 6000 }, { "x": -2500, "z": 1500, "radius": 4800 }] },
+    "FAC_LOBART":     { "label": "Farma Lobarta", "kind": "farm", "leader": "bau_950_lobart", "allies": { "FAC_KHORINIS": 0.25 },
+      "territory": [{ "x": 12900, "z": -15300, "radius": 4600 }] },
+    "FAC_AKIL":       { "label": "Farma Akila", "kind": "farm", "leader": "bau_940_akil", "allies": { "FAC_KHORINIS": 0.15 },
+      "territory": [{ "x": 31150, "z": 8240, "radius": 3400 }] },
+    "FAC_ONAR":       { "label": "Farma Onara", "kind": "farm", "leader": "bau_900_onar", "factions": ["FAC_ONAR", "FAC_MERCENARIES"], "allies": { "FAC_BENGAR": 0.25, "FAC_SEKOB": 0.25 },
+      "territory": [{ "x": 71000, "z": -11500, "radius": 6200 }, { "x": 64400, "z": -10900, "radius": 2600 }] },
+    "FAC_BENGAR":     { "label": "Farma Bengara", "kind": "farm", "leader": "bau_960_bengar", "allies": { "FAC_ONAR": 0.25 },
+      "territory": [{ "x": 49700, "z": -19000, "radius": 5200 }] },
+    "FAC_SEKOB":      { "label": "Farma Sekoba", "kind": "farm", "leader": "bau_930_sekob", "allies": { "FAC_ONAR": 0.25 },
+      "territory": [{ "x": 59400, "z": -3400, "radius": 4700 }] },
+    "FAC_TAVERN":     { "label": "Gospoda Orlana", "kind": "tavern", "leader": "bau_970_orlan", "territory": [{ "x": 38090, "z": -2290, "radius": 2200 }] },
+    "FAC_MONASTERY":  { "label": "Klasztor Innosa", "kind": "monastery", "leader": "kdf_500_pyrokar", "allies": { "FAC_KHORINIS": 0.15 },
+      "territory": [{ "x": 48600, "z": 19600, "radius": 4200 }] },
+    "FAC_WATER_MAGES": { "label": "Magowie Wody", "kind": "camp", "territory": [{ "x": 83500, "z": 26500, "radius": 3500 }, { "x": 87700, "z": 20150, "radius": 2200 }] },
+    "FAC_HUNTERS":    { "label": "Łowcy", "kind": "camp", "allies": { "FAC_KHORINIS": 0.1 } },
+    "FAC_THIEVES":    { "label": "Gildia Złodziei", "kind": "guild", "territory": [{ "x": 8030, "z": 3490, "radius": 2600, "maxY": -450 }] },
+    "FAC_DEXTER":     { "label": "Obóz Dextera", "kind": "camp", "territory": [{ "x": 66490, "z": -23040, "radius": 3300 }] },
+    "FAC_BANDITS":    { "label": "Bandyci", "kind": "camp", "allies": { "FAC_DEXTER": 0.1 },
+      "territory": [{ "x": 30560, "z": -1010, "radius": 1800 }, { "x": -1870, "z": -9690, "radius": 2000 }, { "x": 58100, "z": -28820, "radius": 1800 }, { "x": 49310, "z": 5860, "radius": 1600 }, { "x": 15590, "z": 11320, "radius": 1600 }, { "x": -650, "z": 15690, "radius": 1800 }, { "x": 17820, "z": -21110, "radius": 1500 }, { "x": 3410, "z": 16230, "radius": 1500 }] },
+    "FAC_WANDERERS":  { "label": "Samotnicy", "kind": "travellers" }
+  },
+  // Points from -100 to 100. Score of an NPC = guild + reputation in its community + its own affinity.
+  "relations": {
+    "talk": 2, "talkLimit": 30, "talkCooldownMinutes": 10,
+    "hit": -8, "kill": -60, "enemyKill": 5, "abandonMission": -5,
+    "communityShare": 0.5,
+    "recoverPerDay": 12,
+    "friendAt": 40, "coldAt": -20, "hostileAt": -60
+  },
+  // A character of a farm, city or camp killed by a player does not return, and its whole community attacks the player once they draw a weapon.
+  // /revive brings it back, /forgive ends the revenge. false: everybody respawns after respawnSeconds and nobody takes revenge.
+  "permanentDeath": true,
+
+  // Markets (markets.json): multipliers of the game's worth of an item for buying and selling, for acquaintances and friends.
+  // "neverBuys": beginnings of names of items they do not buy (the server does not know that the player shot, broke or fried them).
+  "trade": {
+    "buy": 1.0, "friendBuy": 0.8, "sell": 0.15, "friendSell": 0.25,
+    "neverBuys": ["ITFOMUTTONRAW", "ITSC_", "ITRW_ARROW", "ITRW_BOLT", "ITLSTORCH", "ITKE_LOCKPICK", "ITMI_GOLD"]
+  },
+
+  // How many NPCs beat one target at once. The rest of the group circles around and waits for its turn.
+  "attackersAtOnce": 2,
+
+  // Greetings: a character greets only a player it likes ("friend"), at most once in "minutes" real minutes, from "radius" cm.
+  // "pauseSeconds": how long before somebody else greets the same player. The gesture and lines are in the greeting blocks (blocks.json).
+  "greetings": { "minutes": 15, "radius": 500, "pauseSeconds": 6 },
+  // Unconscious players: a character that likes the player at least so much ("friend", or "neutral" for everybody who is not hostile or distrustful) helps from "radius" cm.
+  // It notices after "afterSeconds", so that other players can be first. The player gets up with "healthPercent" of the maximum.
+  "rescue": { "attitude": "friend", "radius": 2000, "afterSeconds": 8, "healthPercent": 25 },
+  // What a character answers when another character speaks to it (the step "chat" of a routine).
+  "smallTalk": ["Ano.", "Prawda.", "Co zrobisz, takie czasy.", "Też tak słyszałem.", "Nie mów tego za głośno.", "Bywało gorzej.", "Może i masz rację."],
+
+  // Stamina of a player: "gather" is the cost of a piece gathered from a field, "workPerSecond" the cost of a second at the anvil, the cauldron and other stations.
+  // After "restAfterSeconds" without effort "perSecond" points return per second. Food gives it back at once (the effect "stamina" in items.json).
+  "stamina": { "max": 100, "perSecond": 0.5, "restAfterSeconds": 3, "gather": 3, "workPerSecond": 1.5 },
+  // A bed: after "seconds" of lying the player gets the bonus from items.json, when the place likes them ("reputation") or the bed is nobody's.
+  "bed": { "seconds": 12, "bonus": "BONUS_RESTED", "reputation": 20 },
+
+  // Characters further than farRadius (cm) from every player think this many times less often.
+  "farRadius": 9000,
+  "farSlowdown": 8,
+  // From what distance a player is heard (cm).
+  "speech": { "whisper": 300, "say": 1200, "shout": 4500 },
+
+  "colors": {
+    "FAC_LOBART": [235, 220, 170],
+    "FAC_VILLAGERS": [235, 220, 170],
+    "FAC_GUARDS": [140, 190, 255],
+    "FAC_HUNTERS": [150, 220, 120],
+    "FAC_PREY": [230, 230, 230],
+    "FAC_PREDATORS": [255, 140, 90],
+    "FAC_MONSTERS": [255, 80, 60],
+    "FAC_BANDITS": [255, 90, 90],
+    "FAC_AKIL": [225, 205, 140],
+    "FAC_BENGAR": [205, 225, 140],
+    "FAC_SEKOB": [225, 190, 150],
+    "FAC_ONAR": [240, 200, 110],
+    "FAC_MERCENARIES": [110, 160, 235],
+    "FAC_TAVERN": [230, 190, 120],
+    "FAC_PALADINS": [200, 215, 255],
+    "FAC_MONASTERY": [255, 130, 110],
+    "FAC_WATER_MAGES": [110, 200, 255],
+    "FAC_WANDERERS": [200, 200, 200],
+    "FAC_THIEVES": [180, 140, 220],
+    "FAC_DEXTER": [230, 110, 140]
+  }
+}

@@ -1,0 +1,346 @@
+{
+  // Missions: what has to be done and what one gets for it. Description: docs/missions.md.
+  // Dialogues give and receive them with the actions "startMission" and "finishMission" (dialogues.json).
+  "missions": {
+    "MIS_LOBART_TURNIPS": {
+      "title": "Rzepa z pola Lobarta",
+      "journal": "Lobart płaci za robotę na polu. Mam zebrać dwadzieścia rzep z grządek przy stodole i przynieść mu je.",
+      "journalDone": "Pole Lobarta zebrane. Na farmie wiedzą już, że nie boję się roboty, i chętnie ze mną handlują.",
+      "needs": { "ITPL_BEET": 20 },
+      "field": "FIELD_LOBART_TURNIPS_01",
+      "reward": { "gold": 30, "experience": 100, "affinity": 25, "reputation": 16 }
+    },
+    "MIS_HILDA_TURNIPS": {
+      "title": "Obiad u Hildy",
+      "journal": "Lobart dał mi pięć rzep dla Hildy. Znajdę ją w kuchni, w domu na farmie.",
+      "journalDone": "Hilda dostała rzepę i odwdzięczyła się gorącym gulaszem.",
+      "needs": { "ITPL_BEET": 5 },
+      "field": "FIELD_LOBART_TURNIPS_01",
+      "reward": { "gold": 10, "experience": 50, "items": { "ITFO_STEW": 2 }, "affinity": 25, "reputation": 8 }
+    },
+    "MIS_MIRKA_HERBS": {
+      "title": "Maść Mirki",
+      "journal": "Mirka robi maść dla ludzi Lobarta. Mam zebrać trzy rośliny lecznicze obok niej i odebrać garnek od Hildy.",
+      "journalDone": "Maść gotowa. Mirka może mnie teraz nauczyć warzenia mikstur.",
+      "needs": { "ITPL_HEALTH_HERB_01": 3 },
+      "tasks": { "DIA_HILDA_POT": "Garnek od Hildy" },
+      "field": "FIELD_MIRKA_HERBS",
+      "reward": { "gold": 25, "experience": 75, "items": { "ITPO_HEALTH_01": 1 }, "affinity": 20, "reputation": 8 }
+    },
+    // Life on Lobart's farm (docs/zycie.md).
+    "MIS_LOBART_SOIL": {
+      "title": "Dobra ziemia",
+      "journal": "Lobart mówi, że pole jest wyjałowione. Mam wziąć grabie, spulchnić grządki przy stodole i wrócić, gdy uzbiera się dwanaście sztuk złota zapłaty.",
+      "journalDone": "Ziemia Lobarta znowu rodzi. Za dalszą robotę na polu płaci mi od każdej godziny.",
+      "tasks": {"DIA_LOBART_SOIL_READY": "Spulchnij pole grabiami"},
+      "reward": {"gold": 20, "experience": 100, "affinity": 10, "reputation": 8}
+    },
+    "MIS_LOBART_TAX": {
+      "title": "Pismo do Andre",
+      "journal": "Lobart nie chce płacić miastu podwójnego podatku. Mam zanieść jego pismo lordowi Andre, do koszar w Khorinis.",
+      "journalDone": "Andre przeczytał pismo. Miasto da Lobartowi spokój do następnych zbiorów.",
+      "tasks": {"DIA_ANDRE_TAX": "Oddaj pismo Andre w koszarach"},
+      "reward": {"gold": 60, "experience": 150, "affinity": 15, "reputation": 10}
+    },
+    "MIS_LOBART_THIEVES": {
+      "title": "Złodzieje owiec",
+      "journal": "Owce Lobarta kradną ludzie, nie wilki. Bandyci siedzą w starej kopalni na południowy wschód od farmy. Mam się pozbyć dwóch z nich.",
+      "journalDone": "Bandyci dostali nauczkę i owce Lobarta śpią spokojnie. Ich kompani na pewno mnie zapamiętają.",
+      "kills": [{"target": "FAC_BANDITS", "name": "Bandyci ze starej kopalni", "count": 2}],
+      "reward": {"gold": 120, "experience": 250, "affinity": 25, "reputation": 16}
+    },
+    "MIS_MALETH_WOLVES": {
+      "title": "Wilki pod lasem",
+      "journal": "Maleth boi się o owce. Mam zabić trzy wilki, które kręcą się na południe od farmy.",
+      "journalDone": "Wilków jest mniej, a owce i tak giną. Maleth ma rację: wilki nie otwierają furtki.",
+      "kills": [{"target": "npc:wolf", "name": "Wilki", "count": 3}],
+      "reward": {"gold": 45, "experience": 150, "affinity": 20, "reputation": 8}
+    },
+    "MIS_MALETH_GATE": {
+      "title": "Kto otwiera furtkę",
+      "journal": "Ktoś nocą wyprowadza owce z zagrody. Mam wypytać Vina i Mirkę, czy czegoś nie widzieli.",
+      "journalDone": "Światła przy starej kopalni i ślady ciężkich butów. To bandyci. Lobart powinien o tym usłyszeć.",
+      "tasks": {"DIA_VINO_LIGHTS": "Wypytaj Vina", "DIA_MIRKA_TRACKS": "Wypytaj Mirkę"},
+      "reward": {"gold": 15, "experience": 100, "affinity": 15, "reputation": 4}
+    },
+    "MIS_MALETH_OLD_WOLF": {
+      "title": "Stary wilk",
+      "journal": "W lasach nad starą kopalnią żyje stary wilk, który pamięta jeszcze ojca Lobarta. Maleth zapłaci za jego pazury.",
+      "journalDone": "Stary wilk nie żyje. Maleth powiesił pazury nad furtką.",
+      "needs": {"ITAT_CLAWLEADER": 1},
+      "reward": {"gold": 150, "experience": 200, "affinity": 20, "reputation": 8}
+    },
+    "MIS_HILDA_MEAT": {
+      "title": "Mięso do garnka",
+      "journal": "Hilda ma dość samej rzepy. Mam przynieść trzy kawałki surowego mięsa. Najłatwiej o nie w lesie, u wilków.",
+      "journalDone": "Na farmie Lobarta był wreszcie porządny obiad, a ja wiem, jak Hilda robi gulasz.",
+      "needs": {"ITFOMUTTONRAW": 3},
+      "reward": {"gold": 20, "experience": 80, "items": {"ITFO_STEW": 2}, "affinity": 20, "reputation": 6}
+    },
+    "MIS_VINO_MOONSHINE": {
+      "title": "Coś na rozgrzewkę",
+      "journal": "Vino pędzi coś w tajemnicy przed Lobartem i skończył mu się opał. Potrzebuje trzech brył węgla. Podobno zostało go trochę w starej kopalni.",
+      "journalDone": "Kociołek Vina znowu bulgocze. Lobart o niczym nie wie.",
+      "needs": {"ITMI_COAL": 3},
+      "reward": {"experience": 80, "items": {"ITFO_BOOZE": 3}, "affinity": 30}
+    },
+    "MIS_MIRKA_FEVER": {
+      "title": "Amulety od gorączki",
+      "journal": "Po ludziach Lobarta chodzi gorączka. Mirka robi z kłów amulety i potrzebuje trzech. Maleth umie oprawiać zwierzynę, może mnie tego nauczy.",
+      "journalDone": "Każdy na farmie nosi kieł na szyi. Czy pomaga? Mirka mówi, że wystarczy wierzyć i myć ręce.",
+      "needs": {"ITAT_TEETH": 3},
+      "reward": {"gold": 30, "experience": 120, "items": {"ITPO_HEALTH_01": 2}, "affinity": 25, "reputation": 8}
+    },
+    // Things from "finds" lie in the world only for the player with the mission (docs/missions.md).
+    "MIS_VINO_WINE": {
+      "title": "Wino w krzaku",
+      "journal": "Vino schował przed Lobartem butelkę wina w krzakach za farmą, na zachód od pastwiska Maletha. Teraz coś się tam zagnieździło i Vino boi się po nią wrócić.",
+      "journalDone": "Vino odzyskał swoją butelkę. O tym, co jej pilnowało, wolał nie słuchać.",
+      "needs": {"ITFO_WINE": 1},
+      "finds": [
+        {"item": "ITFO_WINE", "model": "ITFO_WINE.3DS", "x": 10425, "y": 1597, "z": -19300, "angle": 40, "reach": 160,
+          "guard": {"who": "npc:skolo", "x": 10600, "y": 1635, "z": -19130}}
+      ],
+      "reward": {"gold": 25, "experience": 150, "items": {"ITFO_BOOZE": 1}, "affinity": 30, "reputation": 6}
+    },
+    "MIS_MALETH_SUPPER": {
+      "title": "Ciepła kolacja pasterza",
+      "journal": "Maleth cały dzień stoi przy owcach i od tygodnia nie jadł nic ciepłego. Mam upiec trzy kawałki mięsa nad ogniskiem przy młynie, na wschód od domu Lobarta, i przynieść mu je.",
+      "journalDone": "Maleth zjadł na stojąco, ale na ciepło. A ja umiem już upiec mięso nad ogniskiem.",
+      "needs": {"ITFOMUTTON": 3},
+      "crafts": [{"recipe": "RECIPE_ROASTED_MEAT", "name": "Upieczone nad ogniskiem", "count": 3}],
+      "reward": {"gold": 20, "experience": 100, "items": {"ITFO_MILK": 2}, "affinity": 20, "reputation": 6}
+    },
+    "MIS_HILDA_RING": {
+      "title": "Pierścień Hildy",
+      "journal": "Hilda zgubiła srebrny pierścień po matce. Szła ścieżką na zachód od stodoły, w stronę tablicy ogłoszeń. Mam zajrzeć pod krzaki przy drodze, zanim Lobart zauważy pusty palec.",
+      "journalDone": "Pierścień wrócił na palec Hildy. Lobart niczego nie zauważył, jak zwykle.",
+      "needs": {"ITMI_SILVERRING": 1},
+      "finds": [{"item": "ITMI_SILVERRING", "model": "ITMI_SILVERRING.3DS", "x": 12500, "y": 1526, "z": -16510, "reach": 160}],
+      "reward": {"gold": 40, "experience": 80, "items": {"ITFO_STEW": 2}, "affinity": 25, "reputation": 6}
+    },
+    "MIS_LOBART_RAKES": {
+      "title": "Zgubione grabie",
+      "journal": "Lobartowi zginęły trzy pary grabi. Parobkowie na polu na pewno coś wiedzą. Mam ich wypytać i przynieść grabie z powrotem.",
+      "journalDone": "Grabie wróciły do stodoły, a parobkom skończyły się wymówki.",
+      "needs": {"ITMI_RAKE": 3},
+      "tasks": {"DIA_FARMHAND_RAKES": "Wypytaj parobka na polu"},
+      "finds": [
+        {"item": "ITMI_RAKE", "model": "ITMI_RAKE.3DS", "x": 12150, "y": 1288, "z": -13600, "angle": 120, "reach": 180},
+        {"item": "ITMI_RAKE", "model": "ITMI_RAKE.3DS", "x": 10260, "y": 1290, "z": -16230, "angle": 20, "reach": 180},
+        {"item": "ITMI_RAKE", "model": "ITMI_RAKE.3DS", "x": 12640, "y": 1372, "z": -11050, "angle": 250, "reach": 180}
+      ],
+      "reward": {"gold": 45, "experience": 110, "affinity": 15, "reputation": 8}
+    },
+    "MIS_AKIL_MERCENARIES": {
+      "title": "Nieproszeni goście",
+      "journal": "Engardo i Alvares, ludzie Onara, żądają od Akila czynszu. Mam porozmawiać z Engardem i załatwić to bez krwi. Wystarczy złoto, piwo albo mocny argument.",
+      "journalDone": "Najemnicy zostawili Akila w spokoju. Na jego farmie wiedzą, komu to zawdzięczają.",
+      "tasks": { "DIA_ENGARDO_CONSENT": "Umowa z Engardem" },
+      "reward": { "gold": 40, "items": { "ITFO_CHEESE": 2 }, "affinity": 25, "reputation": 16 }
+    },
+    "MIS_KATI_MUSHROOMS": {
+      "title": "Pusta spiżarnia",
+      "journal": "Kati potrzebuje pięciu ciemnych grzybów na zupę. Rosną na zachód od pola Egilla, tam, gdzie ziemia opada.",
+      "journalDone": "Kati ugotowała zupę dla całej farmy, a ja dostałem dwie miski.",
+      "needs": { "ITPL_MUSHROOM_01": 5 },
+      "field": "FIELD_AKIL_MUSHROOMS",
+      "reward": { "gold": 15, "items": { "ITFO_STEW": 2 }, "affinity": 25, "reputation": 8 }
+    },
+    "MIS_AKIL_BROTHERS": {
+      "title": "Zwaśnieni bracia",
+      "journal": "Ehnim i Egill pokłócili się o butelkę gorzałki. Mam wysłuchać Egilla i znaleźć sposób, żeby podał bratu rękę. Może pomoże nowa butelka, a może Kati.",
+      "journalDone": "Bracia znowu pracują razem.",
+      "tasks": { "DIA_EGILL_GRUDGE": "Wysłuchaj Egilla", "DIA_EGILL_CONSENT": "Przekonaj Egilla do zgody" },
+      "reward": { "gold": 20, "items": { "ITFO_WINE": 1 }, "affinity": 20, "reputation": 8 }
+    },
+    "MIS_RANDOLPH_DEBT": {
+      "title": "Dług w gospodzie",
+      "journal": "Randolph przegrał zakład i jest winien Orlanowi trzydzieści sztuk złota. Mam zapłacić za niego w gospodzie na rozstajach i wrócić z pokwitowaniem.",
+      "journalDone": "Dług spłacony, a Randolph oddał z nawiązką.",
+      "tasks": { "DIA_ORLAN_DEBT": "Zapłać Orlanowi w gospodzie" },
+      "reward": { "gold": 55, "affinity": 25, "reputation": 8 }
+    },
+    "MIS_AKIL_PARCEL": {
+      "title": "Dostawa dla Baltrama",
+      "journal": "Mam zanieść paczkę od Akila Baltramowi. Od świtu do wieczora stoi na targu w Khorinis. Lepiej trzymać się traktu.",
+      "journalDone": "Baltram dostał towar, a Akil wypłacił mi moją część.",
+      "tasks": { "DIA_BALTRAM_PARCEL": "Oddaj paczkę Baltramowi" },
+      "reward": { "gold": 80, "affinity": 20, "reputation": 12 }
+    },
+    // Khorinis: the guard, the masters and the thieves.
+    "MIS_ANDRE_RATS": {
+      "title": "Szczury w kanałach",
+      "journal": "Andre szuka kogoś do brudnej roboty. W kanałach pod koszarami rozpleniły się wielkie szczury. Mam ubić cztery. Wejście jest od strony portu.",
+      "journalDone": "Kanały na jakiś czas ucichły. Andre odnotował moje imię.",
+      "kills": [{ "target": "npc:giant_rat", "name": "Szczury w kanałach", "count": 4 }],
+      "reward": { "gold": 50, "experience": 120, "reputation": 8, "affinity": 10 }
+    },
+    "MIS_ANDRE_PURSE": {
+      "title": "Sakiewka Jory",
+      "journal": "Ktoś okradł Jorę na targu. Andre podejrzewa Rengaru, który kręci się tam całymi dniami. Mam odzyskać sakiewkę i zwrócić ją kupcowi.",
+      "journalDone": "Jora ma swoją sakiewkę. Rengaru omija mnie teraz szerokim łukiem.",
+      "tasks": { "DIA_RENGARU_PURSE": "Zmuś Rengaru do oddania sakiewki", "DIA_JORA_PURSE": "Oddaj sakiewkę Jorze" },
+      "reward": { "gold": 70, "experience": 180, "reputation": 10, "affinity": 15 }
+    },
+    "MIS_ANDRE_ROAD": {
+      "title": "Bezpieczny trakt",
+      "journal": "Gobliny napadają na chłopów na drodze do farmy Lobarta. Andre chce, żebym ubił trzy z nich.",
+      "journalDone": "Trakt jest wolny. Andre powiedział, że takich ludzi szuka straż.",
+      "kills": [{ "target": "npc:gobbo_green", "name": "Gobliny przy trakcie", "count": 3 }],
+      "reward": { "gold": 90, "experience": 220, "reputation": 12, "affinity": 15 }
+    },
+    "MIS_HARAD_TEST": {
+      "title": "Próba u Harada",
+      "journal": "Harad przyjmie na naukę tylko kogoś, kto nie boi się ciężkiej roboty. Mam przynieść pięć brył węgla. W starej kopalni jest go dość.",
+      "journalDone": "Harad wziął mnie na czeladnika. Kowadło jest teraz też moje.",
+      "needs": { "ITMI_COAL": 5 },
+      "reward": { "gold": 40, "experience": 150, "affinity": 25, "reputation": 8 }
+    },
+    "MIS_HARAD_DAGGERS": {
+      "title": "Trzy sztylety",
+      "journal": "Harad ma zamówienie na trzy sztylety. Mam je wykuć i przynieść.",
+      "journalDone": "Sztylety poszły do kupca, a ja dostałem swoją część.",
+      "needs": { "ITMW_1H_VLK_DAGGER": 3 },
+      "reward": { "gold": 110, "experience": 80, "affinity": 3, "reputation": 2 },
+      "repeat": { "minutes": 60 }
+    },
+    "MIS_HARAD_SWORDS": {
+      "title": "Broń dla straży",
+      "journal": "Koszary czekają na dwa krótkie miecze. Harad chce, żebym je wykuł.",
+      "journalDone": "Miecze wiszą w zbrojowni. Harad burknął, że mogło być gorzej.",
+      "needs": { "ITMW_SHORTSWORD3": 2 },
+      "reward": { "gold": 190, "experience": 140, "affinity": 4, "reputation": 4 },
+      "repeat": { "minutes": 120 }
+    },
+    "MIS_BOSPER_TEST": {
+      "title": "Próba u Bospera",
+      "journal": "Bosper bierze na naukę tylko tych, którzy umieją tropić. Mam przynieść trzy skóry wilka.",
+      "journalDone": "Bosper przyjął mnie do warsztatu. Teraz łuki robimy we dwóch.",
+      "needs": { "ITAT_WOLFFUR": 3 },
+      "reward": { "gold": 50, "experience": 150, "affinity": 25, "reputation": 8 }
+    },
+    "MIS_BOSPER_FURS": {
+      "title": "Skóry dla warsztatu",
+      "journal": "Bosper zawsze potrzebuje skór. Tym razem mam przynieść cztery wilcze.",
+      "journalDone": "Skóry wiszą na żerdziach. Bosper zapłacił od ręki.",
+      "needs": { "ITAT_WOLFFUR": 4 },
+      "reward": { "gold": 75, "experience": 90, "affinity": 3, "reputation": 2 },
+      "repeat": { "minutes": 60 }
+    },
+    "MIS_BOSPER_BOWS": {
+      "title": "Łuki na sprzedaż",
+      "journal": "Bosper ma kupca na dwa krótkie łuki. Mam je zrobić w tartaku i przynieść.",
+      "journalDone": "Łuki sprzedane, zanim wyschła smoła.",
+      "needs": { "ITRW_BOW_L_01": 2 },
+      "reward": { "gold": 130, "experience": 120, "affinity": 4, "reputation": 3 },
+      "repeat": { "minutes": 120 }
+    },
+    "MIS_CONSTANTINO_TEST": {
+      "title": "Próba u Constantina",
+      "journal": "Stary alchemik nie uwierzy, że znam się na ziołach, dopóki ich nie zobaczy. Trzy rośliny lecznicze i dwie ogniste pokrzywy.",
+      "journalDone": "Constantino nazwał mnie czeladnikiem i od razu kazał umyć menzurki.",
+      "needs": { "ITPL_HEALTH_HERB_01": 3, "ITPL_MANA_HERB_01": 2 },
+      "reward": { "gold": 40, "experience": 150, "affinity": 25, "reputation": 8 }
+    },
+    "MIS_CONSTANTINO_HEALING": {
+      "title": "Leki dla portu",
+      "journal": "W porcie znowu się pobili. Constantino potrzebuje trzech esencji leczniczych.",
+      "journalDone": "Mikstury poszły do portu. Do następnej bójki wystarczy.",
+      "needs": { "ITPO_HEALTH_01": 3 },
+      "reward": { "gold": 95, "experience": 90, "affinity": 3, "reputation": 3 },
+      "repeat": { "minutes": 60 }
+    },
+    "MIS_CONSTANTINO_MANA": {
+      "title": "Mikstury dla klasztoru",
+      "journal": "Magowie Ognia zamówili trzy esencje many. Constantino chce, żebym je uwarzył.",
+      "journalDone": "Posłaniec z klasztoru odebrał mikstury jeszcze ciepłe.",
+      "needs": { "ITPO_MANA_01": 3 },
+      "reward": { "gold": 85, "experience": 90, "affinity": 3, "reputation": 3 },
+      "repeat": { "minutes": 90 }
+    },
+    "MIS_CASSIA_SILVER": {
+      "title": "Srebro dla Cassii",
+      "journal": "Cassia nie wierzy słowom. Mam przynieść srebrny puchar i srebrny talerz. Skąd, to moja sprawa.",
+      "journalDone": "Cassia obejrzała srebro pod światło i się uśmiechnęła. Należę do gildii.",
+      "needs": { "ITMI_SILVERCUP": 1, "ITMI_SILVERPLATE": 1 },
+      "reward": { "gold": 60, "experience": 250, "affinity": 25, "reputation": 20 }
+    },
+    "MIS_CASSIA_PLATE": {
+      "title": "Złoty talerz Gerbrandta",
+      "journal": "W skrzyni Gerbrandta w górnym mieście leży złoty talerz. Cassia chce go mieć na swoim stole.",
+      "journalDone": "Talerz stoi u Cassii. Gerbrandt podobno krzyczał tak, że słyszeli go w porcie.",
+      "needs": { "ITMI_GOLDPLATE": 1 },
+      "reward": { "gold": 260, "experience": 400, "affinity": 20, "reputation": 15 }
+    },
+    "MIS_RAMIREZ_RINGS": {
+      "title": "Drobne błyskotki",
+      "journal": "Ramirez skupuje srebrne pierścienie. Potrzebuje dwóch i nie pyta, z czyich palców.",
+      "journalDone": "Ramirez wsunął pierścienie do buta i zapłacił.",
+      "needs": { "ITMI_SILVERRING": 2 },
+      "reward": { "gold": 150, "experience": 150, "affinity": 5, "reputation": 4 },
+      "repeat": { "minutes": 120 }
+    }
+  },
+  // Fields shared by all. A gathered piece grows back after "respawnSeconds", but only in the time when one of "workers" works on the field
+  // (the key of a character, a profession or a faction; the place of work is in the routine). Without "workers" it grows by itself.
+  "fields": {
+    "FIELD_LOBART_TURNIPS_01": {
+      "item": "ITPL_BEET", "area": "AREA_LOBART_FIELD_01", "respawnSeconds": 600, "workers": ["BAU"], "workRadius": 600,
+      // Whoever gathers here without a job from the farm or its friendship steals (docs/zycie.md).
+      "owner": "FAC_LOBART",
+      // Players work here with a hoe. On better soil the turnips grow back faster (docs/prace.md).
+      "work": { "title": "Pole Lobarta", "tool": "ITMI_RAKE", "seconds": 4, "stamina": 4, "gain": 2,
+        "pay": { "community": "FAC_LOBART", "gold": 1, "experience": 2 } },
+      "points": [
+        [13804, 1769, -17324], [13738, 1749, -17338], [14001, 1786, -17248], [13963, 1773, -17133], [13826, 1760, -17089],
+        [13757, 1741, -17219], [14001, 1785, -17350], [13812, 1753, -17462], [14233, 1786, -17157], [14281, 1759, -16924],
+        [14009, 1763, -16830], [14135, 1767, -16479], [13774, 1757, -16946], [14407, 1780, -17116], [14059, 1753, -16670],
+        [13470, 1698, -17464], [13356, 1685, -17314], [13465, 1688, -17220], [13635, 1713, -17410], [13971, 1713, -17788],
+        [14107, 1693, -17785], [14066, 1683, -17914], [14168, 1768, -17055], [13893, 1701, -16560], [14500, 1790, -16949]
+      ]
+    },
+    "FIELD_LOBART_TURNIPS_02": {
+      "item": "ITPL_BEET", "area": "AREA_LOBART_FIELD_02", "respawnSeconds": 600, "workers": ["BAU"], "workRadius": 600,
+      "owner": "FAC_LOBART",
+      "work": { "title": "Pole 2", "tool": "ITMI_RAKE", "seconds": 4, "stamina": 4, "gain": 2,
+        "pay": { "community": "FAC_LOBART", "gold": 1, "experience": 2 } },
+      "points": [
+        [10621, 1351, -13893], [9653, 1259, -13190], [11160, 1430, -14451], [9963, 1330, -14220], [11542, 1419, -14916],
+        [9527, 1268, -13720], [10223, 1308, -13487], [11525, 1351, -14217], [11238, 1323, -13726], [10979, 1407, -14882],
+        [10158, 1216, -12800], [10730, 1290, -13504], [10450, 1344, -14502], [9687, 1175, -12696], [9196, 1167, -12963],
+        [9912, 1308, -13438], [9952, 1332, -13865], [11804, 1381, -14357], [11675, 1270, -13802], [11027, 1393, -14073],
+        [11537, 1387, -15323], [10693, 1371, -14722], [10374, 1223, -13051], [9354, 1230, -13297], [10618, 1368, -14208],
+        [11632, 1401, -14607], [9557, 1241, -14232], [11229, 1404, -15081], [10150, 1304, -14513], [11289, 1430, -14786],
+        [11431, 1322, -13951], [10352, 1332, -13753], [10976, 1347, -13812], [10263, 1350, -14194], [10170, 1260, -13243],
+        [10799, 1392, -14442], [10493, 1255, -13326], [11826, 1428, -15099], [10713, 1229, -13257], [9553, 1268, -13472]
+      ]
+    },
+    "FIELD_LOBART_TURNIPS_03": {
+      "item": "ITPL_BEET", "area": "AREA_LOBART_FIELD_03", "respawnSeconds": 600, "workers": ["BAU"], "workRadius": 600,
+      "owner": "FAC_LOBART",
+      "work": { "title": "Pole 3", "tool": "ITMI_RAKE", "seconds": 4, "stamina": 4, "gain": 2,
+        "pay": { "community": "FAC_LOBART", "gold": 1, "experience": 2 } },
+      "points": [
+        [11247, 1394, -11236], [11904, 1409, -11826], [12001, 1328, -12402], [11860, 1464, -11234], [11265, 1375, -11792],
+        [12414, 1427, -11424], [10993, 1352, -10839], [10740, 1305, -11490], [11602, 1407, -10823], [12286, 1416, -11860],
+        [12247, 1366, -12188], [11453, 1347, -12104], [11540, 1429, -11443], [10648, 1322, -11036], [11249, 1392, -10827],
+        [11716, 1359, -12075], [12074, 1438, -11494], [11438, 1421, -11004], [12304, 1411, -11154], [11023, 1350, -11553],
+        [11709, 1417, -11724], [12523, 1421, -11798], [10954, 1351, -11127], [11974, 1371, -12073], [12657, 1411, -11337]
+      ]
+    },
+    "FIELD_MIRKA_HERBS": {
+      "item": "ITPL_HEALTH_HERB_01", "respawnSeconds": 600, "workers": ["npc:bau_5001_mirka"], "workRadius": 800,
+      "points": [
+        [15469, 1795, -17036], [15796, 1795, -16580], [15636, 1795, -16874]
+      ]
+    },
+    "FIELD_AKIL_MUSHROOMS": {
+      "item": "ITPL_MUSHROOM_01", "respawnSeconds": 600,
+      "points": [
+        [27671, 2899, 7371], [27640, 2889, 7410], [27810, 2973, 6574], [27757, 2950, 6526], [27858, 2989, 6553],
+        [27827, 2976, 6612], [27772, 2961, 6566]
+      ]
+    }
+  }
+}

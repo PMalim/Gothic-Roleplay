@@ -1,0 +1,31 @@
+{
+  // Land drawn on the map of the panel, page "Areas" (docs/tereny.md). "shape" is the outline: points [x, z]. An area without "inside" is the border of its community.
+  // What grows in an area and what one can do there is in missions.json, "fields", with "area".
+  "areas": {
+    "AREA_LOBART_FARM": {
+      "name": "Farma Lobarta", "community": "FAC_LOBART", "ground": 1500,
+      "shape": [[12900, -10700], [15200, -11320], [16880, -13000], [17500, -15300], [16880, -17600], [15200, -19280], [12900, -19900], [10600, -19280], [8920, -17600], [8300, -15300], [8920, -13000], [10600, -11320]]
+    },
+    "AREA_LOBART_FIELD_01": {
+      "name": "Pole 1", "inside": "AREA_LOBART_FARM", "ground": 1745,
+      "shape": [[12380, -17470], [13730, -18860], [14850, -17470], [14660, -16880], [14180, -16320], [13880, -16390]],
+      // They come at night, about every second day. Lobart pays for every killed one (dialogues.json, DIA_LOBART_WOLVES).
+      "beasts": {
+        "VISIT_LOBART_WOLVES": {
+          "name": "Wilki na polu", "who": { "npc:wolf": 3 }, "scheme": "NPC_AI_MOB_AGGRESSIVE",
+          "hours": ["20:00", "04:00"], "chance": 0.5, "players": 1, "minutes": 20,
+          "startText": "Na polu Lobarta wyją wilki!",
+          "gold": 15, "reputation": 1
+        }
+      }
+    },
+    "AREA_LOBART_FIELD_02": {
+      "name": "Pole 2", "inside": "AREA_LOBART_FARM", "ground": 1372,
+      "shape": [[10802, -15118], [11480, -15527], [11953, -15513], [11981, -14469], [11916, -13694], [10726, -13105], [9918, -12315], [9402, -12443], [9074, -12753], [8885, -13178], [9104, -13482], [9055, -14083], [10161, -14775]]
+    },
+    "AREA_LOBART_FIELD_03": {
+      "name": "Pole 3", "inside": "AREA_LOBART_FARM", "ground": 1415,
+      "shape": [[10388, -11577], [10431, -10913], [11186, -10377], [11912, -10744], [12922, -11309], [12117, -12790]]
+    }
+  }
+}

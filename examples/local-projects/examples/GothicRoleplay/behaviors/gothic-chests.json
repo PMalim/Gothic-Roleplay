@@ -1,0 +1,1856 @@
+{
+  "Chests": [
+    {
+      "Model": "CHESTSMALL_NW_POOR_OPEN.MDS",
+      "X": 34442,
+      "Y": 3652,
+      "Z": -19768,
+      "Pins": 0,
+      "Items": {
+        "ITMI_GOLD": 35
+      }
+    },
+    {
+      "Model": "CHESTSMALL_NW_POOR_OPEN.MDS",
+      "X": 33912,
+      "Y": 3650,
+      "Z": -20389,
+      "Pins": 0,
+      "Items": {
+        "ITMW_1H_VLK_DAGGER": 1,
+        "ITPO_MANA_01": 1,
+        "ITFO_APPLE": 1
+      }
+    },
+    {
+      "Model": "CHESTBIG_NW_NORMAL_OPEN.MDS",
+      "X": 29898,
+      "Y": 4248,
+      "Z": -14873,
+      "Pins": 0,
+      "Items": {
+        "ITSC_INSTANTFIREBALL": 2,
+        "ITSC_LIGHTHEAL": 1,
+        "ITMI_GOLD": 10,
+        "ITLSTORCH": 1
+      }
+    },
+    {
+      "Model": "CHESTSMALL_NW_POOR_LOCKED.MDS",
+      "X": 17897,
+      "Y": 3163,
+      "Z": -20770,
+      "Pins": 6,
+      "Items": {
+        "ITRW_BOW_L_01": 1,
+        "ITMI_GOLD": 29,
+        "ITRW_ARROW": 15
+      }
+    },
+    {
+      "Model": "CHESTSMALL_NW_POOR_OPEN.MDS",
+      "X": 24472,
+      "Y": 3110,
+      "Z": -21076,
+      "Pins": 0,
+      "Items": {
+        "ITMW_1H_VLK_DAGGER": 1,
+        "ITMI_GOLD": 5,
+        "ITPO_HEALTH_01": 1
+      }
+    },
+    {
+      "Model": "CHESTBIG_NW_NORMAL_LOCKED.MDS",
+      "X": 29465,
+      "Y": 5894,
+      "Z": -15320,
+      "Pins": 4,
+      "Items": {
+        "ITMW_1H_VLK_DAGGER": 1,
+        "ITKE_LOCKPICK": 2,
+        "ITSC_LIGHT": 1,
+        "ITMI_GOLD": 5
+      }
+    },
+    {
+      "Model": "CHESTBIG_NW_NORMAL_OPEN.MDS",
+      "X": 30046,
+      "Y": 5147,
+      "Z": -16556,
+      "Pins": 0,
+      "Items": {
+        "ITSC_INSTANTFIREBALL": 1,
+        "ITSC_LIGHTHEAL": 1,
+        "ITMI_GOLD": 20
+      }
+    },
+    {
+      "Model": "CHESTBIG_OCCHESTLARGELOCKED.MDS",
+      "X": 74465,
+      "Y": 6679,
+      "Z": 28942,
+      "Pins": 7,
+      "Items": {
+        "ITRW_ARROW": 17,
+        "ITMI_GOLD": 120,
+        "ITMW_ORKSCHLAECHTER": 1
+      }
+    },
+    {
+      "Model": "CHESTBIG_NW_NORMAL_LOCKED.MDS",
+      "X": 81408,
+      "Y": 5433,
+      "Z": 34724,
+      "Pins": 6,
+      "Items": {
+        "ITRW_ARROW": 7,
+        "ITMI_GOLD": 100
+      }
+    },
+    {
+      "Model": "CHESTBIG_NW_NORMAL_LOCKED.MDS",
+      "X": 79042,
+      "Y": 5475,
+      "Z": 34133,
+      "Pins": 5,
+      "Items": {
+        "ITMW_1H_VLK_DAGGER": 1,
+        "ITMI_GOLD": 32,
+        "ITPO_HEALTH_02": 3
+      }
+    },
+    {
+      "Model": "CHESTBIG_NW_NORMAL_OPEN.MDS",
+      "X": 79083,
+      "Y": 5479,
+      "Z": 34039,
+      "Pins": 0,
+      "Items": {
+        "ITRW_ARROW": 11,
+        "ITRW_BOLT": 23
+      }
+    },
+    {
+      "Model": "CHESTSMALL_NW_POOR_LOCKED.MDS",
+      "X": 73994,
+      "Y": 5492,
+      "Z": 23710,
+      "Pins": 6,
+      "Items": {
+        "ITFO_FISH": 1
+      }
+    },
+    {
+      "Model": "CHESTBIG_NW_RICH_LOCKED.MDS",
+      "X": 66055,
+      "Y": 6713,
+      "Z": 46371,
+      "Pins": 6,
+      "Items": {}
+    },
+    {
+      "Model": "CHESTBIG_NW_NORMAL_LOCKED.MDS",
+      "X": 37789,
+      "Y": 5410,
+      "Z": 32118,
+      "Pins": 5,
+      "Items": {
+        "ITFO_BOOZE": 1,
+        "ITFOMUTTON": 1,
+        "ITMI_ROCKCRYSTAL": 1,
+        "ITMI_GOLD": 150
+      }
+    },
+    {
+      "Model": "CHESTBIG_NW_NORMAL_LOCKED.MDS",
+      "X": 34850,
+      "Y": 5059,
+      "Z": 31437,
+      "Pins": 5,
+      "Items": {
+        "ITFO_BOOZE": 1,
+        "ITFOMUTTON": 1,
+        "ITMI_ROCKCRYSTAL": 1
+      }
+    },
+    {
+      "Model": "CHESTBIG_NW_RICH_LOCKED.MDS",
+      "X": 84871,
+      "Y": 5452,
+      "Z": 33451,
+      "Pins": 7,
+      "Items": {
+        "ITMI_GOLD": 150,
+        "ITMW_MORGENSTERN": 1
+      }
+    },
+    {
+      "Model": "CHESTBIG_NW_NORMAL_LOCKED.MDS",
+      "X": 56935,
+      "Y": 6933,
+      "Z": 25788,
+      "Pins": 6,
+      "Items": {
+        "ITFO_FISH": 1,
+        "ITMI_SULFUR": 1,
+        "ITPO_MANA_01": 1,
+        "ITRW_BOW_L_03": 1
+      }
+    },
+    {
+      "Model": "CHESTBIG_NW_NORMAL_OPEN.MDS",
+      "X": 60577,
+      "Y": 7086,
+      "Z": 24903,
+      "Pins": 0,
+      "Items": {
+        "ITMW_1H_VLK_DAGGER": 1,
+        "ITMI_GOLD": 25,
+        "ITFO_BREAD": 2
+      }
+    },
+    {
+      "Model": "CHESTBIG_NW_NORMAL_OPEN.MDS",
+      "X": 60720,
+      "Y": 7086,
+      "Z": 24873,
+      "Pins": 0,
+      "Items": {
+        "ITMI_GOLD": 55,
+        "ITFOMUTTON": 5,
+        "ITPO_HEALTH_02": 3,
+        "ITPO_HEALTH_03": 2
+      }
+    },
+    {
+      "Model": "CHESTBIG_OCCHESTLARGELOCKED.MDS",
+      "X": 82988,
+      "Y": 3548,
+      "Z": 22025,
+      "Pins": 7,
+      "Items": {
+        "ITMI_QUARTZ": 1,
+        "ITPO_MANA_01": 1,
+        "ITRW_ARROW": 23,
+        "ITMI_GOLD": 111
+      }
+    },
+    {
+      "Model": "CHESTBIG_NW_RICH_LOCKED.ASC",
+      "X": -10479,
+      "Y": 723,
+      "Z": -19433,
+      "Pins": 6,
+      "Items": {}
+    },
+    {
+      "Model": "CHESTSMALL_NW_POOR_LOCKED.MDS",
+      "X": 29299,
+      "Y": 5399,
+      "Z": -35018,
+      "Pins": 4,
+      "Items": {
+        "ITMI_GOLD": 25,
+        "ITFO_MUTTON": 5,
+        "ITPO_HEALTH_02": 2
+      }
+    },
+    {
+      "Model": "CHESTSMALL_NW_POOR_LOCKED.MDS",
+      "X": 36504,
+      "Y": 4680,
+      "Z": -38162,
+      "Pins": 4,
+      "Items": {
+        "ITMW_1H_VLK_DAGGER": 1,
+        "ITMI_GOLD": 20,
+        "ITPO_HEALTH_01": 1
+      }
+    },
+    {
+      "Model": "CHESTBIG_NW_RICH_LOCKED.MDS",
+      "X": 51328,
+      "Y": 4243,
+      "Z": 19805,
+      "Pins": 6,
+      "Items": {
+        "ITFO_SAUSAGE": 10,
+        "ITFO_BREAD": 5,
+        "ITFO_HONEY": 3
+      }
+    },
+    {
+      "Model": "CHESTBIG_NW_NORMAL_LOCKED.MDS",
+      "X": 48008,
+      "Y": 4990,
+      "Z": 21737,
+      "Pins": 6,
+      "Items": {}
+    },
+    {
+      "Model": "CHESTBIG_NW_NORMAL_LOCKED.MDS",
+      "X": 47482,
+      "Y": 4996,
+      "Z": 21582,
+      "Pins": 4,
+      "Items": {
+        "ITFO_FISH": 1,
+        "ITMI_SULFUR": 1,
+        "ITPO_MANA_01": 1,
+        "ITMI_GOLD": 21
+      }
+    },
+    {
+      "Model": "CHESTBIG_NW_RICH_LOCKED.MDS",
+      "X": 48152,
+      "Y": 4996,
+      "Z": 22354,
+      "Pins": 5,
+      "Items": {
+        "ITMI_GOLD": 32,
+        "ITSC_TRFWOLF": 2,
+        "ITPO_MANA_01": 2
+      }
+    },
+    {
+      "Model": "CHESTBIG_NW_RICH_LOCKED.MDS",
+      "X": 49511,
+      "Y": 4238,
+      "Z": 18429,
+      "Pins": 6,
+      "Items": {
+        "ITMI_SULFUR": 1,
+        "ITMI_GOLD": 350
+      }
+    },
+    {
+      "Model": "CHESTBIG_NW_RICH_LOCKED.MDS",
+      "X": 49616,
+      "Y": 4241,
+      "Z": 18210,
+      "Pins": 6,
+      "Items": {
+        "ITMI_SULFUR": 5,
+        "ITMI_GOLDPLATE": 1,
+        "ITMI_GOLDCUP": 1,
+        "ITMI_GOLDRING": 1,
+        "ITMI_JEWELERYCHEST": 1
+      }
+    },
+    {
+      "Model": "CHESTBIG_NW_RICH_LOCKED.MDS",
+      "X": 47616,
+      "Y": 3476,
+      "Z": 16584,
+      "Pins": 4,
+      "Items": {
+        "ITMI_SULFUR": 1,
+        "ITMI_GOLD": 400,
+        "ITFO_BOOZE": 1,
+        "ITMI_QUARTZ": 1,
+        "ITPO_MANA_03": 3,
+        "ITPO_HEALTH_03": 2
+      }
+    },
+    {
+      "Model": "CHESTSMALL_OCCHESTSMALLLOCKED.MDS",
+      "X": 48573,
+      "Y": 4992,
+      "Z": 17042,
+      "Pins": 0,
+      "Items": {}
+    },
+    {
+      "Model": "CHESTSMALL_OCCHESTSMALLLOCKED.MDS",
+      "X": 48924,
+      "Y": 4989,
+      "Z": 16759,
+      "Pins": 2,
+      "Items": {
+        "ITMW_1H_VLK_DAGGER": 1,
+        "ITMI_GOLD": 20
+      }
+    },
+    {
+      "Model": "CHESTSMALL_OCCHESTSMALLLOCKED.MDS",
+      "X": 49064,
+      "Y": 4991,
+      "Z": 17317,
+      "Pins": 0,
+      "Items": {}
+    },
+    {
+      "Model": "CHESTBIG_NW_RICH_LOCKED.MDS",
+      "X": 50786,
+      "Y": 4242,
+      "Z": 19112,
+      "Pins": 0,
+      "Items": {
+        "ITFO_SCHAFSWURST": 14
+      }
+    },
+    {
+      "Model": "CHESTBIG_NW_RICH_LOCKED.MDS",
+      "X": 50790,
+      "Y": 4989,
+      "Z": 18509,
+      "Pins": 0,
+      "Items": {}
+    },
+    {
+      "Model": "CHESTBIG_NW_RICH_LOCKED.MDS",
+      "X": 49458,
+      "Y": 4993,
+      "Z": 23079,
+      "Pins": 4,
+      "Items": {
+        "ITMW_1H_VLK_DAGGER": 1,
+        "ITMI_GOLD": 26,
+        "ITPO_MANA_02": 3
+      }
+    },
+    {
+      "Model": "CHESTBIG_NW_RICH_LOCKED.MDS",
+      "X": 50263,
+      "Y": 4993,
+      "Z": 21729,
+      "Pins": 7,
+      "Items": {
+        "ITMI_GOLD": 45
+      }
+    },
+    {
+      "Model": "CHESTBIG_NW_RICH_LOCKED.MDS",
+      "X": 49418,
+      "Y": 4992,
+      "Z": 21210,
+      "Pins": 7,
+      "Items": {
+        "ITSC_CHARGEFIREBALL": 3,
+        "ITMI_GOLD": 42,
+        "ITSC_SUMSKEL": 1,
+        "ITPO_MANA_03": 3
+      }
+    },
+    {
+      "Model": "CHESTBIG_NW_RICH_LOCKED.MDS",
+      "X": 51512,
+      "Y": 4990,
+      "Z": 19639,
+      "Pins": 6,
+      "Items": {
+        "ITMW_1H_VLK_DAGGER": 1,
+        "ITMI_GOLD": 26,
+        "ITPO_MANA_02": 3
+      }
+    },
+    {
+      "Model": "CHESTBIG_NW_RICH_LOCKED.MDS",
+      "X": 51821,
+      "Y": 4990,
+      "Z": 19098,
+      "Pins": 6,
+      "Items": {
+        "ITMW_1H_VLK_DAGGER": 1,
+        "ITMI_GOLD": 26,
+        "ITPO_MANA_02": 3
+      }
+    },
+    {
+      "Model": "CHESTBIG_OCCHESTLARGELOCKED.MDS",
+      "X": 58719,
+      "Y": 1894,
+      "Z": -29087,
+      "Pins": 6,
+      "Items": {
+        "ITMI_GOLD": 38
+      }
+    },
+    {
+      "Model": "CHESTBIG_OCCHESTLARGELOCKED.MDS",
+      "X": 58961,
+      "Y": 1884,
+      "Z": -29030,
+      "Pins": 6,
+      "Items": {
+        "ITMW_1H_VLK_MACE": 1,
+        "ITMI_PITCH": 1,
+        "ITFO_BOOZE": 1,
+        "ITMI_GOLD": 35
+      }
+    },
+    {
+      "Model": "CHESTBIG_OCCHESTMEDIUMLOCKED.MDS",
+      "X": 48794,
+      "Y": 1285,
+      "Z": 6554,
+      "Pins": 5,
+      "Items": {
+        "ITFO_CHEESE": 1,
+        "ITMI_PITCH": 1,
+        "ITMW_1H_SLD_AXE": 1,
+        "ITMI_GOLD": 17
+      }
+    },
+    {
+      "Model": "CHESTBIG_OCCHESTMEDIUMLOCKED.MDS",
+      "X": 48925,
+      "Y": 1300,
+      "Z": 6318,
+      "Pins": 3,
+      "Items": {
+        "ITPO_HEALTH_01": 1,
+        "ITMI_GOLD": 10,
+        "ITRW_ARROW": 6
+      }
+    },
+    {
+      "Model": "CHESTBIG_OCCHESTMEDIUMLOCKED.MDS",
+      "X": 70335,
+      "Y": 1676,
+      "Z": -24401,
+      "Pins": 4,
+      "Items": {
+        "ITFO_WINE": 1,
+        "ITMI_ROCKCRYSTAL": 1,
+        "ITPO_HEALTH_01": 1,
+        "ITMI_GOLD": 8
+      }
+    },
+    {
+      "Model": "CHESTBIG_OCCHESTMEDIUM.MDS",
+      "X": 70173,
+      "Y": 1682,
+      "Z": -24365,
+      "Pins": 0,
+      "Items": {
+        "ITMI_SULFUR": 1,
+        "ITMW_1H_VLK_DAGGER": 1,
+        "ITMI_GOLD": 9,
+        "ITKE_LOCKPICK": 3
+      }
+    },
+    {
+      "Model": "CHESTBIG_OCCHESTMEDIUM.MDS",
+      "X": 81739,
+      "Y": 4151,
+      "Z": -19414,
+      "Pins": 0,
+      "Items": {
+        "ITMW_1H_VLK_DAGGER": 1,
+        "ITMI_GOLD": 20
+      }
+    },
+    {
+      "Model": "CHESTBIG_OCCHESTMEDIUMLOCKED.MDS",
+      "X": 45308,
+      "Y": 3041,
+      "Z": 3677,
+      "Pins": 4,
+      "Items": {
+        "ITFO_BOOZE": 1,
+        "ITFOMUTTONRAW": 1,
+        "ITMI_ROCKCRYSTAL": 1
+      }
+    },
+    {
+      "Model": "CHESTBIG_OCCHESTMEDIUMLOCKED.MDS",
+      "X": 45545,
+      "Y": 3040,
+      "Z": 3434,
+      "Pins": 7,
+      "Items": {
+        "ITRW_BOLT": 17,
+        "ITMI_GOLD": 10
+      }
+    },
+    {
+      "Model": "CHESTBIG_NW_NORMAL_LOCKED.MDS",
+      "X": 58804,
+      "Y": 1630,
+      "Z": 11224,
+      "Pins": 4,
+      "Items": {
+        "ITRW_ARROW": 13,
+        "ITMI_GOLD": 10,
+        "ITRW_BOLT": 23
+      }
+    },
+    {
+      "Model": "CHESTBIG_NW_NORMAL_LOCKED.MDS",
+      "X": 58644,
+      "Y": 1635,
+      "Z": 11133,
+      "Pins": 4,
+      "Items": {
+        "ITFO_FISH": 1,
+        "ITMI_SULFUR": 1,
+        "ITPO_MANA_01": 1
+      }
+    },
+    {
+      "Model": "CHESTBIG_NW_NORMAL_LOCKED.MDS",
+      "X": 75176,
+      "Y": 2662,
+      "Z": 619,
+      "Pins": 6,
+      "Items": {
+        "ITMI_QUARTZ": 2,
+        "ITPO_MANA_02": 2,
+        "ITRW_ARROW": 23,
+        "ITMI_GOLD": 81
+      }
+    },
+    {
+      "Model": "CHESTBIG_NW_RICH_LOCKED.MDS",
+      "X": 57121,
+      "Y": 1900,
+      "Z": -985,
+      "Pins": 6,
+      "Items": {
+        "ITPO_MANA_01": 5,
+        "ITMI_FLASK": 1,
+        "ITMI_GOLD": 25
+      }
+    },
+    {
+      "Model": "CHESTBIG_NW_RICH_LOCKED.MDS",
+      "X": 56623,
+      "Y": 1905,
+      "Z": -2091,
+      "Pins": 7,
+      "Items": {
+        "ITRW_ARROW": 19,
+        "ITMI_GOLD": 20
+      }
+    },
+    {
+      "Model": "CHESTBIG_NW_NORMAL_LOCKED.MDS",
+      "X": 86151,
+      "Y": 4279,
+      "Z": -9584,
+      "Pins": 5,
+      "Items": {
+        "ITFO_FISH": 1,
+        "ITMI_GOLD": 13,
+        "ITMI_QUARTZ": 1
+      }
+    },
+    {
+      "Model": "CHESTBIG_NW_RICH_LOCKED.MDS",
+      "X": 85181,
+      "Y": 4278,
+      "Z": -10016,
+      "Pins": 6,
+      "Items": {
+        "ITFO_BOOZE": 1,
+        "ITFOMUTTON": 1,
+        "ITMW_1H_VLK_SWORD": 1,
+        "ITMI_GOLD": 32,
+        "ITKE_LOCKPICK": 2
+      }
+    },
+    {
+      "Model": "CHESTBIG_NW_RICH_LOCKED.MDS",
+      "X": 84028,
+      "Y": 4273,
+      "Z": -11227,
+      "Pins": 6,
+      "Items": {
+        "ITFO_FISH": 3,
+        "ITMI_GOLD": 23,
+        "ITMI_QUARTZ": 1
+      }
+    },
+    {
+      "Model": "CHESTBIG_NW_RICH_LOCKED.MDS",
+      "X": 67499,
+      "Y": 3969,
+      "Z": -22105,
+      "Pins": 6,
+      "Items": {
+        "ITMI_GOLD": 30,
+        "ITMI_SILVERCUP": 1,
+        "ITPO_HEALTH_01": 1
+      }
+    },
+    {
+      "Model": "CHESTBIG_NW_RICH_OPEN.MDS",
+      "X": 75897,
+      "Y": 3831,
+      "Z": -9396,
+      "Pins": 0,
+      "Items": {
+        "ITFO_WINE": 2,
+        "ITFO_BOOZE": 8
+      }
+    },
+    {
+      "Model": "CHESTBIG_NW_RICH_OPEN.MDS",
+      "X": 75631,
+      "Y": 3831,
+      "Z": -9384,
+      "Pins": 0,
+      "Items": {
+        "ITFO_CHEESE": 2,
+        "ITFO_WINE": 4,
+        "ITFO_BOOZE": 3,
+        "ITFO_FISH": 6
+      }
+    },
+    {
+      "Model": "CHESTBIG_NW_RICH_OPEN.MDS",
+      "X": 75946,
+      "Y": 3833,
+      "Z": -10071,
+      "Pins": 0,
+      "Items": {
+        "ITFO_CHEESE": 5,
+        "ITFO_WINE": 3,
+        "ITFOMUTTON": 6,
+        "ITFO_BOOZE": 3
+      }
+    },
+    {
+      "Model": "CHESTBIG_NW_NORMAL_LOCKED.MDS",
+      "X": 74968,
+      "Y": 3830,
+      "Z": -9474,
+      "Pins": 5,
+      "Items": {
+        "ITPO_HEALTH_01": 1,
+        "ITMI_GOLD": 210
+      }
+    },
+    {
+      "Model": "CHESTSMALL_NW_POOR_LOCKED.MDS",
+      "X": 71228,
+      "Y": 3152,
+      "Z": -8688,
+      "Pins": 4,
+      "Items": {
+        "ITFO_BOOZE": 4,
+        "ITFOMUTTON": 3,
+        "ITFOMUTTONRAW": 1
+      }
+    },
+    {
+      "Model": "CHESTBIG_NW_RICH_LOCKED.MDS",
+      "X": 72568,
+      "Y": 3152,
+      "Z": -10009,
+      "Pins": 5,
+      "Items": {
+        "ITMISWORDRAW": 5,
+        "ITMI_HAMMER": 1,
+        "ITMI_SAW": 1,
+        "ITMI_PLIERS": 1
+      }
+    },
+    {
+      "Model": "CHESTBIG_NW_RICH_LOCKED.MDS",
+      "X": 74959,
+      "Y": 3515,
+      "Z": -13521,
+      "Pins": 6,
+      "Items": {
+        "ITFO_STEW": 1,
+        "ITMI_PITCH": 1,
+        "ITMW_1H_VLK_DAGGER": 1,
+        "ITMI_GOLD": 5
+      }
+    },
+    {
+      "Model": "CHESTBIG_NW_RICH_LOCKED.MDS",
+      "X": 76132,
+      "Y": 3513,
+      "Z": -12318,
+      "Pins": 5,
+      "Items": {
+        "ITPO_HEALTH_01": 1,
+        "ITMI_GOLD": 22
+      }
+    },
+    {
+      "Model": "CHESTBIG_NW_RICH_LOCKED.MDS",
+      "X": 75389,
+      "Y": 3515,
+      "Z": -12363,
+      "Pins": 5,
+      "Items": {
+        "ITMW_1H_VLK_DAGGER": 1,
+        "ITMI_GOLD": 11,
+        "ITKE_LOCKPICK": 3
+      }
+    },
+    {
+      "Model": "CHESTBIG_NW_RICH_LOCKED.MDS",
+      "X": 76350,
+      "Y": 3512,
+      "Z": -10847,
+      "Pins": 5,
+      "Items": {
+        "ITFO_FISH": 1,
+        "ITMI_GOLD": 13,
+        "ITMI_QUARTZ": 1
+      }
+    },
+    {
+      "Model": "CHESTBIG_NW_RICH_LOCKED.MDS",
+      "X": 70732,
+      "Y": 3152,
+      "Z": -8903,
+      "Pins": 6,
+      "Items": {
+        "ITFO_CHEESE": 3,
+        "ITFO_BOOZE": 2,
+        "ITFOMUTTONRAW": 1
+      }
+    },
+    {
+      "Model": "CHESTBIG_NW_NORMAL_LOCKED.MDS",
+      "X": 75304,
+      "Y": 3832,
+      "Z": -13185,
+      "Pins": 6,
+      "Items": {
+        "ITRW_ARROW": 21,
+        "ITRW_BOLT": 26,
+        "ITMW_2H_SLD_SWORD": 1,
+        "ITMW_2H_SLD_AXE": 1,
+        "ITMI_GOLD": 59
+      }
+    },
+    {
+      "Model": "CHESTBIG_NW_NORMAL_LOCKED.MDS",
+      "X": 75229,
+      "Y": 3512,
+      "Z": -10401,
+      "Pins": 7,
+      "Items": {
+        "ITRW_ARROW": 11
+      }
+    },
+    {
+      "Model": "CHESTBIG_NW_RICH_LOCKED.MDS",
+      "X": 64203,
+      "Y": 3983,
+      "Z": -21519,
+      "Pins": 7,
+      "Items": {
+        "ITMISWORDRAW": 2,
+        "ITMI_HAMMER": 1,
+        "ITMI_SAW": 1,
+        "ITMI_PLIERS": 1
+      }
+    },
+    {
+      "Model": "CHESTBIG_NW_RICH_LOCKED.MDS",
+      "X": 66072,
+      "Y": 3834,
+      "Z": -25003,
+      "Pins": 5,
+      "Items": {
+        "ITMISWORDRAW": 7,
+        "ITMI_HAMMER": 1,
+        "ITMI_SAW": 1,
+        "ITMI_PLIERS": 1
+      }
+    },
+    {
+      "Model": "CHESTBIG_NW_NORMAL_LOCKED.MDS",
+      "X": 59912,
+      "Y": 3879,
+      "Z": -31208,
+      "Pins": 5,
+      "Items": {
+        "ITMI_GOLD": 9,
+        "ITKE_LOCKPICK": 3,
+        "ITPO_MANA_01": 1,
+        "ITPO_HEALTH_01": 1
+      }
+    },
+    {
+      "Model": "CHESTBIG_NW_NORMAL_LOCKED.MDS",
+      "X": 58694,
+      "Y": 4134,
+      "Z": -33401,
+      "Pins": 6,
+      "Items": {
+        "ITRW_BOLT": 11,
+        "ITMI_GOLD": 10
+      }
+    },
+    {
+      "Model": "CHESTBIG_NW_RICH_LOCKED.MDS",
+      "X": 62906,
+      "Y": 4279,
+      "Z": -38406,
+      "Pins": 8,
+      "Items": {
+        "ITFO_WINE": 3,
+        "ITMI_ROCKCRYSTAL": 1,
+        "ITPO_HEALTH_01": 1,
+        "ITMI_GOLD": 28
+      }
+    },
+    {
+      "Model": "CHESTBIG_NW_NORMAL_LOCKED.MDS",
+      "X": 72361,
+      "Y": 2661,
+      "Z": -1301,
+      "Pins": 6,
+      "Items": {
+        "ITMI_QUARTZ": 2,
+        "ITPO_HEALTH_02": 2,
+        "ITMI_GOLD": 95,
+        "ITFO_BOOZE": 1
+      }
+    },
+    {
+      "Model": "CHESTBIG_NW_NORMAL_LOCKED.MDS",
+      "X": 72817,
+      "Y": 2663,
+      "Z": 1062,
+      "Pins": 6,
+      "Items": {
+        "ITMI_QUARTZ": 2,
+        "ITPO_MANA_02": 2,
+        "ITPO_HEALTH_02": 3,
+        "ITRW_BOLT": 43,
+        "ITMI_GOLD": 101
+      }
+    },
+    {
+      "Model": "CHESTSMALL_NW_POOR_LOCKED.MDS",
+      "X": 66859,
+      "Y": 2485,
+      "Z": -22364,
+      "Pins": 5,
+      "Items": {
+        "ITMI_GOLD": 15,
+        "ITRW_BOLT": 16
+      }
+    },
+    {
+      "Model": "CHESTSMALL_OCCHESTSMALL.MDS",
+      "X": 44219,
+      "Y": 2906,
+      "Z": 2130,
+      "Pins": 0,
+      "Items": {
+        "ITRW_ARROW": 22,
+        "ITRW_BOLT": 12
+      }
+    },
+    {
+      "Model": "CHESTSMALL_OCCHESTSMALLLOCKED.MDS",
+      "X": 67889,
+      "Y": 5520,
+      "Z": -21126,
+      "Pins": 8,
+      "Items": {
+        "ITRW_ADDON_FIREARROW": 17
+      }
+    },
+    {
+      "Model": "CHESTBIG_OCCHESTLARGELOCKED.MDS",
+      "X": 30218,
+      "Y": 4202,
+      "Z": -1348,
+      "Pins": 7,
+      "Items": {
+        "ITRW_ARROW": 17,
+        "ITMI_GOLD": 20,
+        "ITPO_HEALTH_03": 1
+      }
+    },
+    {
+      "Model": "CHESTBIG_NW_NORMAL_OPEN.MDS",
+      "X": 36792,
+      "Y": 4110,
+      "Z": -1882,
+      "Pins": 0,
+      "Items": {
+        "ITFO_BOOZE": 1,
+        "ITFOMUTTON": 1,
+        "ITMW_1H_VLK_SWORD": 1,
+        "ITKE_LOCKPICK": 2
+      }
+    },
+    {
+      "Model": "CHESTBIG_NW_NORMAL_LOCKED.MDS",
+      "X": 37141,
+      "Y": 4103,
+      "Z": -1976,
+      "Pins": 5,
+      "Items": {
+        "ITFO_CHEESE": 1,
+        "ITMI_PITCH": 1,
+        "ITMW_1H_SLD_AXE": 1,
+        "ITMI_GOLD": 17
+      }
+    },
+    {
+      "Model": "CHESTBIG_NW_NORMAL_LOCKED.MDS",
+      "X": 37020,
+      "Y": 4103,
+      "Z": -2728,
+      "Pins": 2,
+      "Items": {
+        "ITMI_GOLD": 1
+      }
+    },
+    {
+      "Model": "CHESTBIG_NW_NORMAL_LOCKED.MDS",
+      "X": 38361,
+      "Y": 3822,
+      "Z": -2687,
+      "Pins": 6,
+      "Items": {
+        "ITMI_GOLD": 32,
+        "ITFO_BEER": 5,
+        "ITFO_MILK": 3,
+        "ITFO_SAUSAGE": 2,
+        "ITFO_STEW": 3
+      }
+    },
+    {
+      "Model": "CHESTBIG_NW_NORMAL_OPEN.MDS",
+      "X": 37691,
+      "Y": 3827,
+      "Z": -2741,
+      "Pins": 0,
+      "Items": {
+        "ITMW_1H_VLK_DAGGER": 1,
+        "ITMI_GOLD": 10,
+        "ITFO_BOOZE": 1
+      }
+    },
+    {
+      "Model": "CHESTSMALL_NW_POOR_OPEN.MDS",
+      "X": 15260,
+      "Y": 2874,
+      "Z": 11226,
+      "Pins": 0,
+      "Items": {
+        "ITFO_FISH": 3,
+        "ITMI_GOLD": 25
+      }
+    },
+    {
+      "Model": "CHESTBIG_NW_RICH_OPEN.MDS",
+      "X": 31524,
+      "Y": 3440,
+      "Z": 8716,
+      "Pins": 0,
+      "Items": {
+        "ITMW_1H_VLK_DAGGER": 1,
+        "ITMI_GOLD": 3,
+        "ITFO_CHEESE": 2
+      }
+    },
+    {
+      "Model": "CHESTBIG_NW_NORMAL_LOCKED.MDS",
+      "X": -1763,
+      "Y": 2408,
+      "Z": 16387,
+      "Pins": 4,
+      "Items": {
+        "ITFO_BOOZE": 1,
+        "ITFOMUTTON": 1,
+        "ITMW_1H_VLK_SWORD": 1,
+        "ITKE_LOCKPICK": 5
+      }
+    },
+    {
+      "Model": "CHESTSMALL_NW_POOR_OPEN.MDS",
+      "X": 3202,
+      "Y": 99,
+      "Z": 16449,
+      "Pins": 0,
+      "Items": {
+        "ITFO_SMELLYFISH": 1,
+        "ITFO_FISH": 3,
+        "ITMI_GOLD": 10
+      }
+    },
+    {
+      "Model": "CHESTSMALL_NW_POOR_LOCKED.MDS",
+      "X": 30264,
+      "Y": 3146,
+      "Z": 29876,
+      "Pins": 5,
+      "Items": {
+        "ITMI_PITCH": 1,
+        "ITMI_GOLD": 350
+      }
+    },
+    {
+      "Model": "CHESTSMALL_NW_POOR_OPEN.MDS",
+      "X": 30382,
+      "Y": 3146,
+      "Z": 29847,
+      "Pins": 0,
+      "Items": {
+        "ITRW_ARROW": 3,
+        "ITMI_GOLD": 54
+      }
+    },
+    {
+      "Model": "CHESTBIG_NW_NORMAL_LOCKED.MDS",
+      "X": 20624,
+      "Y": 818,
+      "Z": 4820,
+      "Pins": 5,
+      "Items": {
+        "ITFO_FISH": 1,
+        "ITRW_ARROW": 23,
+        "ITRW_BOLT": 23,
+        "ITMI_GOLD": 31,
+        "ITKE_LOCKPICK": 3
+      }
+    },
+    {
+      "Model": "CHESTBIG_OCCHESTMEDIUMLOCKED.MDS",
+      "X": 31954,
+      "Y": 3111,
+      "Z": -326,
+      "Pins": 5,
+      "Items": {
+        "ITFO_FISH": 1,
+        "ITMI_GOLD": 13,
+        "ITKE_LOCKPICK": 3
+      }
+    },
+    {
+      "Model": "CHESTBIG_OCCHESTLARGELOCKED.MDS",
+      "X": 26789,
+      "Y": 4405,
+      "Z": -4144,
+      "Pins": 6,
+      "Items": {
+        "ITRW_ARROW": 5,
+        "ITMI_GOLD": 36,
+        "ITRW_BOW_M_01": 1
+      }
+    },
+    {
+      "Model": "CHESTBIG_OCCHESTMEDIUMLOCKED.MDS",
+      "X": 31946,
+      "Y": 3088,
+      "Z": -780,
+      "Pins": 6,
+      "Items": {}
+    },
+    {
+      "Model": "CHESTSMALL_NW_POOR_LOCKED.MDS",
+      "X": -1643,
+      "Y": 554,
+      "Z": -9346,
+      "Pins": 4,
+      "Items": {
+        "ITFO_BACON": 1,
+        "ITMW_1H_VLK_AXE": 1,
+        "ITMI_GOLD": 4,
+        "ITRW_BOLT": 17,
+        "ITKE_LOCKPICK": 2
+      }
+    },
+    {
+      "Model": "CHESTSMALL_NW_POOR_LOCKED.MDS",
+      "X": 5283,
+      "Y": 421,
+      "Z": -23776,
+      "Pins": 4,
+      "Items": {
+        "ITMI_GOLD": 20
+      }
+    },
+    {
+      "Model": "CHESTSMALL_NW_POOR_OPEN.MDS",
+      "X": 14056,
+      "Y": 1592,
+      "Z": -13912,
+      "Pins": 0,
+      "Items": {
+        "ITFO_APPLE": 2,
+        "ITFO_CHEESE": 1,
+        "ITMI_GOLD": 2,
+        "ITAR_BAU_L": 1
+      }
+    },
+    {
+      "Model": "CHESTBIG_NW_NORMAL_LOCKED.MDS",
+      "X": 2340,
+      "Y": -177,
+      "Z": -3001,
+      "Pins": 6,
+      "Items": {
+        "ITMI_GOLD": 100,
+        "ITMI_SILVERCUP": 1,
+        "ITMI_SILVERPLATE": 2
+      }
+    },
+    {
+      "Model": "CHESTSMALL_NW_POOR_LOCKED.MDS",
+      "X": 11845,
+      "Y": 899,
+      "Z": -4137,
+      "Pins": 6,
+      "Items": {
+        "ITMI_GOLD": 150,
+        "ITMI_SILVERCUP": 1
+      }
+    },
+    {
+      "Model": "CHESTBIG_NW_RICH_LOCKED.MDS",
+      "X": 6416,
+      "Y": -640,
+      "Z": 4666,
+      "Pins": 10,
+      "Items": {
+        "ITMI_GOLD": 300,
+        "ITMI_SILVERCUP": 5,
+        "ITMI_GOLDCUP": 1
+      }
+    },
+    {
+      "Model": "CHESTBIG_NW_RICH_LOCKED.MDS",
+      "X": -18821,
+      "Y": -343,
+      "Z": 4410,
+      "Pins": 0,
+      "Items": {
+        "ITMI_GOLD": 100
+      }
+    },
+    {
+      "Model": "CHESTBIG_NW_RICH_LOCKED.MDS",
+      "X": -18672,
+      "Y": -328,
+      "Z": 4145,
+      "Pins": 6,
+      "Items": {
+        "ITMI_GOLD": 400,
+        "ITMI_GOLDCHEST": 1,
+        "ITMI_GOLDCHALICE": 1,
+        "ITMI_SILVERCUP": 2
+      }
+    },
+    {
+      "Model": "CHESTBIG_NW_RICH_LOCKED.MDS",
+      "X": -18629,
+      "Y": -338,
+      "Z": 4582,
+      "Pins": 7,
+      "Items": {
+        "ITMI_GOLD": 100,
+        "ITMI_INNOSSTATUE": 1,
+        "ITMI_SILVERCUP": 1
+      }
+    },
+    {
+      "Model": "CHESTBIG_NW_RICH_LOCKED.MDS",
+      "X": -18826,
+      "Y": -340,
+      "Z": 4706,
+      "Pins": 7,
+      "Items": {
+        "ITMI_GOLDCUP": 1,
+        "ITMI_GOLD": 150
+      }
+    },
+    {
+      "Model": "CHESTBIG_NW_RICH_LOCKED.MDS",
+      "X": 13951,
+      "Y": 1329,
+      "Z": -3056,
+      "Pins": 4,
+      "Items": {
+        "ITFO_BOOZE": 1
+      }
+    },
+    {
+      "Model": "CHESTBIG_NW_RICH_LOCKED.MDS",
+      "X": 15706,
+      "Y": 1539,
+      "Z": 156,
+      "Pins": 8,
+      "Items": {
+        "ITMI_GOLD": 50
+      }
+    },
+    {
+      "Model": "CHESTBIG_NW_RICH_LOCKED.MDS",
+      "X": 12695,
+      "Y": 898,
+      "Z": 2804,
+      "Pins": 6,
+      "Items": {
+        "ITMI_GOLD": 50,
+        "ITPO_MANA_01": 1,
+        "ITPO_MANA_02": 1,
+        "ITPO_HEALTH_02": 1
+      }
+    },
+    {
+      "Model": "CHESTBIG_NW_RICH_LOCKED.MDS",
+      "X": 16313,
+      "Y": 901,
+      "Z": -3030,
+      "Pins": 6,
+      "Items": {
+        "ITMI_GOLD": 72,
+        "ITPO_MANA_01": 1,
+        "ITPO_MANA_02": 1,
+        "ITPO_HEALTH_01": 3
+      }
+    },
+    {
+      "Model": "CHESTBIG_NW_NORMAL_LOCKED.MDS",
+      "X": 3489,
+      "Y": -115,
+      "Z": -2152,
+      "Pins": 5,
+      "Items": {
+        "ITFO_FISH": 1,
+        "ITMI_QUARTZ": 1,
+        "ITPO_HEALTH_01": 1,
+        "ITRW_BOLT": 13,
+        "ITMI_GOLD": 31
+      }
+    },
+    {
+      "Model": "CHESTBIG_NW_RICH_LOCKED.MDS",
+      "X": 7414,
+      "Y": 266,
+      "Z": -6398,
+      "Pins": 6,
+      "Items": {
+        "ITMI_GOLD": 70,
+        "ITPO_MANA_01": 3,
+        "ITPO_HEALTH_01": 2
+      }
+    },
+    {
+      "Model": "CHESTBIG_NW_RICH_LOCKED.MDS",
+      "X": 11070,
+      "Y": 265,
+      "Z": 5327,
+      "Pins": 6,
+      "Items": {
+        "ITFOMUTTON": 5,
+        "ITMI_GOLD": 70,
+        "ITPO_HEALTH_01": 5
+      }
+    },
+    {
+      "Model": "CHESTSMALL_NW_POOR_OPEN.MDS",
+      "X": 1519,
+      "Y": -194,
+      "Z": 92,
+      "Pins": 6,
+      "Items": {
+        "ITMI_GOLD": 25
+      }
+    },
+    {
+      "Model": "CHESTBIG_NW_RICH_LOCKED.MDS",
+      "X": 14855,
+      "Y": 1327,
+      "Z": -4797,
+      "Pins": 6,
+      "Items": {
+        "ITMI_GOLD": 50,
+        "ITPO_HEALTH_02": 2,
+        "ITPO_HEALTH_01": 3
+      }
+    },
+    {
+      "Model": "CHESTBIG_NW_RICH_LOCKED.MDS",
+      "X": 15290,
+      "Y": 900,
+      "Z": -4107,
+      "Pins": 7,
+      "Items": {
+        "ITPO_MANA_01": 1,
+        "ITRW_ARROW": 30,
+        "ITMI_GOLD": 50
+      }
+    },
+    {
+      "Model": "CHESTSMALL_NW_POOR_LOCKED.MDS",
+      "X": 12834,
+      "Y": 1299,
+      "Z": -4821,
+      "Pins": 6,
+      "Items": {
+        "ITMI_GOLD": 50
+      }
+    },
+    {
+      "Model": "CHESTBIG_NW_RICH_LOCKED.MDS",
+      "X": 12360,
+      "Y": 1299,
+      "Z": -4545,
+      "Pins": 6,
+      "Items": {
+        "ITMI_GOLD": 100
+      }
+    },
+    {
+      "Model": "CHESTBIG_NW_RICH_LOCKED.MDS",
+      "X": 10548,
+      "Y": 900,
+      "Z": -3312,
+      "Pins": 5,
+      "Items": {
+        "ITMI_GOLD": 100
+      }
+    },
+    {
+      "Model": "CHESTBIG_NW_NORMAL_LOCKED.MDS",
+      "X": 9067,
+      "Y": -642,
+      "Z": 2152,
+      "Pins": 6,
+      "Items": {
+        "ITMI_GOLD": 75,
+        "ITRW_BOLT": 25,
+        "ITRW_ARROW": 25
+      }
+    },
+    {
+      "Model": "CHESTBIG_NW_NORMAL_LOCKED.MDS",
+      "X": 10039,
+      "Y": -640,
+      "Z": 2877,
+      "Pins": 4,
+      "Items": {
+        "ITMI_GOLD": 100,
+        "ITMI_SILVERCUP": 1
+      }
+    },
+    {
+      "Model": "CHESTBIG_NW_NORMAL_LOCKED.MDS",
+      "X": 10018,
+      "Y": -642,
+      "Z": 3071,
+      "Pins": 6,
+      "Items": {
+        "ITMI_GOLD": 50
+      }
+    },
+    {
+      "Model": "CHESTBIG_NW_NORMAL_LOCKED.MDS",
+      "X": 7433,
+      "Y": -643,
+      "Z": 5009,
+      "Pins": 6,
+      "Items": {
+        "ITMI_GOLD": 100,
+        "ITSC_INSTANTFIREBALL": 2,
+        "ITSC_LIGHTHEAL": 1,
+        "ITSC_CHARGEFIREBALL": 1
+      }
+    },
+    {
+      "Model": "CHESTBIG_NW_NORMAL_LOCKED.MDS",
+      "X": 8224,
+      "Y": 269,
+      "Z": 3600,
+      "Pins": 7,
+      "Items": {
+        "ITSC_LIGHT": 1,
+        "ITSC_SLEEP": 2,
+        "ITSC_CHARM": 2,
+        "ITSC_ICEBOLT": 1,
+        "ITPO_MANA_01": 1,
+        "ITMI_GOLD": 50
+      }
+    },
+    {
+      "Model": "CHESTBIG_NW_NORMAL_LOCKED.MDS",
+      "X": 5626,
+      "Y": 270,
+      "Z": -4160,
+      "Pins": 5,
+      "Items": {
+        "ITFO_FISH": 1,
+        "ITMI_QUARTZ": 1,
+        "ITMI_GOLD": 41
+      }
+    },
+    {
+      "Model": "CHESTBIG_NW_NORMAL_LOCKED.MDS",
+      "X": 6413,
+      "Y": 268,
+      "Z": -5302,
+      "Pins": 5,
+      "Items": {
+        "ITFO_FISH": 1,
+        "ITMI_QUARTZ": 4,
+        "ITPO_HEALTH_01": 3
+      }
+    },
+    {
+      "Model": "CHESTBIG_NW_NORMAL_LOCKED.MDS",
+      "X": 7087,
+      "Y": 269,
+      "Z": -2130,
+      "Pins": 5,
+      "Items": {
+        "ITFO_FISH": 1,
+        "ITMI_QUARTZ": 1,
+        "ITPO_MANA_01": 1,
+        "ITRW_ARROW": 25,
+        "ITMI_GOLD": 25
+      }
+    },
+    {
+      "Model": "CHESTBIG_NW_NORMAL_OPEN.MDS",
+      "X": 7654,
+      "Y": 126,
+      "Z": 1238,
+      "Pins": 0,
+      "Items": {
+        "ITMI_GOLD": 32
+      }
+    },
+    {
+      "Model": "CHESTBIG_NW_NORMAL_LOCKED.MDS",
+      "X": 8268,
+      "Y": 271,
+      "Z": -2799,
+      "Pins": 5,
+      "Items": {
+        "ITPO_MANA_02": 2,
+        "ITRW_BOLT": 13,
+        "ITMI_GOLD": 42
+      }
+    },
+    {
+      "Model": "CHESTSMALL_NW_POOR_LOCKED.MDS",
+      "X": 3529,
+      "Y": -191,
+      "Z": 1954,
+      "Pins": 2,
+      "Items": {
+        "ITRW_ARROW": 7,
+        "ITMI_GOLD": 3
+      }
+    },
+    {
+      "Model": "CHESTSMALL_NW_POOR_OPEN.MDS",
+      "X": 3188,
+      "Y": -115,
+      "Z": -3590,
+      "Pins": 0,
+      "Items": {
+        "ITRW_ARROW": 3
+      }
+    },
+    {
+      "Model": "CHESTSMALL_NW_POOR_OPEN.MDS",
+      "X": 4604,
+      "Y": -187,
+      "Z": 243,
+      "Pins": 0,
+      "Items": {
+        "ITFO_FISH": 1,
+        "ITRW_ARROW": 4
+      }
+    },
+    {
+      "Model": "CHESTSMALL_NW_POOR_OPEN.MDS",
+      "X": 3394,
+      "Y": -186,
+      "Z": 1494,
+      "Pins": 0,
+      "Items": {
+        "ITFO_STEW": 1,
+        "ITFO_APPLE": 3,
+        "ITMI_GOLD": 10
+      }
+    },
+    {
+      "Model": "CHESTSMALL_NW_POOR_OPEN.MDS",
+      "X": 3167,
+      "Y": -184,
+      "Z": -909,
+      "Pins": 0,
+      "Items": {
+        "ITFO_STEW": 1,
+        "ITMW_1H_VLK_DAGGER": 1
+      }
+    },
+    {
+      "Model": "CHESTSMALL_NW_POOR_LOCKED.MDS",
+      "X": 2921,
+      "Y": -117,
+      "Z": -5975,
+      "Pins": 2,
+      "Items": {
+        "ITFO_FISH": 1,
+        "ITMI_SULFUR": 2
+      }
+    },
+    {
+      "Model": "CHESTSMALL_NW_POOR_LOCKED.MDS",
+      "X": 3297,
+      "Y": -114,
+      "Z": -5108,
+      "Pins": 3,
+      "Items": {
+        "ITMW_1H_VLK_DAGGER": 1,
+        "ITMI_GOLD": 3
+      }
+    },
+    {
+      "Model": "CHESTSMALL_NW_POOR_LOCKED.MDS",
+      "X": 2669,
+      "Y": -188,
+      "Z": -4954,
+      "Pins": 4,
+      "Items": {
+        "ITFO_FISH": 1,
+        "ITMI_SULFUR": 2
+      }
+    },
+    {
+      "Model": "CHESTSMALL_NW_POOR_LOCKED.MDS",
+      "X": 871,
+      "Y": -189,
+      "Z": -5318,
+      "Pins": 4,
+      "Items": {
+        "ITFO_BOOZE": 1,
+        "ITFOMUTTON": 1
+      }
+    },
+    {
+      "Model": "CHESTSMALL_NW_POOR_LOCKED.MDS",
+      "X": 818,
+      "Y": -187,
+      "Z": -5529,
+      "Pins": 4,
+      "Items": {
+        "ITMW_1H_VLK_DAGGER": 1,
+        "ITMI_GOLD": 2
+      }
+    },
+    {
+      "Model": "CHESTBIG_NW_NORMAL_LOCKED.MDS",
+      "X": 3160,
+      "Y": 111,
+      "Z": 2694,
+      "Pins": 6,
+      "Items": {
+        "ITMI_HERBPAKET": 1
+      }
+    },
+    {
+      "Model": "CHESTBIG_NW_NORMAL_LOCKED.MDS",
+      "X": 2586,
+      "Y": 110,
+      "Z": 2493,
+      "Pins": 6,
+      "Items": {
+        "ITPO_HEALTH_01": 5
+      }
+    },
+    {
+      "Model": "CHESTSMALL_NW_POOR_LOCKED.MDS",
+      "X": 4621,
+      "Y": -116,
+      "Z": -3451,
+      "Pins": 0,
+      "Items": {
+        "ITRW_ARROW": 3
+      }
+    },
+    {
+      "Model": "CHESTSMALL_NW_POOR_LOCKED.MDS",
+      "X": 4043,
+      "Y": -114,
+      "Z": -6830,
+      "Pins": 2,
+      "Items": {
+        "ITFO_FISH": 1,
+        "ITMI_SULFUR": 2
+      }
+    },
+    {
+      "Model": "CHESTBIG_NW_NORMAL_LOCKED.MDS",
+      "X": 6107,
+      "Y": 268,
+      "Z": -158,
+      "Pins": 5,
+      "Items": {
+        "ITFO_FISH": 1,
+        "ITMI_QUARTZ": 1,
+        "ITMI_GOLD": 36
+      }
+    },
+    {
+      "Model": "CHESTBIG_NW_NORMAL_LOCKED.MDS",
+      "X": 6613,
+      "Y": 122,
+      "Z": 29,
+      "Pins": 5,
+      "Items": {
+        "ITMI_GOLD": 20
+      }
+    },
+    {
+      "Model": "CHESTBIG_NW_RICH_OPEN.MDS",
+      "X": 5573,
+      "Y": 269,
+      "Z": -6034,
+      "Pins": 0,
+      "Items": {
+        "ITAR_LEATHER_L": 1,
+        "ITLSTORCH": 15,
+        "ITMI_HAMMER": 5,
+        "ITMI_PLIERS": 3
+      }
+    },
+    {
+      "Model": "CHESTBIG_NW_RICH_OPEN.MDS",
+      "X": 5660,
+      "Y": 262,
+      "Z": -5692,
+      "Pins": 0,
+      "Items": {
+        "ITMI_FLASK": 10,
+        "ITFO_SAUSAGE": 15,
+        "ITAR_VLK_L": 5,
+        "ITAR_VLK_M": 3,
+        "ITAR_VLK_H": 1
+      }
+    },
+    {
+      "Model": "CHESTBIG_NW_NORMAL_LOCKED.MDS",
+      "X": 2510,
+      "Y": -642,
+      "Z": 6590,
+      "Pins": 5,
+      "Items": {
+        "ITMI_CORAGONSSILBER": 8
+      }
+    },
+    {
+      "Model": "CHESTBIG_NW_NORMAL_LOCKED.MDS",
+      "X": 2833,
+      "Y": 751,
+      "Z": 6696,
+      "Pins": 4,
+      "Items": {
+        "ITMI_GOLD": 50
+      }
+    },
+    {
+      "Model": "CHESTBIG_NW_NORMAL_OPEN.MDS",
+      "X": 2613,
+      "Y": 751,
+      "Z": 7109,
+      "Pins": 0,
+      "Items": {
+        "ITMI_GOLD": 50,
+        "ITMI_MARIASGOLDPLATE": 1
+      }
+    },
+    {
+      "Model": "CHESTBIG_NW_NORMAL_LOCKED.MDS",
+      "X": 5762,
+      "Y": 751,
+      "Z": 6637,
+      "Pins": 6,
+      "Items": {
+        "ITMI_GOLD": 75,
+        "ITFO_FISH": 2,
+        "ITMI_QUARTZ": 1
+      }
+    },
+    {
+      "Model": "CHESTSMALL_NW_POOR_LOCKED.MDS",
+      "X": 6007,
+      "Y": 751,
+      "Z": 9204,
+      "Pins": 4,
+      "Items": {
+        "ITRW_BOLT": 50
+      }
+    },
+    {
+      "Model": "CHESTBIG_NW_RICH_LOCKED.MDS",
+      "X": 11559,
+      "Y": 900,
+      "Z": 3522,
+      "Pins": 6,
+      "Items": {
+        "ITMI_GOLD": 150
+      }
+    },
+    {
+      "Model": "CHESTBIG_NW_NORMAL_LOCKED.MDS",
+      "X": 1573,
+      "Y": -182,
+      "Z": -2756,
+      "Pins": 0,
+      "Items": {
+        "ITFO_BOOZE": 1,
+        "ITFOMUTTON": 1,
+        "ITMW_1H_VLK_SWORD": 1,
+        "ITKE_LOCKPICK": 2
+      }
+    },
+    {
+      "Model": "CHESTBIG_OCCHESTMEDIUM.MDS",
+      "X": -3224,
+      "Y": -422,
+      "Z": 11208,
+      "Pins": 0,
+      "Items": {
+        "ITFO_CHEESE": 1,
+        "ITMI_PITCH": 1,
+        "ITMI_GOLD": 17
+      }
+    },
+    {
+      "Model": "CHESTBIG_OCCHESTMEDIUM.MDS",
+      "X": -2842,
+      "Y": -442,
+      "Z": 12827,
+      "Pins": 0,
+      "Items": {
+        "ITMI_GOLD": 32
+      }
+    },
+    {
+      "Model": "CHESTBIG_OCCHESTLARGELOCKED.MDS",
+      "X": -2327,
+      "Y": -359,
+      "Z": 20526,
+      "Pins": 6,
+      "Items": {
+        "ITFO_BACON": 1,
+        "ITMI_QUARTZ": 1,
+        "ITMW_1H_VLK_AXE": 1,
+        "ITMI_GOLD": 26
+      }
+    },
+    {
+      "Model": "CHESTBIG_OCCHESTLARGELOCKED.MDS",
+      "X": 683,
+      "Y": -426,
+      "Z": 24027,
+      "Pins": 10,
+      "Items": {
+        "ITRW_ARROW": 5,
+        "ITMI_GOLD": 250
+      }
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+/* Dialogues and missions in the sheet of a character: a row unfolds into a form. */
+.story { min-width: 0; background: var(--control); border: 1px solid var(--line); border-radius: var(--round); }
+:is(.story, .behavior-head) > .head { display: flex; justify-content: flex-start; align-items: center; gap: 12px; width: 100%; min-height: 48px; padding: 8px 16px 8px 12px; text-align: left; background: none; border: 0; }
+:is(.story, .behavior-head) > .head:hover { background: #ffffff08; }
+:is(.story, .behavior-head) > .head > .icon { flex: none; transition: transform .1s; }
+:is(.story, .behavior-head) > .head[aria-expanded=true] > .icon { transform: rotate(90deg); }
+:is(.story, .behavior-head) > .head > .what { display: grid; flex: 1; gap: 2px; min-width: 0; }
+:is(.story, .behavior-head) > .head .hint { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.story > .editor { padding: 12px 16px 16px; border-top: 1px solid var(--line); }
+.editor { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; min-width: 0; }
+.editor .page { max-width: none; margin: 0; padding: 0; }
+.editor .savebar { margin: 0; }
+.badge.unsaved { color: var(--accent); }
+.on-map .mission-flow { display: none; }
+.workbench .block > header select { width: auto; max-width: 20rem; }
+
+/* The diagram: cards on a grid with arrows under them. */
+.flow { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; min-width: 0; }
+.canvas { overflow: auto; max-height: 70vh; padding: 16px; background: #0003; border: 1px solid var(--line); border-radius: var(--round); }
+.area { position: relative; margin: 0 auto; }
+.area svg { position: absolute; inset: 0; overflow: visible; pointer-events: none; }
+.edge { fill: none; stroke-width: 1.5; }
+.flow .next { --kind: #9a9a9a; }
+.flow .needs { --kind: #6cb8f6; }
+.flow .mission { --kind: #e0a44c; }
+.flow .hides { --kind: #d9777f; }
+.edge { stroke: var(--kind); }
+.edge.hides { stroke-dasharray: 4 4; }
+.head path { fill: var(--kind); }
+.lit .edge { opacity: .2; }
+.lit .edge.on { opacity: 1; stroke-width: 2; }
+.node { position: absolute; display: grid; grid-template-columns: minmax(0, 1fr); align-content: center; justify-items: stretch; justify-content: stretch; gap: 1px; padding: 6px 10px; text-align: left; background: #363636; border: 1px solid #ffffff1f; border-radius: var(--round); }
+.node:hover { background: #404040; }
+.node.mission { background-color: #3d3325; border-color: #e0a44c80; }
+.node.mission.done { background-color: #2c3a2c; border-color: #7fbf7f80; }
+.node[aria-pressed=true] { outline: 2px solid var(--accent); outline-offset: 1px; }
+.node .top { display: flex; align-items: center; gap: 4px; min-width: 0; color: var(--muted); font-size: 11px; line-height: 16px; }
+.node .who { flex: 1; min-width: 0; }
+.node .who, .node .title, .node .about { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.node .title { line-height: 18px; }
+.node .about { color: var(--muted); font-size: 12px; line-height: 16px; }
+.node .badge { padding: 0 5px; line-height: 14px; }
+.legend { display: flex; flex-wrap: wrap; gap: 4px 16px; color: var(--muted); font-size: 12px; }
+.legend span::before { content: ""; display: inline-block; width: 18px; margin-right: 6px; vertical-align: middle; border-top: 2px solid var(--kind); }
+.legend .hides::before { border-top-style: dashed; }

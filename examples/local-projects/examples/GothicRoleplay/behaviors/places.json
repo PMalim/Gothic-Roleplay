@@ -1,0 +1,69 @@
+{
+  // Places of the world (NEWWORLD). Points based on the sheep, wolves and goblins of the "mission" example of G2O 0.4.2 (they stand on the terrain).
+  // In the game: /place add <kind> [slots] [radius] adds a place where the player stands, /place list shows the nearest, /tp <id> moves there.
+  "places": [
+    // ---------- Lobart's farm (waypoints, beds, chairs and vegetable beds from NEWWORLD.ZEN) ----------
+    { "id": "PLACE_FARM_BED_01", "kind": "PLACE_FARM_BED_BARN", "x": 14754, "y": 1844, "z": -16778 },
+    { "id": "PLACE_FARM_BED_02", "kind": "PLACE_FARM_BED_BARN", "x": 14522, "y": 1844, "z": -16502 },
+    { "id": "PLACE_FARM_BED_03", "kind": "PLACE_FARM_BED_HOUSE", "x": 14222, "y": 1648, "z": -13778 },
+    { "id": "PLACE_FARM_TABLE", "kind": "PLACE_FARM_TABLE", "x": 14678, "y": 1642, "z": -13418, "radius": 60, "slots": 2 },
+    { "id": "PLACE_FARM_ARMCHAIR", "kind": "PLACE_FARM_ARMCHAIR", "x": 14641, "y": 1648, "z": -13777 },
+    { "id": "PLACE_FARM_STOVE", "kind": "PLACE_FARM_STOVE", "x": 14678, "y": 1642, "z": -13418 },
+    { "id": "PLACE_FARM_WEREWOLF", "kind": "PLACE_FARM_WEREWOLF", "x": 14340, "y": 1642, "z": -13430, "radius": 0 },
+    { "id": "PLACE_FARM_STONEWOLF", "kind": "PLACE_FARM_STONEWOLF", "x": 14340, "y": 1642, "z": -13430, "radius": 0 },
+    { "id": "PLACE_FARM_KITCHEN_01", "kind": "PLACE_FARM_KITCHEN", "x": 14121, "y": 1642, "z": -13403 },
+    { "id": "PLACE_FARM_KITCHEN_02", "kind": "PLACE_FARM_KITCHEN", "x": 14547, "y": 1642, "z": -14239 },
+    { "id": "PLACE_FARM_ROW_01", "kind": "PLACE_FARM_ROW", "x": 13974, "y": 1850, "z": -16600 },
+    { "id": "PLACE_FARM_ROW_02", "kind": "PLACE_FARM_ROW", "x": 14170, "y": 1850, "z": -16990 },
+    { "id": "PLACE_FARM_ROW_03", "kind": "PLACE_FARM_ROW", "x": 14090, "y": 1875, "z": -17200 },
+    { "id": "PLACE_FARM_ROW_04", "kind": "PLACE_FARM_ROW", "x": 13890, "y": 1850, "z": -17110 },
+    { "id": "PLACE_FARM_ROW_05", "kind": "PLACE_FARM_ROW", "x": 13740, "y": 1840, "z": -17300 },
+    { "id": "PLACE_FARM_ROW_06", "kind": "PLACE_FARM_ROW", "x": 13420, "y": 1780, "z": -17390 },
+    { "id": "PLACE_FARM_SWEEP_01", "kind": "PLACE_FARM_SWEEP", "x": 13608, "y": 1754, "z": -15601 },
+    { "id": "PLACE_FARM_SWEEP_02", "kind": "PLACE_FARM_SWEEP", "x": 14233, "y": 1699, "z": -15275 },
+    { "id": "PLACE_FARM_SWEEP_03", "kind": "PLACE_FARM_SWEEP", "x": 14491, "y": 1646, "z": -14570 },
+    { "id": "PLACE_FARM_SWEEP_04", "kind": "PLACE_FARM_SWEEP", "x": 14926, "y": 1789, "z": -15914 },
+    { "id": "PLACE_FARM_SWEEP_05", "kind": "PLACE_FARM_SWEEP", "x": 15094, "y": 1844, "z": -16217 },
+    { "id": "PLACE_FARM_SWEEP_06", "kind": "PLACE_FARM_SWEEP", "x": 15240, "y": 1844, "z": -16482 },
+    { "id": "PLACE_FARM_HERBS_01", "kind": "PLACE_FARM_HERBS", "x": 15796, "y": 1885, "z": -16580 },
+    { "id": "PLACE_FARM_HERBS_02", "kind": "PLACE_FARM_HERBS", "x": 15636, "y": 1885, "z": -16874 },
+    { "id": "PLACE_FARM_HERBS_03", "kind": "PLACE_FARM_HERBS", "x": 15469, "y": 1885, "z": -17036 },
+    { "id": "PLACE_FARM_YARD", "kind": "PLACE_FARM_YARD", "x": 13608, "y": 1754, "z": -15601, "radius": 130, "slots": 3 },
+    { "id": "PLACE_FARM_FIRE", "kind": "PLACE_FARM_FIRE", "x": 15858, "y": 1955, "z": -14328, "radius": 130, "slots": 3 },
+
+    // ---------- places for trees that look for a kind of place (e.g. a campfire, a patrol) ----------
+    { "id": "PLACE_HOUSE_01", "kind": "PLACE_HOUSE", "x": 12364, "y": 1600, "z": -15687, "radius": 120, "slots": 3 },
+    { "id": "PLACE_HOUSE_02", "kind": "PLACE_HOUSE", "x": 12985, "y": 1760, "z": -15759, "radius": 120, "slots": 3 },
+    { "id": "PLACE_HOUSE_03", "kind": "PLACE_HOUSE", "x": 12666, "y": 1690, "z": -14670, "radius": 120, "slots": 3 },
+    { "id": "PLACE_BARRACKS", "kind": "PLACE_BARRACKS", "x": 13348, "y": 1860, "z": -14720, "radius": 150, "slots": 3 },
+
+    { "id": "PLACE_FIELD_01", "kind": "PLACE_FIELD", "x": 12007, "y": 1700, "z": -18670, "radius": 280, "slots": 3 },
+    { "id": "PLACE_FIELD_02", "kind": "PLACE_FIELD", "x": 12998, "y": 1710, "z": -18982, "radius": 280, "slots": 3 },
+    { "id": "PLACE_PASTURE", "kind": "PLACE_PASTURE", "x": 12563, "y": 1750, "z": -19547, "radius": 350, "slots": 8 },
+
+    { "id": "PLACE_FIRE_01", "kind": "PLACE_CAMPFIRE", "x": 12760, "y": 1730, "z": -17000, "radius": 200, "slots": 4 },
+    { "id": "PLACE_FIRE_02", "kind": "PLACE_CAMPFIRE", "x": 12450, "y": 1650, "z": -16200, "radius": 180, "slots": 3 },
+    { "id": "PLACE_SQUARE", "kind": "PLACE_SOCIAL", "x": 13035, "y": 1770, "z": -15809, "radius": 170, "slots": 3 },
+    { "id": "PLACE_SHRINE", "kind": "PLACE_SHRINE", "x": 13398, "y": 1860, "z": -14720, "radius": 120, "slots": 2 },
+
+    { "id": "PLACE_CHORE_01", "kind": "PLACE_CHORE", "x": 12364, "y": 1600, "z": -15900 },
+    { "id": "PLACE_CHORE_02", "kind": "PLACE_CHORE", "x": 12760, "y": 1730, "z": -17250 },
+    { "id": "PLACE_CHORE_03", "kind": "PLACE_CHORE", "x": 12107, "y": 1690, "z": -18500 },
+    { "id": "PLACE_CHORE_04", "kind": "PLACE_CHORE", "x": 12935, "y": 1760, "z": -15709 },
+
+    { "id": "PLACE_PATROL_01", "kind": "PLACE_PATROL", "x": 12716, "y": 1710, "z": -14670 },
+    { "id": "PLACE_PATROL_02", "kind": "PLACE_PATROL", "x": 13298, "y": 1860, "z": -14720 },
+    { "id": "PLACE_PATROL_03", "kind": "PLACE_PATROL", "x": 12935, "y": 1760, "z": -15709 },
+    { "id": "PLACE_PATROL_04", "kind": "PLACE_PATROL", "x": 13098, "y": 1700, "z": -18982 },
+    { "id": "PLACE_PATROL_05", "kind": "PLACE_PATROL", "x": 12463, "y": 1750, "z": -19547 },
+    { "id": "PLACE_PATROL_06", "kind": "PLACE_PATROL", "x": 11907, "y": 1710, "z": -18670 },
+    { "id": "PLACE_PATROL_07", "kind": "PLACE_PATROL", "x": 12314, "y": 1590, "z": -15687 },
+
+    { "id": "PLACE_HUNT_01", "kind": "PLACE_HUNTING", "x": 10846, "y": 1670, "z": -21009, "radius": 200, "slots": 2 },
+    { "id": "PLACE_HUNT_02", "kind": "PLACE_HUNTING", "x": 11300, "y": 1680, "z": -20400, "radius": 200, "slots": 2 },
+
+    { "id": "PLACE_DEN", "kind": "PLACE_DEN", "x": 8909, "y": 1540, "z": -23093, "radius": 200, "slots": 4 },
+    { "id": "PLACE_CAMP", "kind": "PLACE_CAMP", "x": 7515, "y": 1350, "z": -20591, "radius": 220, "slots": 4 },
+    { "id": "PLACE_CAMP_FIRE", "kind": "PLACE_BANDIT_FIRE", "x": 7615, "y": 1350, "z": -20491, "radius": 180, "slots": 4 }
+  ]
+}

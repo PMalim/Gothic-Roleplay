@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="GothicRoleplay.csproj" />
+  <Project Path="../../tests/GothicRoleplay.Checks/GothicRoleplay.Checks.csproj" />
+</Solution>

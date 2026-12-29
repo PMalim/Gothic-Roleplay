@@ -1,0 +1,42 @@
+{
+  // To which group a character from the game goes with /khorinis map. The first matching rule wins; a missing field matches everybody.
+  // "instances": beginnings of instance names, "guilds": guild numbers from the game, "waypoints": the beginning of the waypoint where the character
+  // spends most of its time. "faction" has to be in factions of settings.json, and "profession" in professions of blocks.json.
+  // Left out: two guards whose waypoints by the barracks do not exist in the game world, so they stood in the middle of the city gate.
+  "skip": ["MIL_302_TORWACHE", "MIL_303_TORWACHE"],
+  "groups": [
+    // Loners and travellers: no farm or city stands behind them.
+    { "faction": "FAC_WANDERERS", "label": "Nekromanta", "profession": "KDF", "instances": ["NONE_100_XARDAS"] },
+    { "faction": "FAC_WANDERERS", "label": "Zielarka", "profession": "BAU", "instances": ["BAU_980_SAGITTA"] },
+    { "faction": "FAC_WANDERERS", "label": "Wędrowiec", "profession": "OUT", "instances": ["PC_", "PIR_", "VLK_468_CANTHAR", "VLK_4303_ADDON_EROL", "VLK_4302_ADDON_ELVRICH"] },
+
+    // Hunters live in the forests of the whole island.
+    { "faction": "FAC_HUNTERS", "label": "Łowca", "profession": "OUT", "instances": ["BAU_961_GAAN", "BAU_981_GROM", "BAU_982_GRIMBALD", "BAU_983_DRAGOMIR", "BAU_984_NICLAS", "BAU_4300_ADDON_CAVALORN", "VLK_440_BARTOK"] },
+
+    // Bandits: Dexter's camp in the castle mine and loose bands by the roads.
+    { "faction": "FAC_DEXTER", "label": "Bandyta Dextera", "profession": "BDT", "instances": ["BDT_"], "waypoints": ["NW_CASTLEMINE", "CASTLEMINE"] },
+    { "faction": "FAC_BANDITS", "label": "Bandyta", "profession": "BDT", "instances": ["BDT_"] },
+    { "faction": "FAC_THIEVES", "label": "Złodziej", "profession": "BDT", "instances": ["VLK_447_CASSIA", "VLK_446_JESPER", "VLK_445_RAMIREZ"] },
+
+    { "faction": "FAC_WATER_MAGES", "label": "Mag Wody", "profession": "KDW", "guilds": [14] },
+    { "faction": "FAC_MONASTERY", "label": "Mag Ognia", "profession": "KDF", "instances": ["KDF_"] },
+    { "faction": "FAC_MONASTERY", "label": "Nowicjusz", "profession": "NOV", "guilds": [5] },
+    { "faction": "FAC_MONASTERY", "label": "Paladyn w klasztorze", "profession": "PAL", "instances": ["PAL_299_SERGIO"] },
+
+    // Farms.
+    { "faction": "FAC_LOBART", "label": "Chłop", "profession": "BAU", "waypoints": ["NW_FARM1"] },
+    { "faction": "FAC_AKIL", "label": "Chłop", "profession": "BAU", "guilds": [0, 3, 8, 12], "waypoints": ["NW_FARM2"] },
+    { "faction": "FAC_BENGAR", "label": "Chłop", "profession": "BAU", "guilds": [0, 3, 8, 12], "waypoints": ["NW_FARM3"] },
+    { "faction": "FAC_SEKOB", "label": "Chłop", "profession": "BAU", "guilds": [0, 3, 8, 12], "waypoints": ["NW_FARM4"] },
+    { "faction": "FAC_MERCENARIES", "label": "Najemnik Onara", "profession": "SLD", "instances": ["SLD_"] },
+    { "faction": "FAC_ONAR", "label": "Chłop", "profession": "BAU", "guilds": [8] },
+    { "faction": "FAC_TAVERN", "label": "Bywalec gospody", "profession": "BAU", "instances": ["BAU_"], "waypoints": ["NW_TAVERNE"] },
+    { "faction": "FAC_SEKOB", "label": "Chłop", "profession": "BAU", "instances": ["BAU_93"] },
+    { "faction": "FAC_BENGAR", "label": "Chłop", "profession": "BAU", "instances": ["BAU_96"] },
+
+    // The city.
+    { "faction": "FAC_PALADINS", "label": "Paladyn", "profession": "PAL", "guilds": [1] },
+    { "faction": "FAC_GUARDS", "label": "Strażnik miejski", "profession": "MIL", "instances": ["MIL_"] },
+    { "faction": "FAC_VILLAGERS", "label": "Mieszczanin", "profession": "VLK", "instances": ["VLK_"] }
+  ]
+}

@@ -1,0 +1,584 @@
+{
+  // Markets: what is on them and after what time it returns. Opened by a dialogue with the action "market": "<id>" (dialogues.json). Description: docs/targowiska.md.
+  // "restockMinutes": the full number of pieces returns this many real minutes after the first purchase. "minutes" of an item goes first.
+  "markets": {
+    "MARKET_LOBART": {
+      "name": "Targowisko Lobarta",
+      // Good soil of the field makes food cheaper; a lost raid takes a part of the goods (docs/zycie.md).
+      "field": "FIELD_LOBART_TURNIPS_01", "community": "FAC_LOBART",
+      "restockMinutes": 60,
+      "items": {
+        "ITPL_BEET": { "amount": 5 },
+        "ITFO_BREAD": { "amount": 2 },
+        "ITAR_BAU_L": { "amount": 2 },
+        "ITMW_1H_BAU_AXE": { "amount": 2 },
+        "ITMI_RAKE": { "amount": 2 },
+        "ITMI_SAW": { "amount": 2 },
+        "ITMW_2H_AXE_L_01": { "amount": 2 },
+        "ITMW_1H_MACE_L_04": { "amount": 2 },
+        "ITLSTORCH": { "amount": 5 }
+      }
+    },
+    "MARKET_HILDA": {
+      "name": "Targowisko Hildy",
+      "field": "FIELD_LOBART_TURNIPS_01", "community": "FAC_LOBART",
+      "restockMinutes": 60,
+      "items": {
+        "ITPL_BEET": { "amount": 5 },
+        "ITFO_BREAD": { "amount": 7 },
+        "ITMI_PAN": { "amount": 1 },
+        "ITFO_CHEESE": { "amount": 5, "minutes": 30 },
+        "ITFO_MILK": { "amount": 4 },
+        "ITFO_SAUSAGE": { "amount": 3 },
+        "ITFO_STEW": { "amount": 3 },
+        "ITFO_BEER": { "amount": 4 },
+        "ITFO_APPLE": { "amount": 6 }
+      }
+    },
+    "MARKET_MIRKA": {
+      "name": "Targowisko Mirki",
+      "field": "FIELD_LOBART_TURNIPS_01", "community": "FAC_LOBART",
+      "restockMinutes": 60,
+      "items": {
+        "ITPL_HEALTH_HERB_01": { "amount": 6 },
+        "ITPO_HEALTH_01": { "amount": 3 },
+        "ITPL_BLUEPLANT": { "amount": 5 }
+      }
+    },
+    "MARKET_MATTEO": {
+      "name": "Targowisko Mattea",
+      "restockMinutes": 60,
+      "items": {
+        "ITLSTORCH": { "amount": 5 },
+        "ITPO_HEALTH_01": { "amount": 1 },
+        "ITFO_CHEESE": { "amount": 5 },
+        "ITFO_BREAD": { "amount": 4 },
+        "ITFO_WATER": { "amount": 1 },
+        "ITFO_BEER": { "amount": 4 },
+        "ITRW_ARROW": { "amount": 15 },
+        "ITMW_KRIEGSKEULE": { "amount": 1, "minutes": 240 },
+        "ITMW_NAGELKEULE2": { "amount": 1, "minutes": 240 }
+      }
+    },
+    "MARKET_BOSPER": {
+      "name": "Targowisko Bospera",
+      "restockMinutes": 60,
+      "items": {
+        "ITMW_1H_BAU_MACE": { "amount": 6 },
+        "ITRW_ARROW": { "amount": 30 },
+        "ITRW_BOW_L_01": { "amount": 1 },
+        "ITRW_BOW_L_02": { "amount": 1 },
+        "ITRW_BOW_L_03": { "amount": 2, "minutes": 240 },
+        "ITRW_BOW_L_04": { "amount": 1, "minutes": 240 },
+        "ITBE_ADDON_LEATHER_01": { "amount": 1 },
+        "ITRI_DEX_02": { "amount": 1, "minutes": 240 },
+        "ITAT_GOBLINBONE": { "amount": 5 },
+        "ITAT_WING": { "amount": 5 },
+        "ITWR_FORGEDSHIPLETTER_MIS": { "amount": 1 }
+      }
+    },
+    "MARKET_HARAD": {
+      "name": "Targowisko Harada",
+      "restockMinutes": 60,
+      "items": {
+        "ITFO_BREAD": { "amount": 2 },
+        "ITFO_CHEESE": { "amount": 1 },
+        "ITMISWORDRAW": { "amount": 10 },
+        "ITMI_COAL": { "amount": 10 },
+        "ITMI_PITCH": { "amount": 5 },
+        "ITMI_QUARTZ": { "amount": 3 },
+        "ITWR_ADDON_HINWEIS_01": { "amount": 2 },
+        "ITWR_ADDON_HINWEIS_02": { "amount": 1 },
+        "ITWR_ADDON_PIRATES_01": { "amount": 1 }
+      }
+    },
+    "MARKET_CONSTANTINO": {
+      "name": "Targowisko Constantina",
+      "restockMinutes": 60,
+      "items": {
+        "ITMI_FLASK": { "amount": 15 },
+        "ITAT_GOBLINBONE": { "amount": 1 },
+        "ITAT_WING": { "amount": 3 },
+        "ITWR_ADDON_HEALTH_04": { "amount": 1, "minutes": 240 },
+        "ITWR_ADDON_MANA_04": { "amount": 1, "minutes": 240 },
+        "ITWR_ASTRONOMY_MIS": { "amount": 1, "minutes": 240 },
+        "ITPL_HEALTH_HERB_01": { "amount": 10 },
+        "ITPL_MANA_HERB_01": { "amount": 10 },
+        "ITWR_ADDON_MCELIXIER_01": { "amount": 2 },
+        "ITWR_MANAREZEPT": { "amount": 2 },
+        "ITWR_ADDON_FRANCISABRECHNUNG_MIS": { "amount": 1 }
+      }
+    },
+    "MARKET_CORAGON": {
+      "name": "Targowisko Coragona",
+      "restockMinutes": 60,
+      "items": {
+        "ITFO_WINE": { "amount": 6 },
+        "ITFO_BOOZE": { "amount": 3 },
+        "ITFO_BEER": { "amount": 5 },
+        "ITFO_APPLE": { "amount": 5 },
+        "ITFO_STEW": { "amount": 5 }
+      }
+    },
+    "MARKET_HAKON": {
+      "name": "Targowisko Hakona",
+      "restockMinutes": 60,
+      "items": {
+        "ITMW_SHORTSWORD3": { "amount": 1, "minutes": 240 },
+        "ITMW_SHORTSWORD4": { "amount": 1, "minutes": 240 },
+        "ITMW_RICHTSTAB": { "amount": 1, "minutes": 240 },
+        "ITMW_SCHWERT3": { "amount": 1, "minutes": 240 },
+        "ITMW_STREITKOLBEN": { "amount": 1, "minutes": 240 },
+        "ITMW_SCHIFFSAXT": { "amount": 1, "minutes": 240 },
+        "ITMISWORDRAW": { "amount": 5 },
+        "ITMW_SCHLACHTAXT": { "amount": 1, "minutes": 240 },
+        "ITBE_ADDON_LEATHER_01": { "amount": 1 },
+        "ITBE_ADDON_MIL_01": { "amount": 1 },
+        "ITAM_PROT_EDGE_01": { "amount": 1, "minutes": 240 }
+      }
+    },
+    "MARKET_JORA": {
+      "name": "Targowisko Jory",
+      "restockMinutes": 60,
+      "items": {
+        "ITSC_LIGHT": { "amount": 1 },
+        "ITPL_HEALTH_HERB_01": { "amount": 2 },
+        "ITPL_MUSHROOM_01": { "amount": 3 },
+        "ITFOMUTTON": { "amount": 8 },
+        "ITRW_ARROW": { "amount": 30 },
+        "ITRW_BOLT": { "amount": 30 },
+        "ITMW_SHORTSWORD3": { "amount": 1, "minutes": 240 },
+        "ITMW_FOLTERAXT": { "amount": 1, "minutes": 240 },
+        "ITMW_MORGENSTERN": { "amount": 1, "minutes": 240 },
+        "ITMW_RICHTSTAB": { "amount": 1, "minutes": 240 },
+        "ITRW_BOW_L_01": { "amount": 1 },
+        "ITRW_BOW_M_01": { "amount": 1, "minutes": 240 },
+        "ITRW_BOW_M_04": { "amount": 1, "minutes": 240 },
+        "ITRW_CROSSBOW_L_02": { "amount": 1, "minutes": 240 },
+        "ITAM_PROT_POINT_01": { "amount": 1, "minutes": 240 }
+      }
+    },
+    "MARKET_ZURIS": {
+      "name": "Targowisko Zurisa",
+      "restockMinutes": 60,
+      "items": {
+        "ITPO_MANA_01": { "amount": 10 },
+        "ITPO_HEALTH_01": { "amount": 10 },
+        "ITPO_HEALTH_ADDON_04": { "amount": 2 },
+        "ITPO_MANA_ADDON_04": { "amount": 2 },
+        "ITMI_APFELTABAK": { "amount": 2 },
+        "ITWR_ASTRONOMY_MIS": { "amount": 1, "minutes": 240 },
+        "ITFO_ADDON_PFEFFER_01": { "amount": 1 },
+        "ITSC_LIGHT": { "amount": 6 },
+        "ITSC_SLEEP": { "amount": 1 },
+        "ITSC_FIREBOLT": { "amount": 20 },
+        "ITSC_ICEBOLT": { "amount": 8 },
+        "ITSC_INSTANTFIREBALL": { "amount": 10 },
+        "ITSC_LIGHTNINGFLASH": { "amount": 5 },
+        "ITSC_HARMUNDEAD": { "amount": 3 },
+        "ITSC_FIRESTORM": { "amount": 3 },
+        "ITSC_ICEWAVE": { "amount": 2 },
+        "ITSC_ZAP": { "amount": 5 },
+        "ITSC_ICECUBE": { "amount": 3 },
+        "ITSC_WINDFIST": { "amount": 3 },
+        "ITSC_FIRERAIN": { "amount": 1 },
+        "ITSC_SHRINK": { "amount": 1 },
+        "ITSC_THUNDERSTORM": { "amount": 1 },
+        "ITSC_SUMGOBSKEL": { "amount": 1 },
+        "ITSC_SUMSKEL": { "amount": 1 },
+        "ITSC_SUMWOLF": { "amount": 1 },
+        "ITSC_SUMGOL": { "amount": 1 },
+        "ITSC_SUMDEMON": { "amount": 1 },
+        "ITBE_ADDON_PROT_MAGIC": { "amount": 1, "minutes": 240 },
+        "ITAM_HP_MANA_01": { "amount": 1, "minutes": 240 }
+      }
+    },
+    "MARKET_BALTRAM": {
+      "name": "Targowisko Baltrama",
+      "restockMinutes": 60,
+      "items": {
+        "ITFO_WATER": { "amount": 5 },
+        "ITFO_BREAD": { "amount": 3 },
+        "ITFO_CHEESE": { "amount": 2 },
+        "ITAM_HP_01": { "amount": 1, "minutes": 240 }
+      }
+    },
+    "MARKET_SARA": {
+      "name": "Targowisko Sary",
+      "restockMinutes": 60,
+      "items": {
+        "ITLSTORCH": { "amount": 20 },
+        "ITRW_ARROW": { "amount": 50 },
+        "ITMW_SHORTSWORD3": { "amount": 1, "minutes": 240 },
+        "ITMW_SHORTSWORD4": { "amount": 1, "minutes": 240 },
+        "ITMW_SHORTSWORD5": { "amount": 1, "minutes": 240 },
+        "ITMW_KRIEGSHAMMER1": { "amount": 1, "minutes": 240 },
+        "ITMW_STABKEULE": { "amount": 1, "minutes": 240 },
+        "ITMW_STEINBRECHER": { "amount": 1, "minutes": 240 },
+        "ITMW_SCHWERT2": { "amount": 1, "minutes": 240 },
+        "ITMW_BARTAXT": { "amount": 1, "minutes": 240 },
+        "ITMW_1H_VLK_SWORD": { "amount": 1, "minutes": 240 },
+        "ITMW_1H_NOV_MACE": { "amount": 1, "minutes": 240 },
+        "ITMW_ZWEIHAENDER2": { "amount": 1, "minutes": 240 },
+        "ITMW_SCHWERT5": { "amount": 1, "minutes": 240 },
+        "ITMW_INQUISITOR": { "amount": 1, "minutes": 240 },
+        "ITMW_KRIEGSHAMMER2": { "amount": 1, "minutes": 240 },
+        "ITMW_ZWEIHAENDER4": { "amount": 1, "minutes": 240 },
+        "ITMW_KRUMMSCHWERT": { "amount": 1, "minutes": 240 },
+        "ITRI_HP_01": { "amount": 1 }
+      }
+    },
+    "MARKET_IGNAZ": {
+      "name": "Targowisko Ignaza",
+      "restockMinutes": 60,
+      "items": {
+        "ITPO_MANA_01": { "amount": 1 },
+        "ITPO_HEALTH_01": { "amount": 1 },
+        "ITPO_SPEED": { "amount": 1 },
+        "ITPO_HEALTH_ADDON_04": { "amount": 3 },
+        "ITPO_MANA_ADDON_04": { "amount": 3 },
+        "ITMI_FLASK": { "amount": 10 },
+        "ITSC_TRFSHEEP": { "amount": 1 },
+        "ITSC_TRFSCAVENGER": { "amount": 1 },
+        "ITSC_TRFGIANTRAT": { "amount": 1 },
+        "ITSC_TRFGIANTBUG": { "amount": 1 },
+        "ITSC_TRFWOLF": { "amount": 3 },
+        "ITSC_TRFLURKER": { "amount": 1 },
+        "ITSC_TRFWARAN": { "amount": 1 },
+        "ITSC_TRFSNAPPER": { "amount": 3 },
+        "ITSC_TRFWARG": { "amount": 1 },
+        "ITSC_TRFSHADOWBEAST": { "amount": 1 },
+        "ITSC_TRFDRAGONSNAPPER": { "amount": 1 },
+        "ITSC_TRFFIREWARAN": { "amount": 1 },
+        "ITSC_CHARM": { "amount": 5 },
+        "ITSC_SLEEP": { "amount": 1 }
+      }
+    },
+    "MARKET_KARDIF": {
+      "name": "Targowisko Kardifa",
+      "restockMinutes": 60,
+      "items": {
+        "ITFO_FISHSOUP": { "amount": 3 },
+        "ITFOMUTTON": { "amount": 1 },
+        "ITFO_FISH": { "amount": 4 },
+        "ITFO_BOOZE": { "amount": 2 },
+        "ITFO_BEER": { "amount": 4 },
+        "ITFO_WINE": { "amount": 3 }
+      }
+    },
+    "MARKET_HALVOR": {
+      "name": "Targowisko Halvora",
+      "restockMinutes": 60,
+      "items": {
+        "ITFO_FISH": { "amount": 12 }
+      }
+    },
+    "MARKET_FENIA": {
+      "name": "Targowisko Fenii",
+      "restockMinutes": 60,
+      "items": {
+        "ITFO_WATER": { "amount": 5 },
+        "ITFO_BREAD": { "amount": 3 },
+        "ITFO_FISH": { "amount": 5 }
+      }
+    },
+    "MARKET_BRAHIM": {
+      "name": "Targowisko Brahima",
+      "restockMinutes": 60,
+      "items": {
+        "ITWR_MAP_NEWWORLD": { "amount": 1 },
+        "ITWR_MAP_NEWWORLD_CITY": { "amount": 2 }
+      }
+    },
+    "MARKET_MARTIN": {
+      "name": "Targowisko Martina",
+      "restockMinutes": 60,
+      "items": {
+        "ITSC_PALHOLYBOLT": { "amount": 2 },
+        "ITSC_PALMEDIUMHEAL": { "amount": 1, "minutes": 240 },
+        "ITSC_PALLIGHT": { "amount": 10 },
+        "ITMI_MOLERATLUBRIC_MIS": { "amount": 1 },
+        "ITMW_SHORTSWORD1": { "amount": 3 },
+        "ITMW_SCHWERT2": { "amount": 2, "minutes": 240 },
+        "ITMW_ADDON_HACKER_1H_01": { "amount": 1, "minutes": 240 },
+        "ITMW_ADDON_HACKER_2H_01": { "amount": 1, "minutes": 240 },
+        "ITMW_MEISTERDEGEN": { "amount": 1, "minutes": 240 },
+        "ITMW_SHORTSWORD5": { "amount": 1, "minutes": 240 },
+        "ITMW_SCHWERT4": { "amount": 1, "minutes": 240 },
+        "ITMW_RUNENSCHWERT": { "amount": 1, "minutes": 240 },
+        "ITRI_MANA_01": { "amount": 1, "minutes": 240 }
+      }
+    },
+    "MARKET_LUTERO": {
+      "name": "Targowisko Lutera",
+      "restockMinutes": 60,
+      "items": {
+        "ITMI_QUARTZ": { "amount": 1 },
+        "ITPL_TEMP_HERB": { "amount": 1 },
+        "ITLSTORCH": { "amount": 10 },
+        "ITSC_CHARM": { "amount": 1 },
+        "ITMI_HOLYWATER": { "amount": 1 },
+        "ITMI_SULFUR": { "amount": 1 },
+        "ITPO_SPEED": { "amount": 1 },
+        "ITMI_PITCH": { "amount": 1 },
+        "ITMI_COAL": { "amount": 1 },
+        "ITMI_APFELTABAK": { "amount": 1 },
+        "ITAT_CRAWLERMANDIBLES": { "amount": 1 }
+      }
+    },
+    "MARKET_GARDENER": {
+      "name": "Targowisko Ogrodnika",
+      "restockMinutes": 60,
+      "items": {
+        "ITPL_MANA_HERB_01": { "amount": 5 },
+        "ITPL_MANA_HERB_02": { "amount": 3 }
+      }
+    },
+    "MARKET_SALANDRIL": {
+      "name": "Targowisko Salandrila",
+      "restockMinutes": 60,
+      "items": {
+        "ITPO_MANA_02": { "amount": 5 },
+        "ITPO_HEALTH_02": { "amount": 5 },
+        "ITPO_MANA_03": { "amount": 2 },
+        "ITPO_HEALTH_03": { "amount": 2 },
+        "ITPL_SPEED_HERB_01": { "amount": 2 },
+        "ITSC_FIRERAIN": { "amount": 1 },
+        "ITSC_THUNDERSTORM": { "amount": 1 },
+        "ITAM_PROT_FIRE_01": { "amount": 1, "minutes": 240 }
+      }
+    },
+    "MARKET_THIEVES": {
+      "name": "Targowisko złodziei",
+      "restockMinutes": 60,
+      "items": {
+        "ITKE_LOCKPICK": { "amount": 5 }
+      }
+    },
+    "MARKET_CANTHAR": {
+      "name": "Targowisko Canthara",
+      "restockMinutes": 60,
+      "items": {
+        "ITPL_BEET": { "amount": 10 },
+        "ITFO_WINE": { "amount": 5 },
+        "ITMI_PAN": { "amount": 1 },
+        "ITMI_FLASK": { "amount": 5 },
+        "ITMI_SAW": { "amount": 1 },
+        "ITMW_NAGELKEULE": { "amount": 1, "minutes": 240 },
+        "ITMW_SHORTSWORD5": { "amount": 1, "minutes": 240 },
+        "ITMW_HELLEBARDE": { "amount": 1, "minutes": 240 },
+        "ITMW_PIRATENSAEBEL": { "amount": 1, "minutes": 240 },
+        "ITMW_SCHWERT2": { "amount": 2, "minutes": 240 },
+        "ITAM_PROT_MAGE_01": { "amount": 1, "minutes": 240 }
+      }
+    },
+    "MARKET_GORAX": {
+      "name": "Targowisko Goraxa",
+      "restockMinutes": 60,
+      "items": {
+        "ITSC_SLEEP": { "amount": 1 },
+        "ITMI_SULFUR": { "amount": 2 },
+        "ITPO_MANA_01": { "amount": 2 },
+        "ITPO_HEALTH_01": { "amount": 3 },
+        "ITSC_LIGHT": { "amount": 5 },
+        "ITSC_FIREBOLT": { "amount": 5 },
+        "ITSC_LIGHTHEAL": { "amount": 5 },
+        "ITSC_SUMGOBSKEL": { "amount": 5 },
+        "ITSC_WINDFIST": { "amount": 1 },
+        "ITWR_MAP_NEWWORLD": { "amount": 1 },
+        "ITSC_ZAP": { "amount": 5 },
+        "ITFO_WINE": { "amount": 3 },
+        "ITBE_ADDON_NOV_01": { "amount": 1 },
+        "ITBE_ADDON_KDF_01": { "amount": 1 },
+        "ITMW_ADDON_STAB01": { "amount": 1, "minutes": 240 },
+        "ITMW_ADDON_STAB02": { "amount": 1, "minutes": 240 },
+        "ITMW_ADDON_STAB04": { "amount": 1, "minutes": 240 },
+        "ITRI_MANA_01": { "amount": 1, "minutes": 240 }
+      }
+    },
+    "MARKET_ISGAROTH": {
+      "name": "Targowisko Isgarotha",
+      "restockMinutes": 60,
+      "items": {
+        "ITSC_SLEEP": { "amount": 1 },
+        "ITMI_SULFUR": { "amount": 2 },
+        "ITPO_MANA_01": { "amount": 2 },
+        "ITPO_HEALTH_01": { "amount": 3 },
+        "ITMI_PITCH": { "amount": 1 },
+        "ITSC_LIGHT": { "amount": 5 },
+        "ITSC_FIREBOLT": { "amount": 5 },
+        "ITSC_ZAP": { "amount": 5 },
+        "ITSC_LIGHTHEAL": { "amount": 5 },
+        "ITSC_SUMGOBSKEL": { "amount": 2 },
+        "ITRI_HP_MANA_01": { "amount": 1, "minutes": 240 }
+      }
+    },
+    "MARKET_KARRAS": {
+      "name": "Targowisko Karrasa",
+      "restockMinutes": 60,
+      "items": {
+        "ITSC_SUMGOBSKEL": { "amount": 1 },
+        "ITRI_PROT_TOTAL_01": { "amount": 1, "minutes": 240 }
+      }
+    },
+    "MARKET_CRONOS": {
+      "name": "Targowisko Cronosa",
+      "restockMinutes": 60,
+      "items": {
+        "ITMI_FLASK": { "amount": 5 },
+        "ITMI_SULFUR": { "amount": 2 },
+        "ITPO_MANA_01": { "amount": 5 },
+        "ITPO_HEALTH_01": { "amount": 6 },
+        "ITMI_PITCH": { "amount": 1 },
+        "ITSC_LIGHT": { "amount": 5 },
+        "ITSC_FIREBOLT": { "amount": 5 },
+        "ITSC_ZAP": { "amount": 5 },
+        "ITSC_LIGHTHEAL": { "amount": 5 },
+        "ITSC_SUMGOBSKEL": { "amount": 2 },
+        "ITSC_ICELANCE": { "amount": 5 },
+        "ITSC_WHIRLWIND": { "amount": 1 }
+      }
+    },
+    "MARKET_ELENA": {
+      "name": "Targowisko Eleny",
+      "restockMinutes": 60,
+      "items": {
+        "ITFO_APPLE": { "amount": 2 },
+        "ITFO_WATER": { "amount": 3 },
+        "ITFO_CHEESE": { "amount": 5 },
+        "ITFO_BACON": { "amount": 3 },
+        "ITFO_MILK": { "amount": 5 }
+      }
+    },
+    "MARKET_BENNET": {
+      "name": "Targowisko Benneta",
+      "restockMinutes": 60,
+      "items": {
+        "ITMISWORDRAW": { "amount": 13 },
+        "ITMW_1H_MACE_L_04": { "amount": 2 },
+        "ITBE_ADDON_SLD_01": { "amount": 1 },
+        "ITMI_COAL": { "amount": 10 },
+        "ITMI_PITCH": { "amount": 5 },
+        "ITMI_QUARTZ": { "amount": 3 },
+        "ITWR_ADDON_HINWEIS_01": { "amount": 2 },
+        "ITWR_ADDON_WILLIAM_01": { "amount": 1 }
+      }
+    },
+    "MARKET_KHALED": {
+      "name": "Targowisko Khaleda",
+      "restockMinutes": 60,
+      "items": {
+        "ITMW_NAGELKEULE2": { "amount": 1, "minutes": 240 },
+        "ITMW_STREITAXT1": { "amount": 1, "minutes": 240 },
+        "ITMW_SCHWERT3": { "amount": 1, "minutes": 240 },
+        "ITMW_STREITKOLBEN": { "amount": 1, "minutes": 240 },
+        "ITMW_ZWEIHAENDER2": { "amount": 1, "minutes": 240 },
+        "ITMW_STREITAXT2": { "amount": 1, "minutes": 240 },
+        "ITMW_ZWEIHAENDER4": { "amount": 1, "minutes": 240 },
+        "ITMW_BARBARENSTREITAXT": { "amount": 1, "minutes": 240 },
+        "ITMW_BERSERKERAXT": { "amount": 1, "minutes": 240 },
+        "ITRW_BOW_L_01": { "amount": 1 },
+        "ITRW_BOW_L_03": { "amount": 1, "minutes": 240 },
+        "ITRW_BOW_M_03": { "amount": 1, "minutes": 240 },
+        "ITRW_BOW_H_02": { "amount": 1, "minutes": 240 },
+        "ITRW_BOW_H_04": { "amount": 1, "minutes": 240 },
+        "ITRW_CROSSBOW_M_02": { "amount": 1, "minutes": 240 },
+        "ITRW_CROSSBOW_H_02": { "amount": 1, "minutes": 240 },
+        "ITRW_ARROW": { "amount": 30 },
+        "ITBE_ADDON_LEATHER_01": { "amount": 1 }
+      }
+    },
+    "MARKET_ROSI": {
+      "name": "Targowisko Rosi",
+      "restockMinutes": 60,
+      "items": {
+        "ITFO_WATER": { "amount": 5 },
+        "ITFO_BREAD": { "amount": 3 },
+        "ITRW_ARROW": { "amount": 50 },
+        "ITRW_BOLT": { "amount": 30 },
+        "ITRW_BOW_L_01": { "amount": 1 },
+        "ITRW_BOW_L_04": { "amount": 1, "minutes": 240 },
+        "ITRW_BOW_H_01": { "amount": 1, "minutes": 240 },
+        "ITRW_CROSSBOW_M_02": { "amount": 1, "minutes": 240 }
+      }
+    },
+    "MARKET_ORLAN": {
+      "name": "Targowisko Orlana",
+      "restockMinutes": 60,
+      "items": {
+        "ITRW_ARROW": { "amount": 21 },
+        "ITRW_BOLT": { "amount": 5 },
+        "ITFO_WATER": { "amount": 4 },
+        "ITFO_BEER": { "amount": 10 },
+        "ITFO_BREAD": { "amount": 4 },
+        "ITFO_MILK": { "amount": 4 },
+        "ITFO_WINE": { "amount": 2 },
+        "ITFO_BACON": { "amount": 2 },
+        "ITLSTORCH": { "amount": 3 },
+        "ITMW_ZWEIHAENDER1": { "amount": 1, "minutes": 240 },
+        "ITMW_BARTAXT": { "amount": 1, "minutes": 240 },
+        "ITMW_ORKSCHLAECHTER": { "amount": 1, "minutes": 240 },
+        "ITMW_SCHLACHTAXT": { "amount": 1, "minutes": 240 },
+        "ITMW_BARBARENSTREITAXT": { "amount": 1, "minutes": 240 },
+        "ITRW_BOW_L_01": { "amount": 1 },
+        "ITBE_ADDON_LEATHER_01": { "amount": 1 },
+        "ITRI_PROT_MAGE_02": { "amount": 1, "minutes": 240 },
+        "ITFOMUTTONRAW": { "amount": 5 },
+        "ITFO_FISH": { "amount": 5 },
+        "ITPL_BEET": { "amount": 5 },
+        "ITWR_USELAMPIDIOT_MIS": { "amount": 1 }
+      }
+    },
+    "MARKET_SAGITTA": {
+      "name": "Targowisko Sagitty",
+      "restockMinutes": 60,
+      "items": {
+        "ITPL_SWAMPHERB": { "amount": 9 },
+        "ITMI_JOINT": { "amount": 3 },
+        "ITMI_SULFUR": { "amount": 2 },
+        "ITMI_QUARTZ": { "amount": 1 },
+        "ITMI_FLASK": { "amount": 5 },
+        "ITPO_MANA_01": { "amount": 4 },
+        "ITPO_HEALTH_01": { "amount": 3 },
+        "ITPO_HEALTH_ADDON_04": { "amount": 3 },
+        "ITPO_MANA_ADDON_04": { "amount": 3 },
+        "ITWR_ADDON_HEALTH_04": { "amount": 1, "minutes": 240 },
+        "ITWR_ADDON_MANA_04": { "amount": 1, "minutes": 240 },
+        "ITFO_ADDON_PFEFFER_01": { "amount": 1 },
+        "ITPL_HEALTH_HERB_01": { "amount": 6 },
+        "ITPL_HEALTH_HERB_02": { "amount": 6 },
+        "ITPL_SPEED_HERB_01": { "amount": 1 },
+        "ITPL_TEMP_HERB": { "amount": 2 },
+        "ITWR_VINOSKELLERGEISTER_MIS": { "amount": 1 },
+        "ITWR_ADDON_JOINT_01": { "amount": 1 }
+      }
+    },
+    "MARKET_EROL": {
+      "name": "Targowisko Erola",
+      "restockMinutes": 60,
+      "items": {
+        "ITFO_WATER": { "amount": 5 },
+        "ITFO_BREAD": { "amount": 3 },
+        "ITFO_CHEESE": { "amount": 2 },
+        "ITPL_MANA_HERB_02": { "amount": 1 },
+        "ITPL_HEALTH_HERB_02": { "amount": 2 },
+        "ITPL_TEMP_HERB": { "amount": 1 },
+        "ITPO_PERM_HEALTH": { "amount": 1, "minutes": 240 },
+        "ITMW_STREITAXT2": { "amount": 1, "minutes": 240 },
+        "ITMW_SCHWERT5": { "amount": 2, "minutes": 240 },
+        "ITMW_KRIEGSHAMMER2": { "amount": 1, "minutes": 240 },
+        "ITMW_SHORTSWORD5": { "amount": 1, "minutes": 240 },
+        "ITMW_ZWEIHAENDER1": { "amount": 1, "minutes": 240 },
+        "ITRI_PROT_EDGE_01": { "amount": 1 },
+        "ITAM_STRG_01": { "amount": 1, "minutes": 240 }
+      }
+    },
+    // Buys everything at a better price and asks nothing.
+    "MARKET_FENCE": {
+      "name": "Paser z tawerny",
+      "pays": 1.5,
+      "restockMinutes": 60,
+      "items": { "ITKE_LOCKPICK": { "amount": 8 }, "ITFO_BOOZE": { "amount": 4 }, "ITMW_1H_VLK_DAGGER": { "amount": 2 }, "ITPL_SWAMPHERB": { "amount": 5 }, "ITPO_SPEED": { "amount": 1, "minutes": 240 }, "ITRI_DEX_01": { "amount": 1, "minutes": 240 } }
+    }
+  }
+}

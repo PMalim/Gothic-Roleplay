@@ -1,0 +1,272 @@
+{
+  // Ready blocks of behaviours. A character has a list of them ("behaviors" in npcs/, resident-edits.json and khorinis.json), the most important first,
+  // and can change only its lines in a block ("with"). A change of a block here works for everybody who has it. Editing: the panel, "Behaviours".
+  // "kind" is the tab in the panel: Fight, Weapon, Talk, Greeting, Day, Mob, Other. The kind Mob is a whole life of an animal: the F4 tool gives it to mobs it places.
+  "blocks": {
+    // The first nine are the everyday set: a resident from khorinis.json without a list has exactly these.
+    "NPC_AI_DEFEND": {
+      "name": "Broni swoich", "kind": "Fight",
+      "about": "Podnosi alarm i walczy z tym, kto bije jego grupę.",
+      "tree": "TREE_WORLD_DEFEND"
+    },
+    "NPC_AI_SHEATHE_WEAPON": {
+      "name": "Chowa broń po walce", "kind": "Weapon",
+      "about": "Gdy nic już nie grozi, chowa broń.",
+      "tree": "TREE_CALM_SHEATHE"
+    },
+    "NPC_AI_CONVERSE": {
+      "name": "Rozmawia z graczem", "kind": "Talk",
+      "about": "Podczas otwartej rozmowy przerywa zajęcie, patrzy na gracza i gestykuluje.",
+      "tree": "TREE_WORLD_DIALOGUE"
+    },
+    "NPC_AI_RESCUE": {
+      "name": "Pomaga nieprzytomnym", "kind": "Other",
+      "about": "Podbiega do nieprzytomnego gracza, którego lubi, i stawia go na nogi.",
+      "tree": "TREE_WORLD_RESCUE"
+    },
+    "NPC_AI_TALK": {
+      "name": "Odpowiada zagadnięty", "kind": "Talk",
+      "about": "Odpowiada zależnie od tego, czy lubi gracza.",
+      "tree": "TREE_WORLD_TALK"
+    },
+    "NPC_AI_SHUN": {
+      "name": "Przegania wrogów", "kind": "Talk",
+      "about": "Każe odejść graczowi, do którego ma urazę.",
+      "tree": "TREE_WORLD_SHUN"
+    },
+    "NPC_AI_WARN": {
+      "name": "Każe schować broń", "kind": "Weapon",
+      "about": "Ostrzega gracza, który podchodzi z bronią w ręku.",
+      "tree": "TREE_WORLD_WARN"
+    },
+    "NPC_AI_GREET": {
+      "name": "Wita", "kind": "Greeting",
+      "about": "Wita gestem gracza, którego lubi, raz na jakiś czas.",
+      "tree": "TREE_WORLD_GREET"
+    },
+    "NPC_AI_DAY": {
+      "name": "Plan dnia", "kind": "Day",
+      "about": "Idzie tam, gdzie każe jego rutyna, i robi swoje. Czasem coś przy tym powie.",
+      "tree": "TREE_WORLD_DAY"
+    },
+    "NPC_AI_FIGHT_BACK": {
+      "name": "Oddaje temu, kto go uderzył", "kind": "Fight",
+      "about": "Walczy tylko z napastnikiem, dopóki ma siły. Nie wtrąca się w cudze bójki.",
+      "tree": "TREE_SURVIVE_DEFEND"
+    },
+    "NPC_AI_FLEE_WOUNDED": {
+      "name": "Ucieka, gdy jest ciężko ranny", "kind": "Fight",
+      "about": "Prosi o litość i ucieka, gdy zostanie mu mniej niż 30% zdrowia. Postaw go nad zachowaniem, które walczy.",
+      "tree": "TREE_SURVIVE_WOUNDED"
+    },
+    "NPC_AI_COWARD": {
+      "name": "Ucieka zamiast walczyć", "kind": "Fight",
+      "about": "Wzywa pomocy i ucieka, gdy zobaczy wroga.",
+      "when": { "enemy": true },
+      "do": [{ "callHelp": true }, { "say": ["Ratunku!", "Nie bijcie mnie!"] }, { "flee": true }],
+      "every": 0
+    },
+    "NPC_AI_WATCH_STRANGERS": {
+      "name": "Odprowadza gracza wzrokiem", "kind": "Other",
+      "about": "Odwraca się do gracza, który przechodzi blisko.",
+      "when": { "playerWithin": 4, "playerArmed": false },
+      "do": [{ "lookAtPlayer": true }, { "wait": 2 }],
+      "every": 45
+    },
+    "NPC_AI_MOB_TERRITORIAL": {
+      "name": "Broni terytorium", "kind": "Mob",
+      "about": "Najpierw ostrzega, potem atakuje tego, kto podejdzie bliżej niż 12 m.",
+      "tree": "TREE_MOB_TERRITORIAL",
+      "with": { "territory": 1200, "dodge": 0.25, "roam": 800, "idle": ["R_ROAM1", "R_ROAM2", "R_ROAM3"] }
+    },
+    "NPC_AI_MOB_AGGRESSIVE": {
+      "name": "Atakuje od razu", "kind": "Mob",
+      "about": "Rzuca się bez ostrzeżenia na każdego wroga bliżej niż 20 m.",
+      "tree": "TREE_MOB_AGGRESSIVE",
+      "with": { "territory": 2000, "dodge": 0.15, "roam": 800, "idle": ["R_ROAM1", "R_ROAM2", "R_ROAM3"] }
+    },
+    "NPC_AI_MOB_CUNNING": {
+      "name": "Atakuje i odskakuje, ranny ucieka", "kind": "Mob",
+      "about": "Często odskakuje po ciosie, a z resztką zdrowia ucieka.",
+      "tree": "TREE_MOB_CUNNING",
+      "with": { "territory": 1500, "dodge": 0.5, "roam": 800, "idle": ["R_ROAM1", "R_ROAM2", "R_ROAM3"] }
+    },
+    "NPC_AI_MOB_PEACEFUL": {
+      "name": "Spokojny, tylko oddaje", "kind": "Mob",
+      "about": "Nikogo nie zaczepia. Walczy z tym, kto go uderzy.",
+      "tree": "TREE_MOB_PEACEFUL",
+      "with": { "dodge": 0.1, "roam": 800, "idle": ["R_ROAM1", "R_ROAM2", "R_ROAM3"] }
+    },
+    "NPC_AI_MOB_TIMID": {
+      "name": "Płochliwy, zawsze ucieka", "kind": "Mob",
+      "about": "Ucieka przed każdym wrogiem bliżej niż 13 m i nigdy nie walczy.",
+      "tree": "TREE_MOB_TIMID",
+      "with": { "territory": 1300, "roam": 800, "idle": ["R_ROAM1", "R_ROAM2", "R_ROAM3"] }
+    }
+  },
+
+  // Professions, with the prefixes of instances from the game. What everybody of one profession says; a block or a character can have its own instead.
+  // A dialogue ("who"), a field ("workers") or the goal of a mission ("target") can be for everybody of one profession.
+  "professions": {
+    "BAU": {
+      "name": "Chłop",
+      "with": {
+        "alarmLines": ["Alarm! {target} bije naszych!", "Na pomoc! Bierzcie widły!", "Na pomoc! Napadli farmę!"],
+        "fightLines": ["Już po tobie, {target}!", "Zapłacisz za to!", "Bić go!"],
+        "talkLines": ["Robota czeka, {player}, mów szybko."],
+        "friendLines": ["Dobrze cię widzieć, {player}!"],
+        "coldLines": ["Nie mam czasu na takich jak ty."],
+        "refuseLines": ["Z tobą nie gadam.", "Zejdź mi z oczu!"],
+        "shunLines": ["Wynoś się stąd!", "Ani kroku bliżej!"],
+        "warnLines": ["Schowaj tę broń.", "Po co ci tu żelazo?"],
+        "greetLines": ["Witaj, {player}.", "Dobry dzień na robotę."],
+        "greetGesture": ["T_GREETLEFT", "T_GREETRIGHT"],
+        "chat": ["Plony marne, a podatki coraz wyższe.", "Wilki znowu podeszły pod zagrodę.", "W mieście to mają życie.", "Oby jutro nie padało."]
+      }
+    },
+    "VLK": {
+      "name": "Mieszczanin",
+      "with": {
+        "alarmLines": ["Straż! Morderca!", "Pomocy! {target} atakuje!"],
+        "fightLines": ["Już po tobie, {target}!", "Zapłacisz za to!", "Bić go!"],
+        "talkLines": ["Tak? O co chodzi?"],
+        "friendLines": ["{player}! Miło cię widzieć."],
+        "coldLines": ["Nie zatrzymuj mnie."],
+        "refuseLines": ["Nie rozmawiam z takimi jak ty.", "Straż już o tobie wie."],
+        "shunLines": ["Trzymaj się ode mnie z daleka!", "Jeszcze śmiesz się tu pokazywać?"],
+        "warnLines": ["Schowaj to, zanim zobaczy cię straż!"],
+        "greetLines": ["Dzień dobry."],
+        "greetGesture": ["T_GREETLEFT", "T_GREETRIGHT"],
+        "chat": ["Statek z kontynentu znowu się spóźnia.", "Ceny na targu to rozbój.", "Podobno na farmach wrze.", "Paladyni zamknęli górne miasto na głucho."]
+      }
+    },
+    "MIL": {
+      "name": "Strażnik",
+      "with": {
+        "alarmLines": ["Do broni! {target} atakuje!", "Straż, do mnie!"],
+        "fightLines": ["W imię prawa, giń!", "Poddaj się, {target}!", "Nie uciekniesz!"],
+        "talkLines": ["Mów, byle krótko."],
+        "friendLines": ["Porządny człowiek. Co u ciebie, {player}?"],
+        "coldLines": ["Mam cię na oku."],
+        "refuseLines": ["Zejdź mi z drogi, zanim cię zamknę.", "Nie mamy o czym rozmawiać."],
+        "shunLines": ["Rusz się stąd. Natychmiast.", "Jeszcze jeden krok i pożałujesz."],
+        "warnLines": ["Broń do pochwy! Już!", "Schowaj to ostrze albo ja ci je zabiorę."],
+        "greetLines": ["Bez kłopotów, jasne?"],
+        "greetGesture": ["T_GREETGRD"],
+        "chat": ["Znowu warta do świtu.", "Najemnicy Onara robią się bezczelni.", "Coś się czai w lesie za bramą."]
+      }
+    },
+    "PAL": {
+      "name": "Paladyn",
+      "with": {
+        "alarmLines": ["Do broni! {target} podniósł rękę na sługi Innosa!", "Paladyni, do mnie!"],
+        "fightLines": ["Za Innosa!", "Innos cię osądzi, {target}!", "Klękaj albo giń!"],
+        "talkLines": ["Mów. Służba nie czeka."],
+        "friendLines": ["Innos z tobą, {player}. Czego ci trzeba?"],
+        "coldLines": ["Nie mam dla ciebie czasu."],
+        "refuseLines": ["Nie rozmawiam z wrogami Innosa.", "Odejdź, póki możesz."],
+        "shunLines": ["Opuść to miejsce. Natychmiast.", "Ani kroku dalej!"],
+        "warnLines": ["Schowaj broń w obecności paladyna.", "Ostrze do pochwy!"],
+        "greetLines": ["Innos z tobą."],
+        "greetGesture": ["T_GREETGRD"],
+        "chat": ["Orkowie nie próżnują, a my tu stoimy.", "Lord Hagen czeka na wieści z Górniczej Doliny.", "Miecz trzeba ostrzyć co wieczór."]
+      }
+    },
+    "SLD": {
+      "name": "Najemnik",
+      "with": {
+        "alarmLines": ["Bójka! {target} zaczął!", "Najemnicy, do mnie!"],
+        "fightLines": ["Nareszcie coś się dzieje!", "Zaraz cię poskładam, {target}!", "Chodź tu!"],
+        "talkLines": ["Czego?"],
+        "friendLines": ["{player}! Siadaj, napijemy się."],
+        "coldLines": ["Pachniesz mi strażą miejską."],
+        "refuseLines": ["Spadaj, póki masz nogi.", "Szukasz guza?"],
+        "shunLines": ["Zjeżdżaj stąd!", "Jeszcze ci mało?"],
+        "warnLines": ["Machasz tym do mnie? Schowaj."],
+        "greetLines": ["No proszę, ktoś nowy."],
+        "greetGesture": ["T_GREETCOOL"],
+        "chat": ["Onar płaci, my pilnujemy. Prosta sprawa.", "Dawno nie było porządnej bójki.", "Straż nie odważy się tu przyjść."]
+      }
+    },
+    "NOV": {
+      "name": "Nowicjusz",
+      "with": {
+        "alarmLines": ["Mistrzu! {target} napada na klasztor!", "Na pomoc, bracia!"],
+        "fightLines": ["Innosie, dodaj mi sił!", "Zapłacisz za to świętokradztwo!"],
+        "talkLines": ["Niech Innos cię prowadzi."],
+        "friendLines": ["Innos się uśmiecha, gdy przychodzisz, {player}."],
+        "coldLines": ["Mam obowiązki. Wybacz."],
+        "refuseLines": ["Nie wolno mi z tobą rozmawiać.", "Módl się o przebaczenie."],
+        "shunLines": ["Opuść to święte miejsce!", "Innos widzi, co zrobiłeś!"],
+        "warnLines": ["W klasztorze nie wyciąga się broni!"],
+        "greetLines": ["Innos z tobą."],
+        "greetGesture": ["T_GREETNOV"],
+        "chat": ["Zamiatanie, wino, modlitwa. I od nowa.", "Mistrz Parlan znowu dał mi pokutę.", "Kiedyś dopuszczą mnie do biblioteki."]
+      }
+    },
+    "KDF": {
+      "name": "Mag Ognia",
+      "with": {
+        "alarmLines": ["{target} podniósł na nas rękę!", "Brońcie braci!"],
+        "fightLines": ["Sam tego chciałeś!", "Poczujesz mój gniew!"],
+        "talkLines": ["Mów, słucham cię."],
+        "friendLines": ["Zawsze znajdę dla ciebie chwilę, {player}."],
+        "coldLines": ["Nie przeszkadzaj mi w badaniach."],
+        "refuseLines": ["Nie mam ci nic do powiedzenia.", "Odejdź, póki panuję nad gniewem."],
+        "shunLines": ["Odejdź stąd!", "Twoja obecność mąci spokój tego miejsca."],
+        "warnLines": ["Schowaj broń. Tutaj jej nie potrzebujesz."],
+        "greetLines": ["Bądź pozdrowiony."],
+        "greetGesture": ["T_GREETNOV"],
+        "chat": ["Magiczne rudy słabną. To zły znak.", "Te zapiski nie dają mi spokoju.", "Coś budzi się na wyspie."]
+      }
+    },
+    "KDW": {
+      "name": "Mag Wody",
+      "with": {
+        "alarmLines": ["{target} podniósł na nas rękę!", "Brońcie braci!"],
+        "fightLines": ["Sam tego chciałeś!", "Poczujesz mój gniew!"],
+        "talkLines": ["Mów, słucham cię."],
+        "friendLines": ["Adanos cię prowadzi, {player}. Mów."],
+        "coldLines": ["Nie przeszkadzaj mi w badaniach."],
+        "refuseLines": ["Nie mam ci nic do powiedzenia.", "Odejdź, póki panuję nad gniewem."],
+        "shunLines": ["Odejdź stąd!", "Twoja obecność mąci spokój tego miejsca."],
+        "warnLines": ["Schowaj broń. Tutaj jej nie potrzebujesz."],
+        "greetLines": ["Adanos z tobą."],
+        "greetGesture": ["T_GREETNOV"],
+        "chat": ["Portal milczy. Jeszcze.", "Te zapiski nie dają mi spokoju.", "Adanos strzeże równowagi, my mu tylko pomagamy."]
+      }
+    },
+    "BDT": {
+      "name": "Bandyta",
+      "with": {
+        "alarmLines": ["Do broni, chłopaki!", "{target} nas nachodzi! Bić!"],
+        "fightLines": ["Zostaw sakiewkę i nogi!", "Żywy stąd nie wyjdziesz, {target}!"],
+        "talkLines": ["Szybko, o co chodzi?"],
+        "friendLines": ["{player}, stary druhu. Siadaj do ognia."],
+        "coldLines": ["Nie znam cię i nie chcę znać."],
+        "refuseLines": ["Jeszcze słowo i masz nóż w żebrach.", "Won."],
+        "shunLines": ["Zabłądziłeś? To zawracaj!", "Znikaj, dopóki jestem w humorze."],
+        "warnLines": ["Schowaj to, bo się skaleczysz."],
+        "greetLines": ["Kogo my tu mamy."],
+        "greetGesture": ["T_GREETCOOL"],
+        "chat": ["Ostatni łup był marny.", "Straż węszy przy drodze.", "Szef każe czekać, więc czekamy."]
+      }
+    },
+    "OUT": {
+      "name": "Łowca",
+      "with": {
+        "alarmLines": ["{target} atakuje! Do mnie!"],
+        "fightLines": ["Upolowałem gorsze od ciebie!", "Zły las wybrałeś, {target}!"],
+        "talkLines": ["Ciszej, płoszysz zwierzynę."],
+        "friendLines": ["{player}! Ognisko i mięso się znajdą."],
+        "coldLines": ["Wolę towarzystwo wilków."],
+        "refuseLines": ["Idź, zanim poszczuję cię strzałą.", "Nie."],
+        "shunLines": ["To mój las. Wynocha!", "Cofnij się!"],
+        "warnLines": ["Opuść broń. Nie jestem dzikiem."],
+        "greetLines": ["Uważaj na siebie na szlaku."],
+        "greetGesture": ["T_GREETCOOL", "T_GREETLEFT"],
+        "chat": ["Świeże tropy. Duży zwierz.", "Wiatr się zmienia.", "W lesie robi się coraz ciaśniej."]
+      }
+    }
+  }
+}

@@ -1,0 +1,1692 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "name": {
+      "type": "string"
+    },
+    "label": {
+      "type": "string"
+    },
+    "faction": {
+      "type": "string"
+    },
+    "profession": {
+      "type": "string"
+    },
+    "behaviors": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/CharacterBehavior"
+      }
+    },
+    "look": {
+      "$ref": "#/$defs/NpcLook"
+    },
+    "beast": {
+      "type": "string"
+    },
+    "placed": {
+      "type": "boolean",
+      "default": true
+    },
+    "health": {
+      "type": "integer",
+      "default": 100
+    },
+    "strength": {
+      "type": "integer",
+      "default": 10
+    },
+    "skill": {
+      "type": "integer",
+      "default": 10
+    },
+    "fight": {
+      "enum": [
+        "None",
+        "Fists",
+        "Dagger",
+        "OneHandedSword",
+        "TwoHandedSword",
+        "Bow",
+        "Crossbow",
+        "Magic",
+        "Maximum"
+      ]
+    },
+    "melee": {
+      "type": "string"
+    },
+    "armor": {
+      "type": "string"
+    },
+    "day": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/NpcTask"
+      }
+    },
+    "attackRange": {
+      "type": "number"
+    },
+    "sightRadius": {
+      "type": "number"
+    },
+    "needs": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "number"
+      }
+    }
+  },
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$defs": {
+    "when": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "item": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            {
+              "type": "object",
+              "additionalProperties": {
+                "type": "integer"
+              }
+            }
+          ],
+          "description": "has these items (at least this many). E.g. { \"ITFO_BREAD\": 2 }"
+        },
+        "noItem": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ],
+          "description": "has none of these items. E.g. \"ITKE_LOCKPICK\""
+        },
+        "gold": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "min": {
+                  "type": "integer"
+                },
+                "max": {
+                  "type": "integer"
+                }
+              }
+            }
+          ],
+          "description": "has this much gold. E.g. 50"
+        },
+        "wears": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ],
+          "description": "wears or carries in a scabbard one of these items. E.g. \"ITAR_MIL_L\""
+        },
+        "attitude": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ],
+          "description": "the attitude of the speaker is one of: friend, neutral, cold. E.g. [\"friend\", \"neutral\"]"
+        },
+        "score": {
+          "anyOf": [
+            {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "min": {
+                      "type": "integer"
+                    },
+                    "max": {
+                      "type": "integer"
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "type": "object",
+              "additionalProperties": {
+                "anyOf": [
+                  {
+                    "type": "integer"
+                  },
+                  {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                      "min": {
+                        "type": "integer"
+                      },
+                      "max": {
+                        "type": "integer"
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          ],
+          "description": "score of the relation with the speaker (a number) or with other characters: guild + reputation + affinity. E.g. 15"
+        },
+        "affinity": {
+          "anyOf": [
+            {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "min": {
+                      "type": "integer"
+                    },
+                    "max": {
+                      "type": "integer"
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "type": "object",
+              "additionalProperties": {
+                "anyOf": [
+                  {
+                    "type": "integer"
+                  },
+                  {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                      "min": {
+                        "type": "integer"
+                      },
+                      "max": {
+                        "type": "integer"
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          ],
+          "description": "affinity of the speaker (a number) or of other characters. E.g. { \"bau_950_lobart\": 20 }"
+        },
+        "reputation": {
+          "anyOf": [
+            {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "min": {
+                      "type": "integer"
+                    },
+                    "max": {
+                      "type": "integer"
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "type": "object",
+              "additionalProperties": {
+                "anyOf": [
+                  {
+                    "type": "integer"
+                  },
+                  {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                      "min": {
+                        "type": "integer"
+                      },
+                      "max": {
+                        "type": "integer"
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          ],
+          "description": "reputation in the speaker's group (a number) or in others. E.g. { \"FAC_KHORINIS\": 30 }"
+        },
+        "guild": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ],
+          "description": "belongs to one of these guilds. E.g. [\"GIL_MIL\", \"GIL_PAL\"]"
+        },
+        "leader": {
+          "type": "boolean",
+          "description": "the speaker leads their community (settings.json, communities); when the leader is dead, everybody there counts as one. E.g. true"
+        },
+        "talks": {
+          "anyOf": [
+            {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "min": {
+                      "type": "integer"
+                    },
+                    "max": {
+                      "type": "integer"
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "type": "object",
+              "additionalProperties": {
+                "anyOf": [
+                  {
+                    "type": "integer"
+                  },
+                  {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                      "min": {
+                        "type": "integer"
+                      },
+                      "max": {
+                        "type": "integer"
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          ],
+          "description": "so many talks with the speaker (a number) or with other characters (the next one counts after 10 min; the first meeting is better kept with 'remember'). E.g. { \"max\": 1 }"
+        },
+        "dead": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ],
+          "description": "all these characters are dead. E.g. \"bdt_1060_dexter\""
+        },
+        "alive": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ],
+          "description": "all these characters are alive. E.g. \"bau_950_lobart\""
+        },
+        "missionNew": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ],
+          "description": "does not have this mission and has not finished it. E.g. \"MIS_LOBART_TURNIPS\""
+        },
+        "missionActive": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ],
+          "description": "has this mission in progress (also when ready to be handed in). E.g. \"MIS_LOBART_TURNIPS\""
+        },
+        "missionReady": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ],
+          "description": "has done everything and can hand it in. E.g. \"MIS_LOBART_TURNIPS\""
+        },
+        "missionDone": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ],
+          "description": "has finished this mission. E.g. \"MIS_LOBART_TURNIPS\""
+        },
+        "missionAvailable": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ],
+          "description": "can take this mission now: for the first time, or again when it repeats. E.g. \"MIS_LOBART_TURNIPS\""
+        },
+        "fact": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ],
+          "description": "all these facts have happened (action 'remember'). E.g. \"FACT_KNOWS_PASSWORD\""
+        },
+        "noFact": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ],
+          "description": "none of these facts has happened. E.g. \"FACT_INSULTED_SMITH\""
+        },
+        "counter": {
+          "anyOf": [
+            {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "min": {
+                      "type": "integer"
+                    },
+                    "max": {
+                      "type": "integer"
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "type": "object",
+              "additionalProperties": {
+                "anyOf": [
+                  {
+                    "type": "integer"
+                  },
+                  {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                      "min": {
+                        "type": "integer"
+                      },
+                      "max": {
+                        "type": "integer"
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          ],
+          "description": "the counter (action 'count') has this value. E.g. { \"FACT_BEERS_FOR_VINO\": 3 }"
+        },
+        "cooldown": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "fact": {
+              "type": "string"
+            },
+            "minutes": {
+              "type": "number"
+            }
+          },
+          "description": "this many real minutes have passed since the fact changed (or it never happened). E.g. { \"fact\": \"FACT_PRESENT\", \"minutes\": 60 }"
+        },
+        "dialogue": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ],
+          "description": "has held all these dialogues. E.g. \"DIA_MIRKA_HELP\""
+        },
+        "noDialogue": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ],
+          "description": "has held none of these dialogues. E.g. \"DIA_MIRKA_HELP\""
+        },
+        "dialogueCount": {
+          "anyOf": [
+            {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "min": {
+                      "type": "integer"
+                    },
+                    "max": {
+                      "type": "integer"
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "type": "object",
+              "additionalProperties": {
+                "anyOf": [
+                  {
+                    "type": "integer"
+                  },
+                  {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                      "min": {
+                        "type": "integer"
+                      },
+                      "max": {
+                        "type": "integer"
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          ],
+          "description": "has held this dialogue so many times. E.g. { \"DIA_MIRKA_BANDAGE\": 3 }"
+        },
+        "stats": {
+          "anyOf": [
+            {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "min": {
+                      "type": "integer"
+                    },
+                    "max": {
+                      "type": "integer"
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "type": "object",
+              "additionalProperties": {
+                "anyOf": [
+                  {
+                    "type": "integer"
+                  },
+                  {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                      "min": {
+                        "type": "integer"
+                      },
+                      "max": {
+                        "type": "integer"
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          ],
+          "description": "attributes: maxHealth, maxMana, strength, dexterity, oneHanded, twoHanded, bow, crossbow, magicLevel. E.g. { \"strength\": 30 }"
+        },
+        "health": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "min": {
+                  "type": "integer"
+                },
+                "max": {
+                  "type": "integer"
+                }
+              }
+            }
+          ],
+          "description": "health in percent. E.g. { \"max\": 50 }"
+        },
+        "armed": {
+          "type": "boolean",
+          "description": "holds a weapon in the hand. E.g. false"
+        },
+        "recipe": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ],
+          "description": "knows these recipes (crafting.json). E.g. \"RECIPE_DAGGER\""
+        },
+        "bonus": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ],
+          "description": "one of these bonuses works on the player (items.json). E.g. \"BONUS_DRUNK\""
+        },
+        "playHours": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "min": {
+                  "type": "integer"
+                },
+                "max": {
+                  "type": "integer"
+                }
+              }
+            }
+          ],
+          "description": "has spent so many hours on the server. E.g. 5"
+        },
+        "level": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "min": {
+                  "type": "integer"
+                },
+                "max": {
+                  "type": "integer"
+                }
+              }
+            }
+          ],
+          "description": "the level of the player. E.g. 3"
+        },
+        "points": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "min": {
+                  "type": "integer"
+                },
+                "max": {
+                  "type": "integer"
+                }
+              }
+            }
+          ],
+          "description": "learning points not used yet. E.g. 5"
+        },
+        "fine": {
+          "anyOf": [
+            {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "min": {
+                      "type": "integer"
+                    },
+                    "max": {
+                      "type": "integer"
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "type": "object",
+              "additionalProperties": {
+                "anyOf": [
+                  {
+                    "type": "integer"
+                  },
+                  {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                      "min": {
+                        "type": "integer"
+                      },
+                      "max": {
+                        "type": "integer"
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          ],
+          "description": "gold owed for crimes; a number alone: in the community of the speaker. E.g. 1"
+        },
+        "wage": {
+          "anyOf": [
+            {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "min": {
+                      "type": "integer"
+                    },
+                    "max": {
+                      "type": "integer"
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "type": "object",
+              "additionalProperties": {
+                "anyOf": [
+                  {
+                    "type": "integer"
+                  },
+                  {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                      "min": {
+                        "type": "integer"
+                      },
+                      "max": {
+                        "type": "integer"
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          ],
+          "description": "gold earned with work and not paid yet; a number alone: in the community of the speaker. E.g. 1"
+        },
+        "ill": {
+          "type": "boolean",
+          "description": "has a wound or a fever. E.g. true"
+        },
+        "rents": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ],
+          "description": "rents one of these rooms now (life.json, rooms). E.g. \"ROOM_LOBART_BARN\""
+        },
+        "horse": {
+          "type": "boolean",
+          "description": "has a horse of their own. E.g. false"
+        },
+        "onPatrol": {
+          "type": "boolean",
+          "description": "is on a round of the guard now (the action 'patrol'). E.g. false"
+        },
+        "pocket": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "min": {
+                  "type": "integer"
+                },
+                "max": {
+                  "type": "integer"
+                }
+              }
+            }
+          ],
+          "description": "the speaker has something to steal, and the chance in percent is within this range (life.json, pockets). E.g. { \"min\": 60 }"
+        },
+        "hours": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "the hour in the game is within this range (it may pass midnight). E.g. [\"20:00\", \"06:00\"]"
+        },
+        "uses": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ],
+          "description": "the speaker now uses, following the routine, one of these: an object, an item or a pose. E.g. [\"STOVE\", \"ITMI_RAKE\"]"
+        },
+        "area": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ],
+          "description": "the player stands in one of these areas (areas.json). E.g. \"AREA_LOBART_FIELD_01\""
+        },
+        "beasts": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ],
+          "description": "beasts of one of these visits have come and are still alive (areas.json, beasts). E.g. \"VISIT_LOBART_WOLVES\""
+        },
+        "bounty": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ],
+          "description": "has killed beasts of one of these visits and has not been paid for them yet. E.g. \"VISIT_LOBART_WOLVES\""
+        },
+        "chance": {
+          "type": "number",
+          "description": "chance from 0 to 1; drawn every time it is shown. E.g. 0.3"
+        },
+        "any": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/when"
+          },
+          "description": "one set of requirements from the list is enough. E.g. [{ \"gold\": 100 }, { \"guild\": \"GIL_MIL\" }]"
+        },
+        "not": {
+          "$ref": "#/$defs/when",
+          "description": "this set of requirements is not met. E.g. { \"guild\": \"GIL_BDT\" }"
+        }
+      }
+    },
+    "do": {
+      "anyOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "give": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                {
+                  "type": "object",
+                  "additionalProperties": {
+                    "type": "integer"
+                  }
+                }
+              ],
+              "description": "gives items to the player. E.g. { \"ITFO_BEER\": 1 }"
+            },
+            "take": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                {
+                  "type": "object",
+                  "additionalProperties": {
+                    "type": "integer"
+                  }
+                }
+              ],
+              "description": "takes items; the line is greyed out when the player does not have them. E.g. { \"ITPL_BEET\": 5 }"
+            },
+            "gold": {
+              "type": "integer",
+              "description": "gives gold, and a negative number takes it. E.g. -20"
+            },
+            "affinity": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "object",
+                  "additionalProperties": {
+                    "type": "integer"
+                  }
+                }
+              ],
+              "description": "changes the affinity of the speaker (a number) or of other characters. E.g. { \"bau_951_hilda\": 10 }"
+            },
+            "reputation": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "object",
+                  "additionalProperties": {
+                    "type": "integer"
+                  }
+                }
+              ],
+              "description": "changes the reputation in the speaker's group (a number) or in others. E.g. { \"FAC_KHORINIS\": -5 }"
+            },
+            "guild": {
+              "type": "string",
+              "description": "takes the player into a guild (settings.json). E.g. \"GIL_MIL\""
+            },
+            "attack": {
+              "type": "boolean",
+              "description": "the speaker ends the conversation and attacks together with the group. E.g. true"
+            },
+            "startMission": {
+              "type": "string",
+              "description": "starts a mission. E.g. \"MIS_LOBART_TURNIPS\""
+            },
+            "finishMission": {
+              "type": "string",
+              "description": "hands a mission in: takes what is needed and gives the reward. E.g. \"MIS_LOBART_TURNIPS\""
+            },
+            "abandonMission": {
+              "type": "string",
+              "description": "breaks a mission off without a penalty. E.g. \"MIS_LOBART_TURNIPS\""
+            },
+            "remember": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              ],
+              "description": "remembers a fact about the player (for good, in the database). E.g. \"FACT_KNOWS_PASSWORD\""
+            },
+            "forget": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              ],
+              "description": "forgets a fact or a counter. E.g. \"FACT_KNOWS_PASSWORD\""
+            },
+            "forgetDialogue": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              ],
+              "description": "as if the dialogue had never been held: a single one can be held again. E.g. \"DIA_MIRKA_BANDAGE\""
+            },
+            "count": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "object",
+                  "additionalProperties": {
+                    "type": "integer"
+                  }
+                }
+              ],
+              "description": "changes a counter by this much. E.g. { \"FACT_BEERS_FOR_VINO\": 1 }"
+            },
+            "heal": {
+              "type": "integer",
+              "description": "heals this percentage of health. E.g. 100"
+            },
+            "raise": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "object",
+                  "additionalProperties": {
+                    "type": "integer"
+                  }
+                }
+              ],
+              "description": "changes attributes for good (names as in the requirement 'stats'). E.g. { \"strength\": 2 }"
+            },
+            "learn": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              ],
+              "description": "teaches recipes (crafting.json). E.g. \"RECIPE_DAGGER\""
+            },
+            "effects": {
+              "type": "array",
+              "items": {
+                "type": "object"
+              },
+              "description": "any effects from items.json: bonus, mana, sound, visual (docs/items.md). E.g. [{ \"type\": \"bonus\", \"bonus\": \"BONUS_SPRINT\" }]"
+            },
+            "teleport": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "x": {
+                  "type": "number"
+                },
+                "y": {
+                  "type": "number"
+                },
+                "z": {
+                  "type": "number"
+                },
+                "angle": {
+                  "type": "number"
+                }
+              },
+              "description": "ends the conversation and moves the player. E.g. { \"x\": 12750, \"y\": 1800, \"z\": -16600, \"angle\": 180 }"
+            },
+            "market": {
+              "type": "string",
+              "description": "opens the market with this id (markets.json). E.g. \"MARKET_HILDA\""
+            },
+            "end": {
+              "type": "boolean",
+              "description": "ends the conversation after the answer. E.g. true"
+            },
+            "notice": {
+              "type": "string",
+              "description": "a short message on the player's screen. E.g. \"The door is open now.\""
+            },
+            "shout": {
+              "type": "string",
+              "description": "words above the speaker's head, heard by everybody nearby. E.g. \"Guards!\""
+            },
+            "npcAnimation": {
+              "type": "string",
+              "description": "the speaker plays an animation. E.g. \"T_YES\""
+            },
+            "playerAnimation": {
+              "type": "string",
+              "description": "the player plays an animation. E.g. \"T_GREETNOV\""
+            },
+            "experience": {
+              "type": "integer",
+              "description": "gives experience. E.g. 50"
+            },
+            "points": {
+              "type": "integer",
+              "description": "gives learning points, and a negative number takes them; without enough points the line is not shown. E.g. -5"
+            },
+            "payWage": {
+              "type": "boolean",
+              "description": "pays the player for the work done for the community of the speaker. E.g. true"
+            },
+            "payBounty": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              ],
+              "description": "pays the player for the killed beasts of these visits (areas.json, beasts); without them the line is not shown. E.g. \"VISIT_LOBART_WOLVES\""
+            },
+            "payFine": {
+              "type": "boolean",
+              "description": "the player pays the fine in the community of the speaker; without enough gold the line is not shown. E.g. true"
+            },
+            "jail": {
+              "type": "boolean",
+              "description": "takes the player to the cell for all fines. E.g. true"
+            },
+            "cure": {
+              "type": "boolean",
+              "description": "heals wounds and fever. E.g. true"
+            },
+            "rent": {
+              "type": "string",
+              "description": "rents this room (life.json, rooms); the price is a separate action 'gold'. E.g. \"ROOM_LOBART_BARN\""
+            },
+            "horse": {
+              "type": "string",
+              "description": "gives the player this horse (a character from npcs/); it waits in the stable. E.g. \"npc:horse\""
+            },
+            "patrol": {
+              "type": "string",
+              "description": "starts this round of a guard (life.json, patrols); not shown to somebody already on one. E.g. \"PATROL_HARBOUR\""
+            },
+            "pickpocket": {
+              "type": "boolean",
+              "description": "the player tries to steal from the pocket of the speaker (life.json, pockets); a failure ends the conversation with a fine. E.g. true"
+            }
+          }
+        },
+        {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "give": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  {
+                    "type": "object",
+                    "additionalProperties": {
+                      "type": "integer"
+                    }
+                  }
+                ],
+                "description": "gives items to the player. E.g. { \"ITFO_BEER\": 1 }"
+              },
+              "take": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  {
+                    "type": "object",
+                    "additionalProperties": {
+                      "type": "integer"
+                    }
+                  }
+                ],
+                "description": "takes items; the line is greyed out when the player does not have them. E.g. { \"ITPL_BEET\": 5 }"
+              },
+              "gold": {
+                "type": "integer",
+                "description": "gives gold, and a negative number takes it. E.g. -20"
+              },
+              "affinity": {
+                "anyOf": [
+                  {
+                    "type": "integer"
+                  },
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "object",
+                    "additionalProperties": {
+                      "type": "integer"
+                    }
+                  }
+                ],
+                "description": "changes the affinity of the speaker (a number) or of other characters. E.g. { \"bau_951_hilda\": 10 }"
+              },
+              "reputation": {
+                "anyOf": [
+                  {
+                    "type": "integer"
+                  },
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "object",
+                    "additionalProperties": {
+                      "type": "integer"
+                    }
+                  }
+                ],
+                "description": "changes the reputation in the speaker's group (a number) or in others. E.g. { \"FAC_KHORINIS\": -5 }"
+              },
+              "guild": {
+                "type": "string",
+                "description": "takes the player into a guild (settings.json). E.g. \"GIL_MIL\""
+              },
+              "attack": {
+                "type": "boolean",
+                "description": "the speaker ends the conversation and attacks together with the group. E.g. true"
+              },
+              "startMission": {
+                "type": "string",
+                "description": "starts a mission. E.g. \"MIS_LOBART_TURNIPS\""
+              },
+              "finishMission": {
+                "type": "string",
+                "description": "hands a mission in: takes what is needed and gives the reward. E.g. \"MIS_LOBART_TURNIPS\""
+              },
+              "abandonMission": {
+                "type": "string",
+                "description": "breaks a mission off without a penalty. E.g. \"MIS_LOBART_TURNIPS\""
+              },
+              "remember": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  }
+                ],
+                "description": "remembers a fact about the player (for good, in the database). E.g. \"FACT_KNOWS_PASSWORD\""
+              },
+              "forget": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  }
+                ],
+                "description": "forgets a fact or a counter. E.g. \"FACT_KNOWS_PASSWORD\""
+              },
+              "forgetDialogue": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  }
+                ],
+                "description": "as if the dialogue had never been held: a single one can be held again. E.g. \"DIA_MIRKA_BANDAGE\""
+              },
+              "count": {
+                "anyOf": [
+                  {
+                    "type": "integer"
+                  },
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "object",
+                    "additionalProperties": {
+                      "type": "integer"
+                    }
+                  }
+                ],
+                "description": "changes a counter by this much. E.g. { \"FACT_BEERS_FOR_VINO\": 1 }"
+              },
+              "heal": {
+                "type": "integer",
+                "description": "heals this percentage of health. E.g. 100"
+              },
+              "raise": {
+                "anyOf": [
+                  {
+                    "type": "integer"
+                  },
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "object",
+                    "additionalProperties": {
+                      "type": "integer"
+                    }
+                  }
+                ],
+                "description": "changes attributes for good (names as in the requirement 'stats'). E.g. { \"strength\": 2 }"
+              },
+              "learn": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  }
+                ],
+                "description": "teaches recipes (crafting.json). E.g. \"RECIPE_DAGGER\""
+              },
+              "effects": {
+                "type": "array",
+                "items": {
+                  "type": "object"
+                },
+                "description": "any effects from items.json: bonus, mana, sound, visual (docs/items.md). E.g. [{ \"type\": \"bonus\", \"bonus\": \"BONUS_SPRINT\" }]"
+              },
+              "teleport": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "x": {
+                    "type": "number"
+                  },
+                  "y": {
+                    "type": "number"
+                  },
+                  "z": {
+                    "type": "number"
+                  },
+                  "angle": {
+                    "type": "number"
+                  }
+                },
+                "description": "ends the conversation and moves the player. E.g. { \"x\": 12750, \"y\": 1800, \"z\": -16600, \"angle\": 180 }"
+              },
+              "market": {
+                "type": "string",
+                "description": "opens the market with this id (markets.json). E.g. \"MARKET_HILDA\""
+              },
+              "end": {
+                "type": "boolean",
+                "description": "ends the conversation after the answer. E.g. true"
+              },
+              "notice": {
+                "type": "string",
+                "description": "a short message on the player's screen. E.g. \"The door is open now.\""
+              },
+              "shout": {
+                "type": "string",
+                "description": "words above the speaker's head, heard by everybody nearby. E.g. \"Guards!\""
+              },
+              "npcAnimation": {
+                "type": "string",
+                "description": "the speaker plays an animation. E.g. \"T_YES\""
+              },
+              "playerAnimation": {
+                "type": "string",
+                "description": "the player plays an animation. E.g. \"T_GREETNOV\""
+              },
+              "experience": {
+                "type": "integer",
+                "description": "gives experience. E.g. 50"
+              },
+              "points": {
+                "type": "integer",
+                "description": "gives learning points, and a negative number takes them; without enough points the line is not shown. E.g. -5"
+              },
+              "payWage": {
+                "type": "boolean",
+                "description": "pays the player for the work done for the community of the speaker. E.g. true"
+              },
+              "payBounty": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  }
+                ],
+                "description": "pays the player for the killed beasts of these visits (areas.json, beasts); without them the line is not shown. E.g. \"VISIT_LOBART_WOLVES\""
+              },
+              "payFine": {
+                "type": "boolean",
+                "description": "the player pays the fine in the community of the speaker; without enough gold the line is not shown. E.g. true"
+              },
+              "jail": {
+                "type": "boolean",
+                "description": "takes the player to the cell for all fines. E.g. true"
+              },
+              "cure": {
+                "type": "boolean",
+                "description": "heals wounds and fever. E.g. true"
+              },
+              "rent": {
+                "type": "string",
+                "description": "rents this room (life.json, rooms); the price is a separate action 'gold'. E.g. \"ROOM_LOBART_BARN\""
+              },
+              "horse": {
+                "type": "string",
+                "description": "gives the player this horse (a character from npcs/); it waits in the stable. E.g. \"npc:horse\""
+              },
+              "patrol": {
+                "type": "string",
+                "description": "starts this round of a guard (life.json, patrols); not shown to somebody already on one. E.g. \"PATROL_HARBOUR\""
+              },
+              "pickpocket": {
+                "type": "boolean",
+                "description": "the player tries to steal from the pocket of the speaker (life.json, pockets); a failure ends the conversation with a fine. E.g. true"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "CharacterBehavior": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {}
+    },
+    "NpcLook": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "like": {
+          "type": "string"
+        },
+        "body": {
+          "type": "string"
+        },
+        "skin": {
+          "type": "integer"
+        },
+        "head": {
+          "type": "string"
+        },
+        "face": {
+          "type": "integer"
+        },
+        "walk": {
+          "type": "string"
+        },
+        "fatness": {
+          "type": "number"
+        }
+      }
+    },
+    "NpcTask": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "from": {
+          "type": "string",
+          "default": "00:00"
+        },
+        "to": {
+          "type": "string",
+          "default": "24:00"
+        },
+        "do": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/DayStep"
+          }
+        },
+        "x": {
+          "type": "number"
+        },
+        "y": {
+          "type": "number"
+        },
+        "z": {
+          "type": "number"
+        },
+        "angle": {
+          "type": "number"
+        }
+      }
+    },
+    "DayStep": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {}
+    }
+  }
+}

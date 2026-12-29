@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NPC tree editor</title>
+  <link rel="stylesheet" href="BT-EDITOR.CSS">
+  <script src="TEXTS.JS"></script>
+  <script src="TRANSLATE.JS"></script>
+  <script defer src="CSHARP-CEF.JS"></script>
+  <script defer src="BT-LABELS.JS"></script>
+  <script defer src="BT-FLOW.JS"></script>
+  <script defer src="BT-PLACING.JS"></script>
+  <script defer src="BT-MOBS.JS"></script>
+  <script defer src="BT-BUILD.JS"></script>
+  <script defer src="BT-EDITOR.JS"></script>
+</head>
+<body class="hidden-ui">
+  <div id="app">
+    <!-- The whole screen: the game is seen here. The mouse moves the camera, a click chooses an NPC. -->
+    <div id="scene"></div>
+
+    <header id="topbar">
+      <span class="app">Gothic Roleplay</span>
+      <button id="left-open" class="on" title="Show or hide the list">Explorer</button>
+      <button id="follow" class="hidden"></button>
+      <span class="spacer"></span>
+      <button id="close" title="Close the editor (F4)">Close <kbd>F4</kbd></button>
+    </header>
+
+    <aside id="left" class="dock">
+      <div class="caption">Explorer <button id="left-toggle" class="quiet icon" title="Hide the panel"><svg class="ico" viewBox="0 0 16 16"><path d="M4 4l8 8M12 4l-8 8"/></svg></button></div>
+      <div class="dock-head">
+        <div class="tabs">
+          <button class="tab active" data-tab="npc">Characters</button>
+          <button class="tab" data-tab="mobs">Mobs</button>
+          <button class="tab" data-tab="build">World</button>
+          <button class="tab" data-tab="trees">Trees</button>
+          <button class="tab" data-tab="world">Help</button>
+        </div>
+      </div>
+
+      <section class="tab-page" data-page="npc">
+        <input id="npc-filter" type="search" placeholder="Filter">
+        <div class="columns"><span></span><span>Name</span><span>Profession, activity</span><span>Dist.</span></div>
+        <div id="npc-list" class="list"></div>
+        <div class="foot">
+          <button id="spawn-open">Add a character…</button>
+          <div id="spawn-box" class="hidden">
+            <select id="spawn-who"></select>
+            <label class="check"><input type="checkbox" id="spawn-blank"> start with an empty tree</label>
+            <div class="line">
+              <button id="spawn" class="primary">Place in the middle of the view</button>
+              <button id="spawn-cancel" class="quiet">Cancel</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="tab-page hidden" data-page="mobs">
+        <div class="line"><strong id="mob-form-title" class="grow">New mobs</strong><button id="mob-new" class="hidden" data-mob-mode="edit">New group</button></div>
+        <div class="fields">
+          <label class="wide"><span>Kind</span><select id="mob-who"></select></label>
+          <label class="wide"><span>Fight scheme</span><select id="mob-scheme"></select></label>
+          <p id="mob-about" class="wide muted"></p>
+          <label><span>How many</span><input id="mob-count" type="number" min="1" max="12"></label>
+          <label><span>Distance from the middle (cm)</span><input id="mob-spread" type="number" min="0" max="3000" step="50"></label>
+          <label><span>Returns after (min)</span><input id="mob-respawnMinutes" type="number" min="0.1" max="10080" step="any"></label>
+          <label><span>Own name</span><input id="mob-name" maxlength="40"></label>
+          <label><span>Health</span><input id="mob-health" type="number" min="0" max="100000"></label>
+          <label><span>Strength</span><input id="mob-strength" type="number" min="0" max="1000"></label>
+        </div>
+        <div class="line wrap" data-mob-mode="new">
+          <button id="mob-point" class="primary">Place by clicking on the ground</button>
+          <button id="mob-middle">Middle of the view</button>
+        </div>
+        <div class="line wrap hidden" data-mob-mode="edit">
+          <button id="mob-save" class="primary">Save</button>
+          <button id="mob-carry" class="preview-only" title="Also saves the other fields">Move with the mouse</button>
+          <button id="mob-move" title="Also saves the other fields">Move to the middle of the view</button>
+          <button id="mob-raise">Bring back the dead now</button>
+          <button id="mob-remove" class="danger">Remove</button>
+        </div>
+        <input id="mob-filter" type="search" placeholder="Filter">
+        <p id="mob-none" class="muted">There are no mobs yet. Choose a kind and click on the ground.</p>
+        <div id="mob-list" class="list"></div>
+      </section>
+
+      <section class="tab-page hidden" data-page="build">
+        <strong id="build-title" class="name">Choose an object</strong>
+        <div class="fields four">
+          <label><span>Turn</span><input id="build-yaw" type="number" min="-360" max="360" step="any"></label>
+          <label><span>Tilt forward</span><input id="build-pitch" type="number" min="-360" max="360" step="5"></label>
+          <label><span>Tilt aside</span><input id="build-roll" type="number" min="-360" max="360" step="5"></label>
+          <label><span>Scale</span><input id="build-scale" type="number" min="0.1" max="10" step="0.1"></label>
+        </div>
+        <label class="check"><input type="checkbox" id="build-isSolid" checked> nobody walks through it</label>
+        <div class="line wrap hidden" data-build-mode="edit">
+          <button id="build-move">Move with the mouse</button>
+          <button id="build-copy">Place another one</button>
+          <button id="build-remove" class="danger" title="Del">Remove</button>
+          <button id="build-done" class="quiet" title="Esc">Done</button>
+        </div>
+        <div class="switch"><button data-build-part="catalog" class="on">Catalogue</button><button id="build-placed-tab" data-build-part="placed">Placed</button></div>
+        <div id="build-catalog" class="part">
+          <div class="switch"><button data-build-kind="Thing" class="on">Objects</button><button data-build-kind="Mob">For using</button><button data-build-kind="Effect">Effects</button></div>
+          <div class="line"><input id="build-search" type="search" placeholder="Filter"><select id="build-group"></select></div>
+          <div id="build-grid"></div>
+          <span id="build-found" class="muted"></span>
+        </div>
+        <div id="build-placed" class="part hidden">
+          <input id="build-filter" type="search" placeholder="Filter">
+          <p id="build-none" class="muted">Nothing has been placed yet. Choose an object from the catalogue and click in the world.</p>
+          <div id="build-list" class="list"></div>
+        </div>
+      </section>
+
+      <section class="tab-page hidden" data-page="trees">
+        <input id="tree-filter" type="search" placeholder="Filter">
+        <div id="tree-list" class="list"></div>
+        <div class="foot"><button id="tree-new">New tree</button></div>
+      </section>
+
+      <section class="tab-page hidden" data-page="world">
+        <div class="scroll">
+          <h3>Time of day</h3>
+          <div class="line wrap" id="times"></div>
+          <h3>Camera</h3>
+          <dl class="keys">
+            <dt>W S A D</dt><dd>flight</dd>
+            <dt>E / Q</dt><dd>up / down</dd>
+            <dt>Shift</dt><dd>faster</dd>
+            <dt>Dragging</dt><dd>turn</dd>
+            <dt>Wheel</dt><dd>closer / further</dd>
+            <dt>Click a character</dt><dd>its diagram</dd>
+          </dl>
+          <h3>Placing</h3>
+          <dl class="keys">
+            <dt>Click</dt><dd>places it where the preview stands</dd>
+            <dt>Hold and drag</dt><dd>turns it before placing</dd>
+            <dt>Wheel</dt><dd>turns by 15 degrees, with Shift by 1</dd>
+            <dt>Dragging the ring</dt><dd>turns what already stands</dd>
+            <dt>Page Up / Down</dt><dd>higher / lower, with Shift finely</dd>
+            <dt>Right button</dt><dd>turns the camera while placing</dd>
+            <dt>Ctrl + wheel</dt><dd>closer / further while placing</dd>
+            <dt>Esc</dt><dd>ends placing</dd>
+          </dl>
+          <h3>Diagram</h3>
+          <dl class="keys">
+            <dt>Tab</dt><dd>overview / editing nodes</dd>
+            <dt>A</dt><dd>show what it does now</dd>
+            <dt>Right button</dt><dd>add a node</dd>
+            <dt>Wheel</dt><dd>zoom</dd>
+            <dt>From an output</dt><dd>drag onto a node to link</dd>
+            <dt>From an input</dt><dd>drag to unlink</dd>
+            <dt>Shift + dragging</dt><dd>moves with the children</dd>
+            <dt>Ctrl + dragging</dt><dd>selects with a frame</dd>
+            <dt>Del</dt><dd>removes</dd>
+            <dt>Ctrl + C / V / D</dt><dd>copy / paste / duplicate</dd>
+            <dt>Ctrl + Z / Y</dt><dd>undo / redo</dd>
+            <dt>Ctrl + Enter</dt><dd>apply to the character</dd>
+            <dt>Ctrl + S</dt><dd>save the tree</dd>
+            <dt>F / L</dt><dd>show everything / arrange</dd>
+          </dl>
+          <p class="muted">The order of children is the order from top to bottom (numbers at the nodes).</p>
+        </div>
+      </section>
+    </aside>
+
+    <footer id="status">
+      <span id="hint"></span>
+      <span class="spacer"></span>
+      <span id="st-nodes"></span>
+      <span id="st-zoom"></span>
+      <span id="st-npcs"></span>
+      <span id="game-time"></span>
+    </footer>
+    <div id="tip" class="hidden"></div>
+
+    <aside id="right" class="dock hidden">
+      <div id="grip" title="Drag to change the width"></div>
+      <header id="doc-head">
+        <span id="doc-dot" class="dot"></span>
+        <div id="doc-title">
+          <div><span id="doc-name"></span><span id="doc-dirty" class="hidden">changes not applied</span></div>
+          <div id="doc-sub" class="muted"></div>
+        </div>
+        <button id="doc-back" class="hidden"></button>
+        <button id="full" class="quiet" title="Diagram on the whole screen">Maximise</button>
+        <button id="doc-close" class="quiet icon" title="Close the diagram (Esc)"><svg class="ico" viewBox="0 0 16 16"><path d="M4 4l8 8M12 4l-8 8"/></svg></button>
+      </header>
+      <div id="now"><span id="live-dot" class="dot"></span><span id="live-path"></span></div>
+      <div class="tabs">
+        <button class="tab active" data-tab="schema">Diagram</button>
+        <button class="tab" data-tab="person">NPC properties</button>
+        <button class="tab" data-tab="board">Blackboard</button>
+      </div>
+
+      <section class="tab-page flush" data-page="schema">
+        <div id="toolbar">
+          <div class="switch"><button id="mode-read" title="Conditions and activities with unfolded branches (Tab)">Overview</button><button id="mode-edit" title="Single nodes: adding and linking (Tab)">Edit nodes</button></div>
+          <span class="sep"></span>
+          <button id="apply" class="primary" title="Ctrl+Enter">Apply</button>
+          <button id="save" title="Ctrl+S">Save as…</button>
+          <button id="check" title="The server builds the tree and shows errors, without changing the character">Check</button>
+          <span class="sep"></span>
+          <button id="add" class="edit-only" title="Right mouse button or space"><svg class="ico" viewBox="0 0 16 16"><path d="M8 3v10M3 8h10"/></svg>Node</button>
+          <button id="undo" class="icon" title="Undo (Ctrl+Z)"><svg class="ico" viewBox="0 0 16 16"><path d="M6 3L3 6l3 3M3 6h6a4 3.5 0 0 1 0 7H6"/></svg></button>
+          <button id="redo" class="icon" title="Redo (Ctrl+Y)"><svg class="ico" viewBox="0 0 16 16"><path d="M10 3l3 3-3 3M13 6H7a4 3.5 0 0 0 0 7h3"/></svg></button>
+          <span class="sep"></span>
+          <button id="layout" class="edit-only" title="Arrange the nodes (L)">Arrange</button>
+          <button id="frame" title="Show the whole tree (F)">Fit</button>
+          <button id="to-active" class="read-only" title="Show what the character does now (A)">Now</button>
+          <button id="fold" class="read-only" title="Fold or unfold further branches">Fold</button>
+          <span class="spacer"></span>
+          <span id="legend" class="read-only muted"><i class="mark yes"></i>met <i class="mark no"></i>not met</span>
+        </div>
+        <div id="canvas">
+          <div id="world">
+            <svg id="wires"></svg>
+            <div id="nodes"></div>
+          </div>
+          <div id="marquee" class="hidden"></div>
+          <div id="stale" class="banner hidden">The tree of this character changed on the server. <button id="reload-doc">Load again</button></div>
+        </div>
+        <div id="inspector" class="hidden"></div>
+      </section>
+
+      <section class="tab-page hidden" data-page="person"><div id="npc-card" class="scroll"></div></section>
+
+      <section class="tab-page hidden" data-page="board">
+        <p class="muted">What the character knows now. Click a row to change the value; an empty value removes the entry.</p>
+        <div class="line">
+          <input id="bb-key" placeholder="name">
+          <input id="bb-value" placeholder="value">
+          <button id="bb-set">Set</button>
+        </div>
+        <div id="board" class="list"></div>
+      </section>
+    </aside>
+  </div>
+
+  <div id="palette" class="hidden">
+    <input id="palette-search" placeholder="Search a node or a tree" autocomplete="off">
+    <div id="palette-list"></div>
+  </div>
+  <div id="toasts"></div>
+  <div id="modal" class="hidden"><div class="modal-box"><div id="modal-text"></div><input id="modal-input" class="hidden"><div id="modal-buttons"></div></div></div>
+</body>
+</html>

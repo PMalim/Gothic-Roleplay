@@ -1,0 +1,110 @@
+.form { display: grid; gap: 16px; align-content: start; }
+.fields { display: grid; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); gap: 16px; align-items: start; }
+.field { display: grid; grid-template-columns: minmax(0, 1fr); gap: 6px; min-width: 0; }
+.field.wide { grid-column: 1 / -1; }
+.field > .label { display: flex; align-items: center; gap: 6px; min-height: 20px; }
+.field > .label button { margin-left: auto; }
+.hint { color: var(--muted); font-size: 12px; line-height: 16px; }
+
+/* Cards: a group of fields, one thing of a list, a variant of requirements. */
+.block { display: grid; gap: 12px; min-width: 0; padding: 16px; background: var(--card); border: 1px solid #0003; border-radius: var(--round-big); }
+.block .block { background: #ffffff08; border-color: var(--line); border-radius: var(--round); }
+.block > header { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; }
+.block > header + .hint { margin-top: -8px; }
+.rows { display: grid; gap: 8px; min-width: 0; }
+.pair { max-width: 44rem; display: grid; grid-template-columns: minmax(0, 1fr) minmax(5rem, 9rem) auto; align-items: center; gap: 8px; }
+.pair:has(.numbers) { grid-template-columns: minmax(0, 1fr) minmax(0, 16rem) auto; }
+.pair.text { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr) auto; }
+.pair .title { overflow: hidden; text-overflow: ellipsis; }
+.numbers { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.numbers input { flex: 1 1 5rem; width: auto; min-width: 5rem; }
+
+/* Unfolding cards on lists. */
+details.block { padding: 0; gap: 0; }
+details.block > summary { display: flex; align-items: center; gap: 8px; min-height: 48px; padding: 6px 8px 6px 16px; cursor: pointer; list-style: none; border-radius: inherit; }
+details.block > summary:hover { background: #ffffff08; }
+details.block > summary .what { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+details.block > .inside { display: grid; gap: 12px; padding: 16px; border-top: 1px solid var(--line); }
+details.part > summary { display: flex; align-items: center; gap: 8px; min-height: 32px; cursor: pointer; list-style: none; }
+details.part > summary .what { min-width: 0; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+details.part > .inside { padding: 4px 0 4px 24px; }
+summary::-webkit-details-marker { display: none; }
+summary > .icon:first-child { transition: transform .1s; }
+details[open] > summary > .icon:first-child { transform: rotate(90deg); }
+
+/* A requirement or action: the type on the left, the value on the right, or below when there is no room. */
+.rule { position: relative; display: flex; flex-wrap: wrap; gap: 10px 16px; min-width: 0; padding: 10px 48px 10px 14px; background: #ffffff08; border: 1px solid var(--line); border-radius: var(--round); }
+.rule > .what { flex: 1 1 14rem; min-width: 0; max-width: 20rem; }
+.rule > .what .hint { margin-top: 4px; }
+.rule > .value { flex: 3 1 19rem; min-width: 0; }
+.rule > .tools { position: absolute; top: 10px; right: 8px; display: flex; }
+.rule:has(.step) { padding-right: 80px; }
+.rule:has(.step) > .what { flex: 1 1 11rem; max-width: 13rem; }
+.rule:has(.step) > .value { flex: 3 1 16rem; }
+
+.step { display: grid; gap: 6px; min-width: 0; }
+.step > .main { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; }
+.step > .main > :first-child { flex: 1 1 14rem; min-width: 0; }
+.step > .main > .plain, .step > .main > .amount { padding-top: 0; }
+.step .note { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; }
+.step .hint.error { color: var(--bad); }
+.seconds { flex: none; display: inline-flex; align-items: center; gap: 6px; }
+.seconds input { width: 5rem; }
+details.block > summary > .when { flex: none; font-variant-numeric: tabular-nums; }
+.inside .hour { width: 7rem; }
+.inside h4 { margin: 4px 0 0; }
+.row.end { align-items: end; }
+.row.end > .field { min-width: 5rem; }
+.rule .plain { padding-top: 6px; color: var(--muted); }
+
+.combo { display: flex; justify-content: flex-start; width: 100%; min-width: 0; text-align: left; }
+.combo .title { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.combo .id { flex: 1; min-width: 0; color: var(--muted); font-size: 12px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.combo .icon { flex: none; margin-left: auto; color: var(--muted); }
+.chips { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.chip { display: inline-flex; align-items: center; gap: 4px; max-width: 100%; min-height: 28px; padding: 0 2px 0 10px; background: var(--control); border: 1px solid var(--line); border-radius: 14px; }
+.chip > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.chip button { min-height: 22px; width: 22px; border-radius: 50%; }
+.segments { justify-self: start; display: inline-flex; padding: 2px; background: var(--control); border: 1px solid var(--line); border-radius: var(--round); }
+.segments button { min-height: 26px; background: none; border-color: transparent; }
+.segments button[aria-pressed=true] { background: #ffffff1f; border-color: var(--line); }
+
+.savebar { position: sticky; bottom: 0; z-index: 5; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 8px 0 -16px; padding: 12px 16px; background: #2c2c2cf5; border: 1px solid var(--stroke); border-radius: var(--round-big); box-shadow: 0 4px 12px #0005; }
+@media (max-width: 800px) {
+  .rule > .what { max-width: none; }
+}
+
+/* A card leading to a thing edited in another view. */
+.goto { display: flex; align-items: center; gap: 12px; min-width: 0; padding: 10px 16px; color: var(--text); text-decoration: none; background: var(--card); border: 1px solid #0003; border-radius: var(--round-big); }
+.goto:hover { background: var(--control-hover); }
+.goto .what { display: grid; flex: 1; gap: 2px; min-width: 0; }
+
+/* Long one-line descriptions are cut and do not stretch the page. */
+.form, .block, .rows, .field, .inside, details.part, .part > summary { min-width: 0; }
+.form, .block, .rows, details.block > .inside { grid-template-columns: minmax(0, 1fr); }
+details.part > summary .what { flex: 1 1 0; }
+
+/* In a narrow column the type and buttons wrap instead of being cut. */
+.rule > .what .combo { height: auto; min-height: 32px; }
+.rule > .what .combo .title { white-space: normal; text-align: left; }
+
+/* Badges of a dialogue: once, gives a mission. */
+.badge { flex: none; padding: 1px 7px; color: var(--muted); font-size: 11px; line-height: 16px; white-space: nowrap; border: 1px solid var(--line); border-radius: 9px; }
+.badge.strong { color: var(--accent); border-color: currentColor; }
+.list .person { padding: 14px 12px 4px; color: var(--second); font-size: 12px; font-weight: 600; }
+.list .marks { display: flex; flex-wrap: wrap; grid-column: 2 / -1; gap: 4px; margin-top: 3px; }
+.list .marks:empty { display: none; }
+.list .answer .name::before { content: "↳ "; color: var(--muted); }
+
+/* A value in one line: the thing and right next to it how many. */
+.thing { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; min-width: 0; }
+.thing > .combo { flex: 1 1 14rem; width: auto; max-width: 26rem; }
+.thing > .numbers { flex: 1 1 14rem; }
+.thing > input { flex: 1 1 12rem; width: auto; min-width: 0; }
+.amount { flex: none; display: inline-flex; align-items: center; gap: 8px; }
+.amount input { width: 6rem; }
+
+/* Behaviours: a header with order buttons, shared lines of a block and hours of a routine. */
+.behavior-head { display: flex; align-items: center; gap: 2px; padding-right: 8px; }
+.behavior-head > .head { flex: 1; min-width: 0; }
+.shared-lines { margin: 0; padding-left: 18px; color: var(--second); }

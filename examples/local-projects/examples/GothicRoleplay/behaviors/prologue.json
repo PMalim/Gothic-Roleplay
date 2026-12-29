@@ -1,0 +1,165 @@
+{
+  // The first scene of a new character (docs/prolog.md): an overturned coach, werewolves, paladins, and two questions.
+  "scene": {
+    "enabled": true,
+    "captain": "Sir Aldric",
+    "greeting": [
+      "Spokojnie. Już po nich. Nic ci nie jest?",
+      "Trzeci powóz w tym miesiącu. Z woźnicy nie ma co zbierać, a ty stoisz na własnych nogach. Innos ma dziś dobry humor.",
+      "Zanim ruszymy, muszę wiedzieć, kogo wiozę. Takie rozkazy."
+    ],
+    "askHome": "Skąd jesteś?",
+    "askCalling": "A kim ty właściwie jesteś? Czym się zajmujesz?",
+    "farewell": [
+      "Dobrze. Zabieraj, co twoje, i wsiadaj. Odstawimy cię na miejsce.",
+      "I nie włócz się po zmroku. Drugi raz możemy nie zdążyć."
+    ],
+    "clothes": { "item": "ITAR_PRISONER", "female": "ITAR_BAUBABE_L" }
+  },
+
+  // "Skąd jesteś?": where a character belongs at the start and the perks they keep.
+  "homes": {
+    "HOME_FARM": {
+      "name": "Farma Lobarta",
+      "player": "Z farmy Lobarta, pod miastem.",
+      "reply": "Od Lobarta? Znam. Uczciwy człowiek, choć skąpy. Podwieziemy cię pod sam płot.",
+      "guild": "GIL_BAU",
+      "reputation": { "FAC_LOBART": 20, "FAC_AKIL": 10 },
+      "perks": { "stamina": 20, "gatherCost": 0.7 }
+    },
+    "HOME_CITY": {
+      "name": "Khorinis",
+      "player": "Z miasta. Z Khorinis.",
+      "reply": "Mieszczuch, i to za murami po zmroku. Następnym razem zostań przy piwie u Corragona.",
+      "reputation": { "FAC_KHORINIS": 20 },
+      "perks": { "buyPrice": 0.9 },
+      "arrival": { "x": 7975, "y": 333, "z": -6612, "angle": 0 }
+    },
+    "HOME_MONASTERY": {
+      "name": "Klasztor Innosa",
+      "player": "Z klasztoru. Służę Innosowi.",
+      "reply": "Sługa Innosa. Niech będzie pochwalony. Bracia już pewnie wypatrują cię z mostu.",
+      "guild": "GIL_NOV",
+      "reputation": { "FAC_MONASTERY": 25, "FAC_KHORINIS": 5 },
+      "raise": { "MaxMana": 10 },
+      "perks": { "workCost": 0.85 },
+      "arrival": { "x": 45366, "y": 4858, "z": 17523, "angle": 53 }
+    },
+    "HOME_BIG_FARM": {
+      "name": "Farma Onara",
+      "player": "Z wielkiej farmy. Pracuję dla Onara.",
+      "reply": "Człowiek Onara... Buntownicy i wykidajła. Podwiozę cię, bo taki mam rozkaz, a nie dla waszych pięknych oczu.",
+      "guild": "GIL_SLD",
+      "reputation": { "FAC_ONAR": 25, "FAC_BENGAR": 10, "FAC_SEKOB": 10, "FAC_KHORINIS": -10 },
+      "raise": { "MaxHealth": 100 },
+      "perks": { "stamina": 10 },
+      "arrival": { "x": 71533, "y": 3213, "z": -11377, "angle": 91 }
+    },
+    "HOME_VALLEY": {
+      "name": "Górnicza Dolina",
+      "player": "Z Górniczej Doliny. Zza bariery.",
+      "reply": "Zza bariery. Kara padła razem z nią, co? Farma Bengara jest o parę kroków. Tam cię zostawię i miej ręce na widoku.",
+      "reputation": { "FAC_THIEVES": 15, "FAC_BENGAR": 10, "FAC_KHORINIS": -10 },
+      "raise": { "Strength": 5 },
+      "perks": { "workCost": 0.7 },
+      "arrival": { "x": 48275, "y": 2985, "z": -18232, "angle": 107 }
+    },
+    "HOME_MAINLAND": {
+      "name": "Kontynent",
+      "player": "Z kontynentu. Statek przybił niedawno.",
+      "reply": "Z kontynentu? To znaczy, że statki jeszcze pływają. Zawiozę cię do gospody Orlana, tam płacą za takie wieści.",
+      "reputation": { "FAC_TAVERN": 20 },
+      "perks": { "sellPrice": 1.25 },
+      "arrival": { "x": 39128, "y": 3857, "z": -3583, "angle": 338 }
+    }
+  },
+
+  // "Kim jesteś?": the items, skills and recipes a character starts with. "wear": put on at once.
+  "callings": {
+    "CALLING_FARMHAND": {
+      "name": "Parobek",
+      "player": "Pracuję w polu.",
+      "reply": "Widać po rękach. Dobrze, ktoś musi karmić tę wyspę.",
+      "items": [
+        { "item": "ITAR_BAU_L", "female": "ITAR_BAUBABE_M", "wear": true },
+        { "item": "ITMW_1H_BAU_AXE", "wear": true },
+        { "item": "ITMI_RAKE" },
+        { "item": "ITFO_BREAD", "amount": 3 },
+        { "item": "ITFO_APPLE", "amount": 5 },
+        { "item": "ITMI_GOLD", "amount": 20 }
+      ],
+      "raise": { "MaxHealth": 50, "Strength": 2 },
+      "recipes": ["RECIPE_STEW"]
+    },
+    "CALLING_SMITH": {
+      "name": "Czeladnik kowalski",
+      "player": "Uczę się kowalstwa.",
+      "reply": "Kowal zawsze się przyda. Mój miecz też widział lepsze dni.",
+      "items": [
+        { "item": "ITAR_SMITH", "female": "ITAR_VLKBABE_M", "wear": true },
+        { "item": "ITMW_1H_MACE_L_04", "wear": true },
+        { "item": "ITMISWORDRAW", "amount": 3 },
+        { "item": "ITFO_BREAD", "amount": 2 },
+        { "item": "ITMI_GOLD", "amount": 30 }
+      ],
+      "raise": { "Strength": 5 },
+      "recipes": ["RECIPE_HOT_STEEL", "RECIPE_DAGGER"]
+    },
+    "CALLING_HUNTER": {
+      "name": "Myśliwy",
+      "player": "Poluję. Żyję z lasu.",
+      "reply": "Z łukiem na wilkołaki? Odważnie. Albo głupio.",
+      "items": [
+        { "item": "ITAR_LEATHER_L", "female": "ITAR_VLKBABE_L", "wear": true },
+        { "item": "ITRW_BOW_L_01", "wear": true },
+        { "item": "ITRW_ARROW", "amount": 40 },
+        { "item": "ITMW_1H_VLK_DAGGER", "wear": true },
+        { "item": "ITFOMUTTONRAW", "amount": 3 },
+        { "item": "ITMI_GOLD", "amount": 10 }
+      ],
+      "raise": { "Dexterity": 5, "Bow": 10 },
+      "recipes": ["RECIPE_ARROWS", "RECIPE_FRIED_MEAT"]
+    },
+    "CALLING_HERBALIST": {
+      "name": "Zielarz",
+      "player": "Zbieram zioła i warzę mikstury.",
+      "reply": "Szkoda, że nie było cię z nami tydzień temu. Straciłem dobrego człowieka przez gorączkę.",
+      "items": [
+        { "item": "ITAR_VLK_L", "female": "ITAR_VLKBABE_H", "wear": true },
+        { "item": "ITMW_1H_VLK_MACE", "wear": true },
+        { "item": "ITPO_HEALTH_01", "amount": 3 },
+        { "item": "ITPL_HEALTH_HERB_01", "amount": 5 },
+        { "item": "ITPL_MANA_HERB_01", "amount": 3 },
+        { "item": "ITMI_GOLD", "amount": 15 }
+      ],
+      "raise": { "MaxMana": 10 },
+      "recipes": ["RECIPE_HEALING_01"]
+    },
+    "CALLING_SOLDIER": {
+      "name": "Dawny żołnierz",
+      "player": "Mam za sobą służbę w wojsku.",
+      "reply": "Zwolnienie czy dezercja? Nie odpowiadaj. Orkowie i tak nie pytają.",
+      "items": [
+        { "item": "ITAR_VLK_M", "female": "ITAR_VLKBABE_M", "wear": true },
+        { "item": "ITMW_SHORTSWORD2", "wear": true },
+        { "item": "ITPO_HEALTH_01", "amount": 1 },
+        { "item": "ITFO_BREAD", "amount": 2 },
+        { "item": "ITMI_GOLD", "amount": 15 }
+      ],
+      "raise": { "OneHanded": 10, "Strength": 3 }
+    },
+    "CALLING_VAGABOND": {
+      "name": "Włóczęga",
+      "player": "Nikim szczególnym. Radzę sobie, jak mogę.",
+      "reply": "Radzisz sobie. Znam takich. Kieszenie moich ludzi są puste, więc nawet nie próbuj.",
+      "items": [
+        { "item": "ITAR_PRISONER", "female": "ITAR_BAUBABE_L", "wear": true },
+        { "item": "ITMW_1H_VLK_DAGGER", "wear": true },
+        { "item": "ITKE_LOCKPICK", "amount": 5 },
+        { "item": "ITLSTORCH", "amount": 3 },
+        { "item": "ITMI_GOLD", "amount": 50 }
+      ],
+      "raise": { "Dexterity": 8 }
+    }
+  }
+}

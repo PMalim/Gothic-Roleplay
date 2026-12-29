@@ -1,0 +1,23 @@
+{
+  // Does not stand in the world. Summoned by the command /spawn werewolf.
+  "$schema": "../npc.schema.json",
+  "name": "Rozdzieracz",
+  "label": "Rozdzieracz",
+  "faction": "FAC_MONSTERS",
+  "beast": "LAB_WEREWOLF",
+  "placed": false,
+  "health": 180,
+  "strength": 30,
+  "skill": 0,
+  "fight": "Fists",
+  "attackRange": 210,
+  "sightRadius": 2200,
+  "behaviors": [
+    { "name": "odgryza się", "tree": "TREE_WEREWOLF_RETALIATE" },
+    { "name": "atakuje intruza", "tree": "TREE_WEREWOLF_DEFEND", "with": { "territory": 1200, "leash": 4500 } },
+    { "name": "pilnuje kuchni", "tree": "TREE_WEREWOLF_GUARD" }
+  ],
+  "day": [
+    { "from": "00:00", "to": "24:00", "x": 14340, "y": 1642, "z": -13430, "angle": 0 }
+  ]
+}

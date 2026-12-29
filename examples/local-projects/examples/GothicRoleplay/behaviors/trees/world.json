@@ -1,0 +1,142 @@
+{
+  // Trees of the residents of Khorinis. What they do at what hour is told by the routine in their sheet: it takes the place of the node "Routine".
+  // The server writes to the blackboard "activity" (what it uses), "asleep", "trains" (trains with a weapon), "post" (where it should be) and "post.ahead".
+  // Attitude to the player ("player.attitude"): friend / neutral / cold (from the guild), hostile (a grudge after an attack), attack (a brawl is on).
+  // "$talkLines" and other lines come from the profession in blocks.json, unless the character has its own.
+  "trees": {
+    "TREE_WORLD_DAY": { "type": "Routine", "chat": "$chat" },
+
+    // ---------- player ----------
+
+    "TREE_WORLD_DIALOGUE": {
+      // An open conversation window ("dialogue" = the player): the NPC stops its activity, faces the player and gestures.
+      "type": "Sequence", "abort": "Self",
+      "children": [
+        { "type": "Compare", "key": "dialogue", "op": "exists" },
+        { "type": "Face", "target": "dialogue" },
+        { "type": "Succeeder", "child": { "type": "Cooldown", "seconds": 7, "child": {
+          "type": "Gesture", "anim": ["T_DIALOGGESTURE_01", "T_DIALOGGESTURE_05", "T_DIALOGGESTURE_09", "T_DIALOGGESTURE_11"], "seconds": 3 } } },
+        { "type": "Wait", "seconds": 1 }
+      ]
+    },
+
+    "TREE_WORLD_RESCUE": {
+      // An unconscious player it likes lies nearby (settings.json, "rescue"): it runs there, kneels and heals. The player gets up when the child of "Rescue" is done.
+      "type": "Sequence",
+      "children": [
+        { "type": "Rescue", "child": { "type": "Sequence", "children": [
+          { "type": "Say", "about": "patient", "lines": ["{player}! Trzymaj się!", "Już biegnę, {player}!", "Na Innosa, {player}! Zaraz ci pomogę."], "seconds": 4 },
+          { "type": "MoveTo", "target": "patient.place", "distance": 120, "timeout": 40 },
+          { "type": "Face", "target": "patient.place" },
+          { "type": "Gesture", "anim": "T_PLUNDER", "seconds": 3 }
+        ] } },
+        { "type": "Say", "about": "patient", "lines": ["Już dobrze. Wstawaj powoli.", "Dobrze, że ktoś był w pobliżu.", "Uważaj na siebie, {player}."], "seconds": 4 },
+        { "type": "Wait", "seconds": 3 }
+      ]
+    },
+
+    "TREE_WORLD_GREET": {
+      // Greets with a gesture a player it likes, once in a while (settings.json, "greetings"). Whoever sits or lies only speaks and does not stop.
+      "type": "Selector",
+      "children": [
+        { "type": "Greeting", "child": { "type": "Sequence", "children": [
+          { "type": "Face", "target": "greeted" },
+          { "type": "Say", "about": "greeted", "lines": "$greetLines", "seconds": 4 },
+          { "type": "Gesture", "anim": "$greetGesture", "seconds": 3 }
+        ] } },
+        { "type": "Greeting", "resting": true, "child": { "type": "Failer", "child": { "type": "Say", "about": "greeted", "lines": "$greetLines", "seconds": 4 } } }
+      ]
+    },
+
+    "TREE_WORLD_DEFEND": {
+      // Somebody of the group fights the player: they raise the alarm and attack.
+      "type": "Sequence", "abort": "Self",
+      "children": [
+        { "type": "Compare", "key": "enemy", "op": "exists" },
+        { "type": "Succeeder", "child": { "type": "Cooldown", "seconds": 15, "child": {
+          "type": "Selector",
+          "children": [
+            { "type": "Sequence", "name": "podnosi alarm", "children": [
+              { "type": "Compare", "key": "global.alarm", "op": "missing" },
+              { "type": "RaiseAlarm", "about": "enemy" },
+              { "type": "Say", "about": "enemy", "seconds": 4, "lines": "$alarmLines" }
+            ] },
+            { "type": "Chance", "p": 0.5, "child": { "type": "Say", "about": "enemy", "seconds": 3, "lines": "$fightLines" } }
+          ]
+        } } },
+        { "type": "Use", "tree": "TREE_COMBAT_MELEE", "with": { "target": "enemy" } }
+      ]
+    },
+
+    "TREE_WORLD_TALK": {
+      // The player spoke (left Ctrl → the key "talk"). The answer depends on the attitude; after a brawl nobody wants to talk.
+      "type": "Sequence",
+      "children": [
+        { "type": "Compare", "key": "talk", "op": "exists" },
+        { "type": "Compare", "key": "asleep", "op": "==", "value": false },
+        { "type": "Face", "target": "talk" },
+        {
+          "type": "Selector",
+          "children": [
+            { "type": "Sequence", "name": "odmawia rozmowy", "children": [
+              { "type": "Compare", "key": "player.attitude", "op": "==", "value": "hostile" },
+              { "type": "Say", "about": "talk", "seconds": 4, "lines": "$refuseLines" },
+              { "type": "Gesture", "anim": ["T_GETLOST", "T_GETLOST2"], "seconds": 2 }
+            ] },
+            { "type": "Sequence", "name": "zbywa", "children": [
+              { "type": "Compare", "key": "player.attitude", "op": "==", "value": "cold" },
+              { "type": "Say", "about": "talk", "seconds": 4, "lines": "$coldLines" },
+              { "type": "Gesture", "anim": ["T_FORGETIT", "T_NO"], "seconds": 2 }
+            ] },
+            { "type": "Sequence", "name": "rozmawia jak ze swoim", "children": [
+              { "type": "Compare", "key": "player.attitude", "op": "==", "value": "friend" },
+              { "type": "Say", "about": "talk", "seconds": 5, "lines": "$friendLines" },
+              { "type": "Gesture", "anim": ["T_DIALOGGESTURE_01", "T_DIALOGGESTURE_05"], "seconds": 3 }
+            ] },
+            { "type": "Sequence", "name": "rozmawia", "children": [
+              { "type": "Say", "about": "talk", "seconds": 5, "lines": "$talkLines" },
+              { "type": "Gesture", "anim": ["T_DIALOGGESTURE_09", "T_DIALOGGESTURE_11"], "seconds": 3 }
+            ] }
+          ]
+        },
+        { "type": "SetValue", "key": "talk", "value": null }
+      ]
+    },
+
+    "TREE_WORLD_SHUN": {
+      // A grudge: when the culprit comes near they are told to get lost (but not beaten until they draw a weapon or strike).
+      "type": "Sequence",
+      "children": [
+        { "type": "Compare", "key": "player.attitude", "op": "==", "value": "hostile" },
+        { "type": "Compare", "key": "player.distance", "op": "<=", "value": 700 },
+        { "type": "Compare", "key": "asleep", "op": "==", "value": false },
+        { "type": "Cooldown", "seconds": 15, "child": { "type": "Sequence", "children": [
+          { "type": "Face", "target": "player" },
+          { "type": "Say", "lines": "$shunLines", "seconds": 4 },
+          { "type": "Gesture", "anim": ["T_GETLOST", "T_GETLOST2", "T_WARN"], "seconds": 2 }
+        ] } }
+      ]
+    },
+
+    "TREE_WORLD_WARN": {
+      // A player walks up with a weapon in hand.
+      "type": "Sequence",
+      "children": [
+        { "type": "Compare", "key": "player.armed", "op": "==", "value": true },
+        { "type": "Compare", "key": "player.distance", "op": "<=", "value": 700 },
+        { "type": "Compare", "key": "asleep", "op": "==", "value": false },
+        {
+          "type": "Cooldown", "seconds": 20,
+          "child": {
+            "type": "Sequence",
+            "children": [
+              { "type": "Face", "target": "player" },
+              { "type": "Gesture", "anim": ["T_GETLOST", "T_GETLOST2", "T_WARN"], "seconds": 2 },
+              { "type": "Say", "lines": "$warnLines", "seconds": 4 }
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

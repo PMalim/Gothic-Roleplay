@@ -1,0 +1,25 @@
+{
+  // Stands in the world as a herd of life.json, "packs". Also summoned by the command /spawn sheep.
+  "$schema": "../npc.schema.json",
+  "name": "Owca",
+  "label": "Owca",
+  "faction": "FAC_PREY",
+  "beast": "SHEEP",
+  "placed": false,
+  "health": 75,
+  "strength": 5,
+  "skill": 0,
+  "fight": "Fists",
+  "attackRange": 150,
+  "sightRadius": 1500,
+  "needs": { "hunger": 0.25, "fatigue": 0.06 },
+  "behaviors": [
+    { "name": "ucieka", "tree": "TREE_SHEEP_FLEE" },
+    { "name": "idzie za człowiekiem", "tree": "TREE_SHEEP_FOLLOW" },
+    { "name": "pasie się", "tree": "TREE_SHEEP_LIFE" }
+  ],
+  "day": [
+    { "from": "21:00", "to": "05:00", "x": 12563, "y": 1750, "z": -19547, "angle": 0, "do": [{ "pose": "S_SLEEP" }] },
+    { "from": "05:00", "to": "21:00", "x": 12563, "y": 1750, "z": -19547, "angle": 0 }
+  ]
+}
