@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="pl">
+<head>
+    <meta charset="utf-8">
+    <title>Podgląd natywnego UI</title>
+    <style>
+        body {
+            margin: 0;
+            background: #1e1e1e;
+            color: #d4d4d4;
+            font: 13px "Segoe UI", sans-serif;
+        }
+
+        header {
+            position: sticky;
+            top: 0;
+            display: flex;
+            gap: 16px;
+            align-items: center;
+            padding: 8px 12px;
+            background: #2d2d30;
+            border-bottom: 1px solid #3f3f46;
+        }
+
+        select {
+            padding: 3px 6px;
+            background: #333337;
+            color: inherit;
+            border: 1px solid #434346;
+        }
+
+        main {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px;
+            align-items: flex-start;
+            padding: 12px;
+        }
+
+        figure {
+            margin: 0;
+        }
+
+        figcaption {
+            margin-bottom: 4px;
+            color: #9d9d9d;
+        }
+
+        canvas {
+            display: block;
+            max-width: 100%;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <label>Widok <select id="view"></select></label>
+        <label>Ekran <select id="size"></select></label>
+        <label>
+            Powiększenie
+            <select id="zoom">
+                <option value="fit">dopasuj</option>
+                <option value="1">1:1</option>
+            </select>
+        </label>
+    </header>
+    <main id="main"></main>
+
+    <script>/*DATA*/</script>
+    <script>
+        const ALL_SIZES = "*";
+
+        const viewSelect = document.getElementById("view");
+        const sizeSelect = document.getElementById("size");
+        const zoomSelect = document.getElementById("zoom");
+        const main = document.getElementById("main");
+
+        const images = {};
+        const tintedImages = new Map();
+
+        const sceneNames = Object.keys(DATA.scenes).map(name => name.split("@"));
+        const views = [...new Set(sceneNames.map(([view]) => view))];
+        const sizes = [...new Set(sceneNames.map(([, size]) => size))];
+
+        function tintImage(name, red, green, blue) {
+            const image = images[name];
+            if (!image) {
+                return null;
+            }
+
+            const key = [name, red, green, blue].join();
+            if (tintedImages.has(key)) {
+                return tintedImages.get(key);
+            }
+
+            const canvas = document.createElement("canvas");
+            canvas.width = image.width;
+            canvas.height = image.height;
+
+            const context = canvas.getContext("2d");
+            context.drawImage(image, 0, 0);
+            context.globalCompositeOperation = "multiply";
+            context.fillStyle = `rgb(${red},${green},${blue})`;
+            context.fillRect(0, 0, canvas.width, canvas.height);
+            context.globalCompositeOperation = "destination-in";
+            context.drawImage(image, 0, 0);
+
+            tintedImages.set(key, canvas);
+            return canvas;
+        }
+
+        function drawBackground(context, width, height) {
+            const gradient = context.createLinearGradient(0, 0, width, height);
+            gradient.addColorStop(0, "#6f8a5a");
+            gradient.addColorStop(1, "#8b7a5c");
+            context.fillStyle = gradient;
+            context.fillRect(0, 0, width, height);
+        }
+
+        function drawModel(context, image, x, y, width, height) {
+            const scale = Math.min(width / image.width, height / image.height);
+            const [w, h] = [image.width * scale, image.height * scale];
+            context.drawImage(image, x + (width - w) / 2, y + (height - h) / 2, w, h);
+        }
+
+        function drawItem(context, x, y, width, height) {
+            context.strokeStyle = "#ccc";
+            context.strokeRect(x + width / 4, y + height / 4, width / 2, height / 2);
+        }
+
+        function drawSprite(context, image, uv, x, y, width, height) {
+            const [u, v, uWidth, vHeight] = uv.split(",").map(Number);
+
+            context.drawImage(
+                image,
+                u * image.width,
+                v * image.height,
+                uWidth * image.width,
+                vHeight * image.height,
+                x,
+                y,
+                width,
+                height
+            );
+        }
+
+        function drawLabel(context, image, font, hexText, scale, x, y) {
+            for (const hex of hexText.match(/../g) || []) {
+                const code = parseInt(hex, 16);
+                const width = font.w[code];
+                const [left, top, right, bottom] = font.uv[code];
+
+                if (right > left) {
+                    context.drawImage(
+                        image,
+                        left * image.width,
+                        top * image.height,
+                        (right - left) * image.width,
+                        (bottom - top) * image.height,
+                        x,
+                        y,
+                        width * scale,
+                        font.height * scale
+                    );
+                }
+
+                x += (width + 1) * scale;
+            }
+        }
+
+        function drawScene(scene, width, height, zoom) {
+            const canvas = document.createElement("canvas");
+            canvas.width = width * zoom;
+            canvas.height = height * zoom;
+
+            const context = canvas.getContext("2d");
+            context.scale(zoom, zoom);
+            drawBackground(context, width, height);
+
+            for (const [kind, ...values] of scene) {
+                const [x, y, w, h, red, green, blue, alpha] = values.slice(0, 8).map(Number);
+                const [file, scale, detail] = values.slice(8);
+                context.globalAlpha = alpha / 255;
+
+                if (kind === "H") {
+                    drawModel(context, images.HERO, x, y, w, h);
+                    continue;
+                }
+
+                if (kind === "I") {
+                    const model = images["ITEM " + file];
+                    model ? drawModel(context, model, x, y, w, h) : drawItem(context, x, y, w, h);
+                    continue;
+                }
+
+                const name = file.replace(/\.TGA$/i, "").toUpperCase();
+                const image = tintImage(name, red, green, blue);
+
+                if (!image) {
+                    continue;
+                }
+
+                if (kind === "S") {
+                    drawSprite(context, image, detail, x, y, w, h);
+                } else {
+                    drawLabel(context, image, DATA.fonts[name], detail, Number(scale), x, y);
+                }
+            }
+
+            return canvas;
+        }
+
+        function createFigure(size) {
+            const scene = DATA.scenes[`${viewSelect.value}@${size}`];
+            if (!scene) {
+                return null;
+            }
+
+            const [width, height] = size.split("x").map(Number);
+            const showsAll = sizeSelect.value === ALL_SIZES;
+            const room = showsAll ? Math.max(320, (innerWidth - 60) / 2) : innerWidth - 30;
+            const zoom = zoomSelect.value === "1" ? 1 : Math.min(1, room / width);
+
+            const caption = document.createElement("figcaption");
+            caption.textContent = size;
+
+            const figure = document.createElement("figure");
+            figure.append(caption, drawScene(scene, width, height, zoom));
+            return figure;
+        }
+
+        function show() {
+            location.hash = [viewSelect.value, sizeSelect.value, zoomSelect.value].join(",");
+
+            const chosen = sizeSelect.value === ALL_SIZES ? sizes : [sizeSelect.value];
+            main.replaceChildren(...chosen.map(createFigure).filter(Boolean));
+        }
+
+        function fillSelects() {
+            viewSelect.append(...views.map(view => new Option(view)));
+            sizeSelect.append(
+                new Option("wszystkie", ALL_SIZES),
+                ...sizes.map(size => new Option(size))
+            );
+        }
+
+        function restoreFromHash() {
+            const [view, size, zoom] = decodeURIComponent(location.hash.slice(1)).split(",");
+
+            if (views.includes(view)) {
+                viewSelect.value = view;
+            }
+
+            if (sizes.includes(size)) {
+                sizeSelect.value = size;
+            }
+
+            if (zoom === "1") {
+                zoomSelect.value = zoom;
+            }
+        }
+
+        function loadImage([name, source]) {
+            return new Promise(resolve => {
+                const image = new Image();
+                images[name] = image;
+                image.onload = resolve;
+                image.onerror = resolve;
+                image.src = source;
+            });
+        }
+
+        fillSelects();
+        restoreFromHash();
+
+        for (const select of [viewSelect, sizeSelect, zoomSelect]) {
+            select.onchange = show;
+        }
+
+        Promise.all(Object.entries(DATA.textures).map(loadImage)).then(show);
+    </script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Offline checks of examples/GothicRoleplay: behaviour tree semantics, JSON content, generator. No G2O server needed:
+       dotnet run (project tests/GothicRoleplay.Checks) -->
+  <PropertyGroup><OutputType>Exe</OutputType></PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../examples/GothicRoleplay/GothicRoleplay.csproj" AdditionalProperties="G2OCopyToServer=false" />
+    <!-- Runs gamemode code outside the host, so it needs its own copy of the SDK. -->
+    <ProjectReference Include="../../../../plugin/src/GothicOnline.Server/GothicOnline.Server.csproj" />
+  </ItemGroup>
+</Project>
