@@ -1,0 +1,18 @@
+<server>
+    <import src="people/people.xml" />
+    <import src="riding/riding.xml" />
+    <import src="hud/hud.xml" />
+    <import src="daytime/daytime.xml" />
+    <import src="territory/territory.xml" />
+    <import src="rescue/rescue.xml" />
+    <import src="items/items.xml" />
+    <import src="inventory/inventory.xml" />
+    <import src="crafting/crafting.xml" />
+    <import src="exchange/exchange.xml" />
+    <import src="work/work.xml" />
+    <import src="bed/bed.xml" />
+    <import src="life/life.xml" />
+    <import src="faith/faith.xml" />
+    <import src="missions/missions.xml" />
+    <import src="character/character.xml" />
+</server>

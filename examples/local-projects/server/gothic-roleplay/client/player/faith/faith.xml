@@ -1,0 +1,7 @@
+<server>
+    <script src="look.nut" type="client" />
+    <script src="parts.nut" type="client" />
+    <script src="view.nut" type="client" />
+    <script src="window.nut" type="client" />
+    <script src="statue.nut" type="client" />
+</server>

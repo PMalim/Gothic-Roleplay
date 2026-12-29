@@ -1,0 +1,4 @@
+<server>
+    <script src="fallen.nut" type="client" />
+    <script src="screen.nut" type="client" />
+</server>

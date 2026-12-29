@@ -1,0 +1,5 @@
+<server>
+    <script src="riding.nut" type="client" />
+    <script src="weapon.nut" type="client" />
+    <script src="overlays.nut" type="client" />
+</server>

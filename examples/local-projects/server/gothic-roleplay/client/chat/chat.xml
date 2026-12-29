@@ -1,0 +1,14 @@
+<server>
+    <script src="history.nut" type="client" />
+    <script src="gestures.nut" type="client" />
+    <script src="channels.nut" type="client" />
+    <script src="modes.nut" type="client" />
+    <script src="settings.nut" type="client" />
+    <script src="window/input.nut" type="client" />
+    <script src="window/tab.nut" type="client" />
+    <script src="window/window.nut" type="client" />
+    <script src="window/view/view.nut" type="client" />
+    <script src="window/view/channels.nut" type="client" />
+    <script src="window/view/typing.nut" type="client" />
+    <script src="chat.nut" type="client" />
+</server>

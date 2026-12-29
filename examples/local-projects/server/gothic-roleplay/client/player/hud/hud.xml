@@ -1,0 +1,6 @@
+<server>
+    <script src="native-bars.nut" type="client" />
+    <script src="bars.nut" type="client" />
+    <script src="stamina.nut" type="client" />
+    <script src="vitals.nut" type="client" />
+</server>

@@ -1,0 +1,5 @@
+<server>
+    <script src="kinds.nut" type="client" />
+    <script src="banner.nut" type="client" />
+    <script src="territory.nut" type="client" />
+</server>

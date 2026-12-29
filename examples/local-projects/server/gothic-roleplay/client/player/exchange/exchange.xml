@@ -1,0 +1,9 @@
+<server>
+    <script src="state.nut" type="client" />
+    <script src="invite.nut" type="client" />
+    <script src="window/person.nut" type="client" />
+    <script src="window/belongings.nut" type="client" />
+    <script src="window/view.nut" type="client" />
+    <script src="window/window.nut" type="client" />
+    <script src="messages.nut" type="client" />
+</server>

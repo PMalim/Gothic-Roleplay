@@ -1,0 +1,58 @@
+<server>
+    <!-- movement: the action classes are declared in the same order as in server/npc-actions/npc-actions.xml. -->
+    <script src="movement/state.nut" type="client" />
+    <script src="movement/terrain/route.nut" type="client" />
+    <script src="movement/terrain/ground.nut" type="client" />
+    <script src="movement/terrain/hop.nut" type="client" />
+    <script src="movement/motion/motion.nut" type="client" />
+    <script src="movement/motion/steering.nut" type="client" />
+    <script src="movement/motion/hopping.nut" type="client" />
+    <script src="movement/motion/animation.nut" type="client" />
+    <script src="movement/tracking.nut" type="client" />
+    <script src="movement/actions/goto.nut" type="client" />
+    <script src="movement/actions/chase.nut" type="client" />
+    <script src="movement/actions/flee.nut" type="client" />
+    <script src="movement/actions/follow.nut" type="client" />
+    <script src="movement/actions/posture.nut" type="client" />
+    <script src="movement/actions/turn.nut" type="client" />
+    <script src="movement/actions/guard-steps.nut" type="client" />
+    <script src="movement/actions/guard.nut" type="client" />
+    <script src="movement/loop.nut" type="client" />
+    <script src="movement/body/work.nut" type="client" />
+    <script src="movement/body/outfit.nut" type="client" />
+
+    <script src="overlay/state.nut" type="client" />
+    <script src="overlay/speech.nut" type="client" />
+    <script src="overlay/overlay.nut" type="client" />
+    <script src="overlay/nearby.nut" type="client" />
+    <script src="overlay/draw.nut" type="client" />
+    <script src="overlay/loop.nut" type="client" />
+    <script src="overlay/talk.nut" type="client" />
+    <script src="overlay/messages.nut" type="client" />
+
+    <script src="camera/state.nut" type="client" />
+    <script src="camera/target.nut" type="client" />
+    <script src="camera/keys.nut" type="client" />
+    <script src="camera/render.nut" type="client" />
+    <script src="camera/landing.nut" type="client" />
+    <script src="camera/start.nut" type="client" />
+    <script src="camera/pick.nut" type="client" />
+    <script src="camera/controls.nut" type="client" />
+    <script src="camera/hover.nut" type="client" />
+    <script src="camera/place.nut" type="client" />
+
+    <!-- The preview under the cursor and the ring that turns it; uses building/. -->
+    <script src="placing/state.nut" type="client" />
+    <script src="placing/ground.nut" type="client" />
+    <script src="placing/ghost.nut" type="client" />
+    <script src="placing/ring.nut" type="client" />
+    <script src="placing/placing.nut" type="client" />
+    <script src="placing/pick.nut" type="client" />
+
+    <script src="editor/editor.nut" type="client" />
+
+    <script src="navigation/scan-job.nut" type="client" />
+    <script src="navigation/scan.nut" type="client" />
+    <script src="navigation/grid-view.nut" type="client" />
+    <script src="navigation/route-view.nut" type="client" />
+</server>

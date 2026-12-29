@@ -1,0 +1,23 @@
+<server>
+    <script src="storage.nut" type="client" />
+    <script src="relations.nut" type="client" />
+    <script src="memory.nut" type="client" />
+    <script src="person.nut" type="client" />
+    <script src="hero.nut" type="client" />
+    <script src="players.nut" type="client" />
+    <script src="network.nut" type="client" />
+
+    <script src="window/person-view.nut" type="client" />
+    <script src="window/person-window.nut" type="client" />
+    <script src="window/meet.nut" type="client" />
+    <script src="window/description.nut" type="client" />
+    <!-- F5: who is on the server, instead of default/client/playerlist.nut. -->
+    <script src="list/rows.nut" type="client" />
+    <script src="list/row.nut" type="client" />
+    <script src="list/window.nut" type="client" />
+    <script src="focus/focus.nut" type="client" />
+    <script src="focus/target.nut" type="client" />
+    <script src="focus/plate.nut" type="client" />
+    <script src="focus/anchor.nut" type="client" />
+    <script src="focus/show.nut" type="client" />
+</server>

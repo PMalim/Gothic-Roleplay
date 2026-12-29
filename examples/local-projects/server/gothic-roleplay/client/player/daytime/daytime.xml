@@ -1,0 +1,5 @@
+<server>
+    <script src="sky.nut" type="client" />
+    <script src="dial.nut" type="client" />
+    <script src="window.nut" type="client" />
+</server>

@@ -1,0 +1,11 @@
+<server>
+    <script src="stations.nut" type="client" />
+    <script src="working.nut" type="client" />
+    <script src="recipes.nut" type="client" />
+    <script src="window/list.nut" type="client" />
+    <script src="window/details.nut" type="client" />
+    <script src="window/view.nut" type="client" />
+    <script src="window/window.nut" type="client" />
+    <script src="window/progress.nut" type="client" />
+    <script src="messages.nut" type="client" />
+</server>

@@ -1,0 +1,27 @@
+<server>
+    <!-- Everything here runs in the game of every player. The order matters: a script uses only what is above it when it loads. -->
+    <!-- Own UI (windows, inputs, dropdowns without CEF): docs/native-ui.md; F8 = the gallery of controls. -->
+    <import src="ui/ui.xml" />
+    <!-- Visible texts: English in the scripts, translated by lang/pl.json (docs/translation.md). -->
+    <import src="lang/lang.xml" />
+    <!-- Made by scripts/deploy-gothic-roleplay.ps1: messages of the C# gamemode and the bridge to the CEF pages. -->
+    <script src="generated/protocol.g.nut" type="client" />
+    <script src="generated/cef-bridge.nut" type="client" />
+    <!-- NPCs: movement, texts above them, the editor camera, the tree editor (F4), the terrain scan.
+         No other NpcAction classes may be declared before it. -->
+    <import src="npc/npc.xml" />
+    <!-- Objects added to the world with the F4 editor (docs/budowanie.md). -->
+    <import src="building/building.xml" />
+    <!-- The hero, other players, the inventory and everyday life. -->
+    <import src="player/player.xml" />
+    <!-- Chat (T) instead of default/client/chat.nut (docs/chat.md). -->
+    <import src="chat/chat.xml" />
+    <!-- Esc: game menu, settings and relations with the world (docs/menu.md). -->
+    <import src="menu/menu.xml" />
+    <!-- Talking to NPCs (left Ctrl) and trade (docs/khorinis.md). -->
+    <import src="dialogue/dialogue.xml" />
+    <!-- Before the world: account, choosing and creating a character (docs/konta-i-postacie.md). -->
+    <import src="lobby/lobby.xml" />
+    <!-- The first scene of a new character: coach, werewolves, paladins and two questions (docs/prolog.md). -->
+    <import src="prologue/prologue.xml" />
+</server>

@@ -1,0 +1,10 @@
+<server>
+    <script src="game-settings.nut" type="client" />
+    <script src="relations.nut" type="client" />
+    <script src="window/card.nut" type="client" />
+    <script src="window/relation-row.nut" type="client" />
+    <script src="window/main.nut" type="client" />
+    <script src="window/settings.nut" type="client" />
+    <script src="window/relations.nut" type="client" />
+    <script src="escape.nut" type="client" />
+</server>

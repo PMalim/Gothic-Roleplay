@@ -1,0 +1,15 @@
+# PostgreSQL in Docker instead of start-database.ps1, e.g. on Linux. First create ../config/postgres.env with
+# POSTGRES_HOST, POSTGRES_PORT=5434, POSTGRES_DB, POSTGRES_USER and POSTGRES_PASSWORD, then: docker compose up -d
+services:
+  postgres:
+    image: postgres:18
+    restart: unless-stopped
+    environment:
+      TZ: UTC
+    env_file: ../config/postgres.env
+    ports:
+      - "127.0.0.1:5434:5432"
+    volumes:
+      - gothic_roleplay:/var/lib/postgresql
+volumes:
+  gothic_roleplay:

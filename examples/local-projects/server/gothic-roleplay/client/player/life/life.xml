@@ -1,0 +1,13 @@
+<server>
+    <script src="state.nut" type="client" />
+    <script src="places/props.nut" type="client" />
+    <script src="places/places.nut" type="client" />
+    <script src="places/hint.nut" type="client" />
+    <script src="chests/pose.nut" type="client" />
+    <script src="chests/chest.nut" type="client" />
+    <script src="window/text.nut" type="client" />
+    <script src="window/row.nut" type="client" />
+    <script src="window/view.nut" type="client" />
+    <script src="window/window.nut" type="client" />
+    <script src="key.nut" type="client" />
+</server>

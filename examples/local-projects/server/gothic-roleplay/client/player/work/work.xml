@@ -1,0 +1,4 @@
+<server>
+    <script src="soil.nut" type="client" />
+    <script src="window.nut" type="client" />
+</server>

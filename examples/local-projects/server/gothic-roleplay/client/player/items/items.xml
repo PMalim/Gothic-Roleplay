@@ -1,0 +1,14 @@
+<server>
+    <script src="catalog.nut" type="client" />
+    <script src="gear.nut" type="client" />
+    <script src="hand.nut" type="client" />
+    <script src="using.nut" type="client" />
+    <script src="visuals.nut" type="client" />
+    <script src="sounds.nut" type="client" />
+    <script src="bonuses/icons.nut" type="client" />
+    <script src="bonuses/bonuses.nut" type="client" />
+    <script src="bonuses/parts.nut" type="client" />
+    <script src="bonuses/badge.nut" type="client" />
+    <script src="bonuses/window.nut" type="client" />
+    <script src="quick-potion.nut" type="client" />
+</server>

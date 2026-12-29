@@ -1,0 +1,17 @@
+<server>
+    <script src="card.nut" type="client" />
+    <script src="stats.nut" type="client" />
+    <script src="standings.nut" type="client" />
+    <script src="window/table.nut" type="client" />
+    <script src="window/header.nut" type="client" />
+    <script src="window/level.nut" type="client" />
+    <script src="window/tab-stats.nut" type="client" />
+    <script src="window/tab-life.nut" type="client" />
+    <script src="window/tab-description.nut" type="client" />
+    <script src="window/tab-relations.nut" type="client" />
+    <script src="window/tab-recipes.nut" type="client" />
+    <script src="window/view.nut" type="client" />
+    <script src="window/window.nut" type="client" />
+    <script src="messages.nut" type="client" />
+    <script src="key.nut" type="client" />
+</server>

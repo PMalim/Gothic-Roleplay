@@ -1,0 +1,10 @@
+<server>
+    <script src="book.nut" type="client" />
+    <script src="progress.nut" type="client" />
+    <script src="window/goals.nut" type="client" />
+    <script src="window/details.nut" type="client" />
+    <script src="window/view.nut" type="client" />
+    <script src="window/window.nut" type="client" />
+    <script src="messages.nut" type="client" />
+    <script src="key.nut" type="client" />
+</server>

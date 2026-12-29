@@ -1,0 +1,25 @@
+<server>
+    <script src="state.nut" type="client" />
+    <script src="looks.nut" type="client" />
+    <script src="account.nut" type="client" />
+    <script src="scene/preview.nut" type="client" />
+    <script src="scene/flight-path.nut" type="client" />
+    <script src="scene/flight.nut" type="client" />
+    <script src="scene/place.nut" type="client" />
+    <script src="scene/camera.nut" type="client" />
+    <script src="scene/stage.nut" type="client" />
+    <script src="window/card.nut" type="client" />
+    <script src="window/turntable.nut" type="client" />
+    <script src="window/login.nut" type="client" />
+    <script src="window/code.nut" type="client" />
+    <script src="window/character-row.nut" type="client" />
+    <script src="window/characters.nut" type="client" />
+    <script src="creator/draft.nut" type="client" />
+    <script src="creator/tile.nut" type="client" />
+    <script src="creator/name-step.nut" type="client" />
+    <script src="creator/shape-step.nut" type="client" />
+    <script src="creator/skin-step.nut" type="client" />
+    <script src="creator/face-step.nut" type="client" />
+    <script src="creator/creator.nut" type="client" />
+    <script src="messages.nut" type="client" />
+</server>

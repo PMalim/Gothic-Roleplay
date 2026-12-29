@@ -1,0 +1,22 @@
+<server>
+    <script src="state.nut" type="client" />
+    <script src="scene/place.nut" type="client" />
+    <script src="scene/track.nut" type="client" />
+    <script src="scene/turns.nut" type="client" />
+    <script src="scene/actor.nut" type="client" />
+    <script src="scene/wreck.nut" type="client" />
+    <script src="scene/beasts.nut" type="client" />
+    <script src="scene/sword.nut" type="client" />
+    <script src="scene/rider.nut" type="client" />
+    <script src="scene/sounds.nut" type="client" />
+    <script src="scene/camera.nut" type="client" />
+    <script src="scene/shots.nut" type="client" />
+    <script src="scene/cast.nut" type="client" />
+    <script src="scene/story.nut" type="client" />
+    <script src="window/note.nut" type="client" />
+    <script src="window/screen/screen.nut" type="client" />
+    <script src="window/screen/answers.nut" type="client" />
+    <script src="window/window.nut" type="client" />
+    <script src="talk.nut" type="client" />
+    <script src="messages.nut" type="client" />
+</server>

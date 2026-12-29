@@ -1,0 +1,15 @@
+<server>
+    <!-- Standard client UI from the G2O 0.4.2 release (network statistics). -->
+    <script src="../../default/client/net.nut" type="client" />
+
+    <!-- Files the players download: textures of the UI, portraits (tools/ui-textures/heads.js), the page of the tree editor
+         and the bow animations on a horse (creature-lab/horse/ride-bow). -->
+    <resource vdf="resources/NPCB_UI.VDF" />
+    <resource vdf="resources/NPCB_HEADS.VDF" />
+    <resource zip="resources/BT_EDITOR.ZIP" />
+    <resource vdf="resources/RIDE_BOW.VDF" />
+
+    <!-- client/ runs in the game of a player, server/ on the server (docs/client-scripts.md). -->
+    <import src="client/client.xml" />
+    <import src="server/server.xml" />
+</server>

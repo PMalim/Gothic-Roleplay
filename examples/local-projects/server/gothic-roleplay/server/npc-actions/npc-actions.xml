@@ -1,0 +1,10 @@
+<server>
+    <!-- The game numbers the action classes in the order of their declaration: keep the order of client/npc/movement/actions in client/npc/npc.xml. -->
+    <script src="flags.nut" type="server" />
+    <script src="goto.nut" type="server" />
+    <script src="chase.nut" type="server" />
+    <script src="flee.nut" type="server" />
+    <script src="follow.nut" type="server" />
+    <script src="turn.nut" type="server" />
+    <script src="guard.nut" type="server" />
+</server>

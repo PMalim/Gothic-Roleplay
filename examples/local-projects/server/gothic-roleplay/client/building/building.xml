@@ -1,0 +1,5 @@
+<server>
+    <!-- Objects added to the world with the F4 editor (docs/budowanie.md). -->
+    <script src="model.nut" type="client" />
+    <script src="world.nut" type="client" />
+</server>

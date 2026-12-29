@@ -1,0 +1,21 @@
+<server>
+    <script src="items/groups.nut" type="client" />
+    <script src="items/stats.nut" type="client" />
+    <script src="items/entries.nut" type="client" />
+    <script src="items/slots.nut" type="client" />
+
+    <script src="actions/actions.nut" type="client" />
+
+    <script src="window/layout.nut" type="client" />
+    <script src="window/side.nut" type="client" />
+    <script src="window/slots.nut" type="client" />
+    <script src="window/attributes.nut" type="client" />
+    <script src="window/camera.nut" type="client" />
+    <script src="window/worn.nut" type="client" />
+    <script src="window/grid.nut" type="client" />
+    <script src="window/card.nut" type="client" />
+    <script src="window/view.nut" type="client" />
+    <script src="window/window.nut" type="client" />
+
+    <script src="inventory.nut" type="client" />
+</server>

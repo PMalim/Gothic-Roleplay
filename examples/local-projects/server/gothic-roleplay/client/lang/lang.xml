@@ -1,0 +1,5 @@
+<server>
+    <!-- lang.g.nut is made from pl.json by scripts/build-lang.ps1. -->
+    <script src="lang.g.nut" type="client" />
+    <script src="tr.nut" type="client" />
+</server>

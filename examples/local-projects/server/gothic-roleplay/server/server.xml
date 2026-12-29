@@ -1,0 +1,7 @@
+<server>
+    <!-- The C# host. No default/server/chat.nut: speech has a range and goes through Gamemode/Players/Speech.cs. -->
+    <module src="../../../modules/g2o-csharp" type="server" />
+    <!-- Movement orders for NPCs, before the C# gamemode starts. -->
+    <import src="npc-actions/npc-actions.xml" />
+    <script src="bootstrap.nut" type="server" />
+</server>

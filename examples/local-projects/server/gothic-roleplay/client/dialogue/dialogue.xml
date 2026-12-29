@@ -1,0 +1,13 @@
+<server>
+    <script src="talk/box.nut" type="client" />
+    <script src="talk/subtitle.nut" type="client" />
+    <script src="talk/choices.nut" type="client" />
+    <script src="talk/stage.nut" type="client" />
+    <script src="talk/window.nut" type="client" />
+    <script src="trade/offers.nut" type="client" />
+    <script src="trade/side.nut" type="client" />
+    <script src="trade/deal.nut" type="client" />
+    <script src="trade/view.nut" type="client" />
+    <script src="trade/window.nut" type="client" />
+    <script src="messages.nut" type="client" />
+</server>
